@@ -23,5 +23,12 @@
     "Design an RC low pass filter and measure the cutoff",
     "Create a temperature-controlled switch with hysteresis and a relay on its output",
     "Build a power amplifier with speakers and an output capacitor"
+  ],
+  "nand_latch": [
+    "Cross couple NAND gates to make an active low set reset memory latch",
+    "Use two NANDs from an SN74HC00N latch and add a resistor pull up on reset",
+    "Create a bistable circuit with logic gates and expose the Q output on a connector",
+    "Latch a digital state with set and reset terminals on an active low SR latch",
+    "Tie spare NAND gate inputs to ground on the SN74HC00N dual NAND feedback latch"
   ]
 }

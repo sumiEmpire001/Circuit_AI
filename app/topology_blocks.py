@@ -20,6 +20,15 @@ LDO_HEAD = re.compile(rf'{ASK}\s+a\s+{VOLTS}\s+{LDO}\s+(?:linear|ldo)\s+regulato
 LDO_CAPS = re.compile(rf'(?:put|place|use|fit)\s+a\s+{CAP}\s+(polarized|tantalum)\s+capacitor\s+on\s+both\s+the\s+input\s+and\s+output,?\s+(?:referenced|returned)\s+to\s+(?:common\s+)?ground',re.I)
 LDO_PORT = re.compile(r'(?:expose|bring out)\s+the\s+regulated output and ground on a two[- ]pin\s+(?:connector|header)',re.I)
 
+LATCH_HEAD = re.compile(
+    rf'{ASK}\s+an?\s+active[- ]low\s+(?:s[- ]?r|set[- ]reset)\s+latch\s+'
+    rf'(?:with|using)\s+two\s+(?:nand\s+)?gates\s+(?:of|from)\s+an?\s+sn74hc00n\s+and\s+a\s+{VOLTS}\s+(?:dc\s+)?supply',re.I)
+LATCH_TERMINALS = re.compile(
+    r'(?:keep|add|use|put)\s+a\s+(\d+(?:\.\d+)?)\s*(?:kohm|kΩ)\s+pull[- ]up\s+on\s+reset,?\s+'
+    r'(?:expose|bring out)\s+set\s+and\s+reset\s+on\s+a\s+header,?\s+and\s+'
+    r'(?:bring|take)\s+q\s+out\s+on\s+a\s+separate\s+connector',re.I)
+LATCH_UNUSED = re.compile(r"(?:ground|tie to ground)\s+the\s+unused\s+gates['’]\s+inputs",re.I)
+
 
 @lru_cache(maxsize=1)
 def weights():
@@ -84,13 +93,36 @@ def ldo_block(head,caps):
                   notes=['Confirm output capacitor type, ESR and thermal limits against the regulator datasheet.'])
 
 
+def latch_block(head, terminals):
+    part='sn74hc00n'
+    resistance=float(terminals[1])
+    if not 1<=resistance<=100:
+        raise ValueError('Select a reset pull-up from 1 to 100 kohm for this latch draft.')
+    def pin(label):
+        return 'U1.'+label_pin(part,label)
+    components=[dc_supply(float(head[1]),part),dict(ref='U1',part=part),
+                dict(ref='R1',part='resistor',value=f'{resistance:g} kohm'),
+                dict(ref='J1',part='connector3'),dict(ref='J2',part='connector2')]
+    terms={
+        'VCC':['V1.+','R1.1',pin('VCC')],
+        'RETURN':['V1.-',pin('GND'),'J1.3','J2.2',*(pin(name) for name in ('3A','3B','4A','4B'))],
+        'RESET_N':['J1.1','R1.2',pin('1A')],
+        'SET_N':['J1.2',pin('2B')],
+        'Q':[pin('2Y'),pin('1B'),'J2.1'],
+        'Q_N':[pin('1Y'),pin('2A')],
+    }
+    return Design(title='SN74HC00N active-low SR latch',components=components,
+                  nets=[dict(name=name,pins=pins) for name,pins in terms.items()],
+                  notes=['Drive both active-low control inputs to defined logic levels. Avoid asserting both at once. Review supply bypassing for the physical build.'])
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
     if len(clauses) not in {2,3}:
         return None
     first=clauses[0]
     # Require an identifiable hardware anchor before applying the trained classifier.
-    if not re.search(r'\blm(?:35d[zt]|1117)',first,re.I):
+    if not re.search(r'\b(?:lm(?:35d[zt]|1117)|sn74hc00n)',first,re.I):
         return None
     label=classify_block(prompt)
     if label=='temperature_sensor' and len(clauses)==2:
@@ -103,4 +135,9 @@ def parse_topology_block(prompt):
         caps=LDO_CAPS.fullmatch(clauses[1])
         if head and caps and LDO_PORT.fullmatch(clauses[2]):
             return ldo_block(head,caps)
+    if label=='nand_latch' and len(clauses)==3:
+        head=LATCH_HEAD.fullmatch(first)
+        terminals=LATCH_TERMINALS.fullmatch(clauses[1])
+        if head and terminals and LATCH_UNUSED.fullmatch(clauses[2]):
+            return latch_block(head,terminals)
     return None

@@ -147,3 +147,17 @@ def test_local_value_revision():
     assert r.status_code==200
     assert next(c for c in r.json()['design']['components'] if c['ref']=='R1')['value']=='330 ohm'
     assert r.json()['design']['nets']==data()['nets']
+
+
+def test_prompt_can_route_199_components():
+    client=TestClient(app)
+    r=client.post('/v2/draft',json={'prompt':'Generate a 99-channel LED bank.'})
+    assert r.status_code==200
+    data=r.json()
+    assert len(data['design']['components'])==199
+    assert len(data['routing_audit']['continuous_nets'])==101
+    assert not data['routing_audit']['conflicts']
+    assert not data['validation']['errors']
+    above=client.post('/v2/draft',json={'prompt':'Generate a 100-channel LED bank.'})
+    assert above.status_code==422
+    assert '99 channels' in above.json()['detail']

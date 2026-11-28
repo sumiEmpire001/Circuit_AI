@@ -35,3 +35,21 @@ def test_unseen_phrasings_and_hardware_options(prompt,intent,part,values,expecte
 ])
 def test_blocks_fail_closed_on_extra_or_conflicting_constraints(prompt):
     assert TestClient(app).post('/v2/draft',json={'prompt':prompt}).status_code==422
+
+def test_nand_latch_binds_catalog_pins_and_rejects_missing_unused_gate_handling():
+    prompt = ("Build an active low set-reset latch using two NAND gates from an SN74HC00N and a 3.3 V DC supply. "
+              "Add a 47 kohm pull-up on reset, expose set and reset on a header and take Q out on a separate connector. "
+              "Tie to ground the unused gates' inputs.")
+    client=TestClient(app)
+    result=client.post('/v2/draft',json={'prompt':prompt})
+    assert result.status_code==200,result.text[:300]
+    data=result.json()
+    assert not data['validation']['errors']
+    assert {n['name']:set(n['pins']) for n in data['design']['nets']}=={
+        'VCC':{'V1.+','R1.1','U1.14'},
+        'RETURN':{'V1.-','U1.7','J1.3','J2.2','U1.9','U1.10','U1.12','U1.13'},
+        'RESET_N':{'J1.1','R1.2','U1.1'},'SET_N':{'J1.2','U1.5'},
+        'Q':{'U1.6','U1.2','J2.1'},'Q_N':{'U1.3','U1.4'},
+    }
+    assert next(c for c in data['design']['components'] if c['ref']=='R1')['value']=='47 kohm'
+    assert client.post('/v2/draft',json={'prompt':prompt.split('. Tie')[0]}).status_code==422

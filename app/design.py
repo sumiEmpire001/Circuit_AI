@@ -8,6 +8,9 @@ ID = r'^[A-Za-z_][A-Za-z0-9_+-]{0,31}$'
 PIN = r'^[A-Za-z0-9_+\-]{1,24}$'
 class Strict(BaseModel):
     model_config = ConfigDict(extra='forbid', allow_inf_nan=False)
+MAX_COMPONENTS = 200
+
+
 class Position(Strict):
     x: float = Field(ge=170, le=100000)
     y: float = Field(ge=110, le=100000)
@@ -31,7 +34,7 @@ class Net(Strict):
     pins: list[str] = Field(min_length=2,max_length=400)
 class Design(Strict):
     title: str = Field(default='Circuit draft',min_length=1,max_length=120)
-    components: list[Component] = Field(min_length=1,max_length=200)
+    components: list[Component] = Field(min_length=1,max_length=MAX_COMPONENTS)
     nets: list[Net] = Field(default_factory=list,max_length=1000)
     custom_parts: dict[str,CustomPart] = Field(default_factory=dict,max_length=100)
     presentation: Literal['wiring'] | None = None

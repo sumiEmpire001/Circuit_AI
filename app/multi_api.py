@@ -15,7 +15,7 @@ from starlette.concurrency import run_in_threadpool
 from app.calculations import calculate
 from app.catalog import CATALOG
 from app.circuitlm import draft_local
-from app.design import Design, Strict, check_design
+from app.design import MAX_COMPONENTS, Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
 from app.edif_export import export_edif
 from app.route_repair import render_repaired, route_names
@@ -24,6 +24,7 @@ from app.wiring_render import connection_table, render_wiring
 from app.symbol_library import LICENSE, SOURCE, normalized, registry, specification
 
 router=APIRouter()
+LED_BANK_PROMPT = re.compile(r'(?:(?:create|draw|make|generate) (?:an? )?)?(\d{1,3})[- ](?:channel )?led bank')
 
 def authenticate(x_api_key: str | None=Header(default=None)):
     key=os.getenv('CIRCUIT_API_KEY')
@@ -51,10 +52,12 @@ def builtin_design(prompt):
     if clean=='two-stage rc filter': return EXAMPLES['rc_ladder']()
     if clean in EXAMPLES: return EXAMPLES[clean]()
     if clean in {'5v led with 330 ohm resistor','three component led circuit'}: return led_bank(1)
-    match=re.fullmatch(r'(?:create )?(\d{1,2})[- ](?:channel )?led bank',clean)
+    match=LED_BANK_PROMPT.fullmatch(clean)
     if match:
         count=int(match[1])
-        if not 1<=count<=64: raise ValueError('LED bank supports 1–64 channels')
+        max_channels=(MAX_COMPONENTS-1)//2
+        if not 1<=count<=max_channels:
+            raise ValueError(f'LED bank supports 1–{max_channels} channels')
         return led_bank(count)
     # Explicit connection language accommodates arbitrary combinations without
     # silently inventing pin assignments or ignoring unrecognized prose.
@@ -77,7 +80,7 @@ async def ai_design(req):
 
 
 def automatic_design(prompt):
-    if re.match(r'\s*(?:#|component\s|net\s|title\s)', prompt, re.I):
+    if re.match(r'\s*(?:#|component\s|net\s|title\s)', prompt, re.I) or LED_BANK_PROMPT.fullmatch(prompt.strip().lower().rstrip('.')):
         return builtin_design(prompt)
     try:
         return builtin_design(prompt)
@@ -138,7 +141,7 @@ def studio(): return Path(__file__).with_name('studio.html').read_text()
 
 @router.get('/v2/catalog')
 def catalog():
-    return dict(version='0.5.4',parts=CATALOG,symbol_count=len(registry()),limits=dict(components=200,nets=1000,custom_parts=100,pins_per_custom_part=64),
+    return dict(version='0.5.4',parts=CATALOG,symbol_count=len(registry()),limits=dict(components=MAX_COMPONENTS,nets=1000,custom_parts=100,pins_per_custom_part=64),
                 ai_configured=True,
                 notes='Definitions with pin_labels use the cited package pin numbers. Generic symbols use logical terminal names.')
 

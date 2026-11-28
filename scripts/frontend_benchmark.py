@@ -75,7 +75,7 @@ for label, component_string in EXPLICIT_COMPONENTS.items():
     lines += [f'net {name} {pins}' for name,pins in fixture.items()]
     CASES.append((label,'builtin','\n'.join(lines),len(components),len(fixture)))
 
-STRESS_CASES = {'ledbank_16': 16, 'ledbank_32': 32, 'ledbank_64': 64}
+STRESS_CASES = {'ledbank_16': 16, 'ledbank_32': 32, 'ledbank_64': 64, 'ledbank_99': 99}
 for label, channels in STRESS_CASES.items():
     FIXTURES[label] = {
         'VCC': ' '.join(['V1.+', *(f'R{i}.1' for i in range(1,channels+1))]),
