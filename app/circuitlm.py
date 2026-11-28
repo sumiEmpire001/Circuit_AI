@@ -35,6 +35,7 @@ def draft_local(prompt, previous_design=None):
     from app.passive_intents import parse_passive_intent
     from app.switched_loads import parse_switched_loads
     from app.wiring_brief import parse_wiring_brief
+    from app.topology_blocks import parse_topology_block
     from app.symbol_library import SYMBOL_REQUEST, lookup, specification
     if previous_design is not None:
         # Explicit bounded value edit; no topology changes or silent constraint drops.
@@ -77,6 +78,8 @@ def draft_local(prompt, previous_design=None):
     if design := parse_passive_intent(prompt):
         return design
     if design := parse_switched_loads(prompt):
+        return design
+    if design := parse_topology_block(prompt):
         return design
     if matches_constraint_prompt(prompt):
         return parse_constraints(prompt)

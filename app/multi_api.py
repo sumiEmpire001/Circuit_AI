@@ -9,7 +9,7 @@ from typing import Literal
 from xml.etree import ElementTree as ET
 import resvg_py
 from fastapi import APIRouter, Depends, Header, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 from app.calculations import calculate
@@ -17,6 +17,7 @@ from app.catalog import CATALOG
 from app.circuitlm import draft_local
 from app.design import Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
+from app.edif_export import export_edif
 from app.route_repair import render_repaired, route_names
 from app.wiring_audit import verify_wiring
 from app.wiring_render import connection_table, render_wiring
@@ -116,6 +117,21 @@ def result_for(design,image_format='svg'):
                 routed_nets=routing_audit['continuous_nets'] if design.presentation=='wiring' else sorted(route_names(svg)),
                 unrouted_nets=routing_audit['terminal_connected_nets'] if design.presentation=='wiring' else sorted(set(n.name for n in design.nets)-route_names(svg)),
                 bill_of_materials=[dict(ref=c.ref,part=c.part,value=c.value) for c in design.components])
+
+@router.post('/v2/export/edif',dependencies=[Depends(authenticate)],response_class=Response,
+             responses={200:{'content':{'application/x-edif':{'schema':{'type':'string','format':'binary'}}}}},
+             summary='Export verified grouped wiring as experimental EDIF 2.0.0')
+def edif(design: Design):
+    if design.presentation!='wiring':
+        raise HTTPException(422,'Experimental EDIF export currently requires a grouped wiring design.')
+    if check_design(design)['errors']:
+        raise HTTPException(422,'Resolve electrical validation errors before exporting.')
+    svg,boxes,size=render_wiring(design)
+    if not verify_wiring(svg,{net.name:net.pins for net in design.nets})['passed']:
+        raise HTTPException(422,'The schematic geometry did not pass routing verification.')
+    return Response(export_edif(design,svg,boxes,size),media_type='application/x-edif',
+                    headers={'Content-Disposition':'attachment; filename="circuit-ai.edf"'})
+
 
 @router.get('/studio',response_class=HTMLResponse)
 def studio(): return Path(__file__).with_name('studio.html').read_text()

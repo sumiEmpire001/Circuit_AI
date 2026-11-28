@@ -1,0 +1,27 @@
+{
+  "temperature_sensor": [
+    "Make a single supply analog temperature sensor with an LM35DZ",
+    "Read a temperature voltage from LM35DT over a two pin terminal",
+    "Temperature sensing circuit for LM35 with ground and an analog output",
+    "Bring the analog sensor voltage and return from a temperature sensor to a header",
+    "Add noise filtering to a temperature sensor output"
+  ],
+  "fixed_ldo": [
+    "Create a fixed voltage low dropout linear power regulator",
+    "Regulate a dc input to 3.3 volts with a positive fixed output LM1117",
+    "Power the input of an lm1117 and fit input and output capacitors",
+    "Step down to a stable output rail using a linear regulator and tantalum capacitors",
+    "Build a regulated DC supply with a fixed voltage and output terminal"
+  ],
+  "other": [
+    "Move the graphical blocks closer together",
+    "Use a temperature sensor to compare thresholds and control a cooling fan",
+    "Wire a temperature sensor to an Arduino and show the value on an LCD",
+    "Connect a switch to two lamps and a motor",
+    "Design a voltage controlled oscillator with a 555 timer",
+    "Build a programmable microcontroller data logger",
+    "Design an RC low pass filter and measure the cutoff",
+    "Create a temperature-controlled switch with hysteresis and a relay on its output",
+    "Build a power amplifier with speakers and an output capacitor"
+  ]
+}
