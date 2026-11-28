@@ -6,6 +6,7 @@ import re
 import secrets
 from pathlib import Path
 from typing import Literal
+from xml.etree import ElementTree as ET
 import resvg_py
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import HTMLResponse
@@ -17,7 +18,7 @@ from app.circuitlm import draft_local
 from app.design import Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
 from app.route_repair import render_repaired, route_names
-from app.route_guard import audit_routes
+from app.wiring_audit import verify_wiring
 from app.wiring_render import connection_table, render_wiring
 from app.symbol_library import LICENSE, SOURCE, normalized, registry, specification
 
@@ -86,9 +87,17 @@ def result_for(design,image_format='svg'):
     validation=check_design(design)
     if design.presentation=='wiring':
         svg,boxes,size=render_wiring(design)
-        routing_audit=audit_routes(svg)
+        routing_audit=verify_wiring(svg,{net.name:net.pins for net in design.nets})
+        if not routing_audit['passed']:
+            raise HTTPException(422,'The schematic could not be routed and verified. Review the affected nets: '
+                                + ', '.join(routing_audit['wiring_failures']))
     else:
         svg,boxes,size,routing_audit=render_repaired(design,validation)
+    expected_pins = {pin:net.name for net in design.nets for pin in net.pins}
+    rendered_pins = [(node.get('data-pin'),node.get('data-net')) for node in ET.fromstring(svg).iter()
+                     if node.get('data-pin')]
+    if len(rendered_pins)!=len(expected_pins) or dict(rendered_pins)!=expected_pins or not routing_audit['passed']:
+        raise HTTPException(422,'The rendered schematic did not pass pin and connection checks.')
     # Persist positions to make drag/edit/import round trips deterministic.
     data=design.model_dump(exclude_none=True)
     if design.presentation!='wiring':
@@ -104,8 +113,8 @@ def result_for(design,image_format='svg'):
                 routing='Continuous wire routes where feasible; matching labels connect unrouted nets. Interior wire crossings connect only at junction dots.',
                 routing_audit=routing_audit, connection_table=connection_table(design) if design.presentation=='wiring' else [],
                 calculations=calculate(design,validation),
-                routed_nets=sorted(route_names(svg)),
-                unrouted_nets=sorted(set(n.name for n in design.nets)-route_names(svg)),
+                routed_nets=routing_audit['continuous_nets'] if design.presentation=='wiring' else sorted(route_names(svg)),
+                unrouted_nets=routing_audit['terminal_connected_nets'] if design.presentation=='wiring' else sorted(set(n.name for n in design.nets)-route_names(svg)),
                 bill_of_materials=[dict(ref=c.ref,part=c.part,value=c.value) for c in design.components])
 
 @router.get('/studio',response_class=HTMLResponse)

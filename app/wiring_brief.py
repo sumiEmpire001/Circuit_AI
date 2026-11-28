@@ -4,6 +4,7 @@ import re
 
 from app.controller_parts import BOARD_PIN
 from app.design import Design
+from app.module_heading import classify_heading
 
 BOARD = re.compile(r'\besp32(?:[- ]wroom[- ]32(?:e)?)?\s+(?:devkitc?|development board)\b',re.I)
 BLOCK = re.compile(r'^\s*(?:\d+[.)]\s+|[-*]\s+)?([^:\n]+):\s*',re.M)
@@ -207,7 +208,10 @@ def parse_wiring_brief(prompt):
                 headers.append((match,part,prefix,section))
                 break
         else:
-            if re.match(r'^\s*\d+[.)]\s+',match[0]) and not re.fullmatch(r'.*lcd.*backpack.*',header,re.I):
+            if part := classify_heading(header):
+                _,_,prefix,section=next(module for module in MODULES if module[1]==part)
+                headers.append((match,part,prefix,section))
+            elif re.match(r'^\s*\d+[.)]\s+',match[0]) and not re.fullmatch(r'.*lcd.*backpack.*',header,re.I):
                 raise ValueError(f'Unknown module or wiring instruction: {header}.')
     has_lcd = bool(re.search(r'\bLCD\s+VCC\b',prompt,re.I))
     if not headers and not has_lcd:

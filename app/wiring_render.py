@@ -3,6 +3,7 @@ from collections import defaultdict
 from html import escape
 
 from app.controller_parts import HEADER_J2, HEADER_J3
+from app.route_search import route_orthogonal
 
 RAIL_NAMES = {'P3V3':'3V3','EXT5V':'+5V EXT','GND':'GND','SERVO_V':'SERVO V+','BUZ_V':'BUZZER V+',
               'I2C_SDA_5V':'SDA 5V','I2C_SCL_5V':'SCL 5V'}
@@ -44,9 +45,23 @@ class Sheet:
         self.catalog = design.catalog()
         self.connected = {p:n.name for n in design.nets for p in n.pins}
         self.boxes = {}
+        self.points = {}
+        self.stubs = []
+        self.captions = []
+        self.nets = design.nets
+        self.pending_names = []
+        self.terminal_pins = set()
 
     def text(self,x,y,label,style='',anchor='start'):
+        if style in {'part','small','pin'} and label:
+            self.captions.append(self.text_box(x,y,label,anchor))
         self.elements.append(f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(label)}</text>')
+
+    @staticmethod
+    def text_box(x,y,label,anchor):
+        width=6.5*len(label)
+        left=x-width if anchor=='end' else x-width/2 if anchor=='middle' else x
+        return left-1,y-10,left+width+1,y+2
 
     def path(self,d,style='wire'):
         self.elements.append(f'<path d="{d}" class="{style}"/>')
@@ -54,25 +69,59 @@ class Sheet:
     def rect(self,x,y,w,h,style):
         self.elements.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="7" class="{style}"/>')
 
-    def mark(self,c,pin,x,y,net=None,junction=False):
+    def mark(self,c,pin,x,y,net=None,side='right'):
         terminal = f'{c.ref}.{pin}'
+        self.points[terminal]=(x,y,side)
         if net:
-            self.elements.append(f'<circle cx="{x}" cy="{y}" r="{4 if junction else 2}" fill="#136451" data-pin="{terminal}" data-net="{net}"/>')
+            self.elements.append(f'<circle cx="{x}" cy="{y}" r="1.8" fill="#136451" data-pin="{terminal}" data-net="{net}"/>')
         else:
             self.path(f'M {x-4} {y-4} l 8 8 m -8 0 l 8 -8','open')
             self.elements.append(f'<circle cx="{x}" cy="{y}" r="2" fill="none" data-no-connect="{terminal}"/>')
+
+    def wire(self,net,x,y,end_x,end_y):
+        command = f'H {end_x}' if y==end_y else f'V {end_y}'
+        self.elements.append(f'<path d="M {x} {y} {command}" class="wire" data-route-net="{net}"/>')
+
+    def named(self,net,x,y,offset=8,anchor='start'):
+        self.elements.append(
+            f'<circle cx="{x}" cy="{y}" r="3.4" class="terminal" data-terminal-net="{net}"/>'
+            f'<text x="{x+offset}" y="{y+4}" class="net" text-anchor="{anchor}" data-label-net="{net}">{escape(net_label(net))}</text>'
+        )
 
     def port(self,c,pin,x,y,direction,inside,show_net=True):
         spec = self.catalog[c.part]
         net = self.connected.get(f'{c.ref}.{pin}')
         end = x+direction*25
         self.path(f'M {x} {y} H {end}','wire optional' if c.part=='hw484_optional' else 'wire')
-        self.mark(c,pin,end,y,net)
+        self.stubs.append((min(x,end)+1,y-1,max(x,end)-1,y+1))
+        self.mark(c,pin,end,y,net,'right' if direction>0 else 'left')
         if inside:
             self.text(x-direction*7,y+4,terminal_label(c,spec,pin),'pin','end' if direction>0 else 'start')
         if show_net and net:
-            self.text(end+direction*5,y+4,net_label(net),'net','start' if direction>0 else 'end')
+            self.pending_names.append((f'{c.ref}.{pin}',net,end,y,direction*8,'start' if direction>0 else 'end'))
         return end
+
+    def route_group(self,items,bounds):
+        refs = {c.ref for c in items}
+        points = {p:point for p,point in self.points.items() if p.split('.')[0] in refs}
+        names = set(points)
+        available = [n for n in self.nets if set(n.pins)<=names]
+        if not available:
+            return
+        obstacles = [(x+4,y-6,x+w-3,y+h+2) for ref,(x,y,w,h) in self.boxes.items() if ref in refs]
+        candidates={net.name for net in available}
+        boxes=self.stubs+self.captions
+        boxes += [self.text_box(x+offset,y+4,net_label(net),anchor)
+                  for pin,net,x,y,offset,anchor in self.pending_names
+                  if pin in points and net not in candidates]
+        obstacles += [r for r in boxes if bounds[0]<=r[0]<=bounds[2] and bounds[1]<=r[1]<=bounds[3]]
+        attempts = [route_orthogonal(points,available,obstacles,bounds,allow_crossings=allow) or {}
+                    for allow in (False,True)]
+        result = max(attempts,key=len)
+        for net in available:
+            if net.name in result:
+                self.elements.extend(result[net.name])
+                self.terminal_pins.update(net.pins)
 
     def board(self,c,x,y):
         w,h = 260,575
@@ -115,10 +164,10 @@ class Sheet:
         self.path(f'M {x+108} {g} H {x+79} l 8 -4 m -8 4 l 8 4','symbol')
         for pin,px,py,align in [('G',left,g,'start'),('D',right,d,'end'),('S',right,source,'end')]:
             net=self.connected.get(f'{c.ref}.{pin}')
-            self.mark(c,pin,px,py,net)
+            self.mark(c,pin,px,py,net,'left' if pin=='G' else 'right')
             self.text(px,py-6,pin,'pin',align)
             if net:
-                self.text(px,py+15,net_label(net),'net',align)
+                self.pending_names.append((f'{c.ref}.{pin}',net,px,py,(-8 if pin=='G' else 8),('end' if pin=='G' else 'start')))
         self.text(x+78,y+105,c.value,'small','middle')
 
     def passive(self,c,x,y,pins):
@@ -143,10 +192,11 @@ class Sheet:
             else:
                 self.text(x+74,cy+4,'BZ','small','middle')
         for pin,px,net,align in [(pins[0],x+2,net_a,'start'),(pins[1],x+156,net_b,'end')]:
-            self.mark(c,pin,px,cy,net)
+            side = 'left' if pin==pins[0] else 'right'
+            self.mark(c,pin,px,cy,net,side)
             self.text(px,cy-7,terminal_label(c,spec,pin),'pin',align)
             if net:
-                self.text(px,cy+17,net_label(net),'net',align)
+                self.pending_names.append((f'{c.ref}.{pin}',net,px,cy,-8 if side=='left' else 8,'end' if side=='left' else 'start'))
         self.text(x+78,cy+33,c.value,'small','middle')
 
     def divider(self,group,x,y):
@@ -163,26 +213,32 @@ class Sheet:
         source_y = y+88
         endpoint = self.port(sensor,raw_pin,x+148,source_y,1,True,False)
         start, stop, dot = x+211,x+288,x+325
-        self.path(f'M {endpoint} {source_y} H {start} M {stop} {source_y} H {x+405}')
+
         self.elements.append(f'<rect x="{start}" y="{source_y-10}" width="{stop-start}" height="20" class="symbol"/>')
         self.boxes[top.ref]=(start,source_y-10,stop-start,20)
         self.text((start+stop)/2,source_y-17,f'{top.ref} · {top.value.replace("kohm","kΩ")}','small','middle')
         raw_net = self.connected[f'{sensor.ref}.{raw_pin}']
         divided = self.connected[f'{top.ref}.2']
-        self.mark(top,'1',start,source_y,raw_net)
+        self.wire(raw_net,endpoint,source_y,start,source_y)
+        self.wire(divided,stop,source_y,dot,source_y)
+        self.wire(divided,dot,source_y,x+405,source_y)
+        self.wire(divided,dot,source_y,dot,source_y+22)
+        self.mark(top,'1',start,source_y,raw_net,'left')
         self.mark(top,'2',stop,source_y,divided)
         self.text(start-3,source_y+14,'1','pin')
         self.text(stop+3,source_y+14,'2','pin')
-        self.mark(bottom,'1',dot,source_y,divided,True)
-        self.text(x+413,source_y+4,divided,'net')
-        self.path(f'M {dot} {source_y} V {source_y+22} M {dot} {source_y+55} V {source_y+70}')
+        self.mark(bottom,'1',dot,source_y+22,divided,'top')
+        self.elements.append(f'<circle cx="{dot}" cy="{source_y}" r="3.5" fill="#136451" data-junction-net="{divided}"/>')
+        self.named(divided,x+405,source_y)
+        self.wire('GND',dot,source_y+55,dot,source_y+70)
         self.elements.append(f'<rect x="{dot-9}" y="{source_y+22}" width="18" height="33" class="symbol"/>')
         self.boxes[bottom.ref]=(dot-9,source_y+22,18,33)
-        self.mark(bottom,'2',dot,source_y+70,'GND')
+        self.mark(bottom,'2',dot,source_y+55,'GND','bottom')
+        self.named('GND',dot,source_y+70)
         self.text(dot-14,source_y+19,'1','pin')
         self.text(dot-14,source_y+63,'2','pin')
         self.text(dot+15,source_y+42,f'{bottom.ref} · {bottom.value.replace("kohm","kΩ")}','small')
-        self.text(dot+8,source_y+75,'GND','net')
+
 
 
 def divider_matches(sheet, items):
@@ -210,7 +266,7 @@ def render_wiring(design):
     def render_group(group,items,x,y):
         is_divider = len(items)==3 and divider_matches(sheet,items)
         rows = [items[i:i+2] for i in range(0,len(items),2)]
-        sizes = [max(77,max(len(sheet.catalog[c.part]['pins']) for c in row)*22+54) for row in rows]
+        sizes = [max(77,max(len(sheet.catalog[c.part]['pins']) for c in row)*22+67) for row in rows]
         h = 222 if is_divider else 54+sum(sizes)
         sheet.rect(x,y,497,h,'panel')
         sheet.text(x+19,y+24,group,'section')
@@ -222,6 +278,8 @@ def render_wiring(design):
                 for i,c in enumerate(row):
                     sheet.symbol(c,x+19+i*246,py)
                 py+=size
+        if not is_divider:
+            sheet.route_group(items,(x+3,y+29,x+494,y+h-4))
         return h
 
     lcd = parts.pop('I²C LCD',[])
@@ -233,18 +291,22 @@ def render_wiring(design):
         index = min(range(2),key=grid_y.__getitem__)
         x,y = 555+index*519,grid_y[index]
         grid_y[index]+=render_group(group,items,x,y)+18
+    for pin,net,x,y,offset,anchor in sheet.pending_names:
+        if pin not in sheet.terminal_pins:
+            sheet.named(net,x,y,offset,anchor)
     height = max(*grid_y,left_bottom)+20
-    header = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="wiring-title">
+    header = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="wiring-title" data-crossing-style="junction-dot">
     <style>
     text{{font:13px DejaVu Sans,sans-serif;fill:#172b37}} .header{{font-size:25px;font-weight:bold}} .section{{font-size:17px;font-weight:bold}} .part{{font-weight:bold;font-size:11px}}
     .pin{{font-size:10px}} .net{{font-size:10px;font-weight:bold;fill:#136451}} .small{{font-size:10px}}
     .panel{{fill:#fff;stroke:#d1dce5}} .module{{fill:#edf4f8;stroke:#5d798d}} .board{{fill:#e3eff6;stroke:#31586f;stroke-width:2}}
     .board-title{{font-size:17px;font-weight:bold}} .board-sub{{font-size:12px;font-weight:bold}}
+    .terminal{{fill:#fff;stroke:#136451;stroke-width:1.5}}
     .wire,.symbol,.open{{fill:none;stroke:#136451;stroke-width:1.5}} .symbol{{stroke:#253d4d}} .open{{stroke:#8a4d38}} .optional{{stroke-dasharray:3 2}}
     </style>
     <rect width="100%" height="100%" fill="#f4f7fa"/>
     <title id="wiring-title">{escape(design.title)}</title>'''
     sheet.text(36,42,design.title,'header')
-    sheet.text(36,69,'Matching labels identify one electrical net. × marks an open pin. Dashed leads belong to the optional module.')
+    sheet.text(36,69,'Solid wires join pins and junctions. A named terminal (○) joins the same name across groups. × marks an open pin.')
     sheet.text(36,91,'External +5 V stays off the DevKit 5V header. Relay contacts use an isolated low-voltage lamp loop.')
     return header+'\n'+'\n'.join(sheet.elements)+'</svg>',sheet.boxes,(width,height)

@@ -1,0 +1,12 @@
+{
+  "water_level_analog": ["water level sensor", "analog water level probe", "water level detection module", "liquid level water sensor"],
+  "hc_sr501": ["hc-sr501 pir motion sensor", "motion detector hc-sr501", "hc sr501 infrared presence sensor", "pir module model hc-sr501"],
+  "hc_sr04": ["hc-sr04 ultrasonic module", "upper hc-sr04", "lower hc-sr04", "distance sensor hc sr04", "ultrasonic ranging module hc-sr04"],
+  "mq6_module": ["mq-6 lpg gas sensor module", "lpg sensor mq6 analog output", "mq 6 gas detector module", "combustible gas module mq-6"],
+  "ir_flame_module": ["blue ir flame sensor module", "infrared flame detector board", "ir flame module", "flame detection infrared module"],
+  "hw484_optional": ["red hw-484 v0.2 module", "optional hw484 board", "hw 484 v0.2 optional sensor", "unconfirmed hw-484 module"],
+  "dht22_bare": ["bare four-pin dht22", "dht22 temperature humidity sensor", "dht22 four pin digital sensor", "humidity and temperature dht22"],
+  "sg90_external": ["sg90 servo", "micro servo sg90", "sg90 analog actuator", "sg90 motor servo"],
+  "relay_5v_3v3_input": ["single-channel 5 v relay module", "5v one channel relay module", "single relay module 5 v", "5 v relay breakout"],
+  "buzzer_bare": ["buzzer", "bare two-pin buzzer", "two pin sounder buzzer", "two terminal magnetic buzzer"]
+}

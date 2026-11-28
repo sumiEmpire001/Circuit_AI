@@ -110,9 +110,29 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False):
     for ref,(x,y,w,h) in boxes.items():
         pad_y = 27 if ref in vertical_refs else 5
         rects.append((x-27,y-pad_y,x+w+27,y+h+pad_y))
+    catalog = design.catalog()
+    parts = {component.ref: catalog[component.part] for component in design.components}
+
+    def is_supply(net):
+        return any(parts[ref]['pins'][pin] in {'power_out','power_in','ground'}
+                   for ref,pin in (terminal.split('.') for terminal in net.pins))
+
+    routes = route_orthogonal(points,design.nets,rects,(10,70,width-10,height-10),
+                              is_supply,allow_crossings,rails_first)
+    if routes is None:
+        return None
+    output = [item for route in routes.values() for item in route]
+    svg = svg.replace('<g class="component"', '\n'.join(output)+'\n<g class="component"',1)
+    return svg,boxes,size
+
+
+def route_orthogonal(points,nets,rects,bounds,is_supply=lambda net: False,
+                     allow_crossings=False,rails_first=False):
+    """Route whole nets between explicit pin endpoints within the supplied drawing bounds."""
     terminal_dirs={(x,y):side for x,y,side in points.values()}
     if len(terminal_dirs)!=len(points): return None
-    xs={20,width-20};ys={80,height-20}
+    left,top,right,bottom = bounds
+    xs={left+10,right-10};ys={top+10,bottom-10}
     for a,b,c,d in rects:
         xs.update((a-15,c+15));ys.update((b-15,d+15))
     outward={'left':(-1,0),'right':(1,0),'top':(0,-1),'bottom':(0,1)}
@@ -124,8 +144,8 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False):
         else:
             xs.update((x,x-12,x+12))
             ys.update(y+dy*offset for offset in (0,4,8,12,16))
-    xs=sorted(x for x in xs if 10<=x<=width-10)
-    ys=sorted(y for y in ys if 70<=y<=height-10)
+    xs=sorted(x for x in xs if left<=x<=right)
+    ys=sorted(y for y in ys if top<=y<=bottom)
     if len(xs)*len(ys)>16000: return None
     ix={x:i for i,x in enumerate(xs)};iy={y:i for i,y in enumerate(ys)}
     def legal(p,q):
@@ -160,19 +180,14 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False):
         return [(xs[i],a[1]) for i in range(ix[a[0]],ix[b[0]]+dx,dx)]
 
     occupied={}
-    output=[]
-    catalog = design.catalog()
-    parts = {component.ref: catalog[component.part] for component in design.components}
-    def is_supply(net):
-        return any(parts[ref]['pins'][pin] in {'power_out','power_in','ground'}
-                   for ref,pin in (terminal.split('.') for terminal in net.pins))
+    routes={}
 
     def order(net):
         if allow_crossings and not rails_first:
             return (is_supply(net), len(net.pins), net.name)
         return (False,-len(net.pins),net.name)
 
-    for net in sorted(design.nets,key=order):
+    for net in sorted(nets,key=order):
         pins=sorted(points[p][:2] for p in net.pins)
         if len(pins)<2 or any(x not in ix or y not in iy for x,y in pins):
             continue
@@ -205,6 +220,7 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False):
                     graph[q].add(p)
         else:
             name=escape(net.name)
+            output=routes.setdefault(net.name,[])
             for location, adjacent in graph.items():
                 directions={axis(location, other) for other in adjacent}
                 can_cross=len(adjacent)==2 and len(directions)==1 and location not in terminal_dirs
@@ -215,5 +231,4 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False):
             for (x,y),adjacent in sorted(graph.items()):
                 if len(adjacent)>=3:
                     output.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#285b36" data-junction-net="{name}"/>')
-    svg=svg.replace('<g class="component"', '\n'.join(output)+'\n<g class="component"',1)
-    return svg,boxes,size
+    return routes

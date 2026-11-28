@@ -49,7 +49,11 @@ def test_exact_user_brief_with_svg_and_table():
     assert {'A1.J2_19','U5.DO','U6.AO','U7.A0','U8.3','K1.NC'}<=open_pins
     values={c['ref']:c['value'] for c in data['design']['components']}
     assert [values[f'R{i}'] for i in range(1,8)]==['10 kohm','15 kohm']*3+['10 kohm']
-    assert [e.get('r') for e in svg.iter() if e.get('data-pin') in {'R2.1','R4.1','R6.1'}]==['4']*3
+    junctions={e.get('data-junction-net') for e in svg.iter() if e.get('data-junction-net')}
+    assert {'GPIO36','GPIO39','GPIO35','BUZ_GATE'}<=junctions
+    assert set(data['routing_audit']['verified_nets'])==expected.keys()
+    assert len(data['routed_nets'])==12
+    assert not data['routing_audit']['interrupted_nets']
     assert client.post('/v2/render',json={'design':data['design']}).json()['connection_table']==data['connection_table']
 
 
@@ -81,3 +85,33 @@ def test_remappable_power_sensor_lcd_and_output_briefs(first,second,servo):
 def test_rejects_conflicting_or_unsafe_instructions(unsafe):
     result=client.post('/v2/draft',json={'prompt':unsafe})
     assert result.status_code==422,result.text[:200]
+
+
+def test_composed_brief_with_unseen_module_headings():
+    prompt = PROMPT.replace('Upper HC-SR04:', 'Rear distance module (HC-SR04):')
+    prompt = prompt.replace('HC-SR501 PIR motion sensor:', 'PIR occupancy module (HC SR501):')
+    prompt = prompt.replace('Bare four-pin DHT22:', 'DHT22 bare humidity probe:')
+    response = client.post('/v2/draft',json={'prompt':prompt})
+    assert response.status_code==200
+    assert {n['name']:set(n['pins']) for n in response.json()['design']['nets']}=={
+        n:set(pins.split()) for n,pins in EXPECTED.items()}
+
+
+@pytest.mark.parametrize('heading',['HC-SR05 distance module','DHT22 three-pin breakout',
+                                   'HC-SR04 or HC-SR501'])
+def test_rejects_unknown_or_ambiguous_module_heading(heading):
+    response = client.post('/v2/draft',json={'prompt':PROMPT.replace('Upper HC-SR04:',heading+':')})
+    assert response.status_code==422
+
+
+def test_independent_wiring_auditor_rejects_tampering():
+    from app.wiring_audit import verify_wiring
+    response=client.post('/v2/draft',json={'prompt':PROMPT})
+    svg=response.json()['image']['svg']
+    expected={net:pins.split() for net,pins in EXPECTED.items()}
+    assert verify_wiring(svg,expected)['passed']
+    assert not verify_wiring(svg.replace('data-terminal-net="GPIO36"', 'data-terminal-net="GPIO39"',1),expected)['passed']
+    assert not verify_wiring(svg.replace('data-pin="R1.1"', 'data-pin="R2.1"',1),expected)['passed']
+    assert not verify_wiring(svg.replace('data-junction-net="GPIO36"', '',1),expected)['passed']
+    without_raw=re.sub(r'<path [^>]*data-route-net="U3_ECHO_RAW"[^>]*/>', '', svg)
+    assert not verify_wiring(without_raw,expected)['passed']

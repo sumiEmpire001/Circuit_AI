@@ -26,7 +26,7 @@ function syncJSON(){if(design)$('jsonEditor').value=JSON.stringify(design,null,2
 async function api(path,body){const headers={'Content-Type':'application/json'};if($('key').value)headers['X-API-Key']=$('key').value;const r=await fetch(path,{method:body?'POST':'GET',headers,body:body?JSON.stringify(body):undefined});let d;try{d=await r.json()}catch{throw Error('Server returned an unreadable response. Please retry.')}if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:JSON.stringify(d.detail||d));return d}
 async function run(work){if(busy)return;busy=true;document.querySelectorAll('button,input,select,textarea').forEach(b=>b.disabled=true);try{await work()}catch(e){status(e.message)}finally{busy=false;document.querySelectorAll('button,input,select,textarea').forEach(b=>b.disabled=false)}}
 function save(){try{localStorage.setItem('circuit-ai-draft-v2',JSON.stringify(design))}catch{}}
-function accept(r){Object.assign(symbols,r.symbol_parts);design=r.design;currentSVG=r.image.svg;dirty=false;$('canvas').innerHTML=currentSVG;$('count').textContent=`${design.components.length} components · ${design.nets.length} nets`;renderTables();syncJSON();save();showValidation(r.validation);showWiringTable(r.connection_table);showCalculations(r.calculations);initTrace(r.routing_audit);status(design.presentation==='wiring'?`Wiring draft ready · ${design.nets.length} named nets · See the connection table.`:`Draft ready · ${r.routed_nets?.length??0} routed nets · ${r.unrouted_nets?.length??0} label-only nets · ${r.routing_audit?.conflicts.length??0} visible cross-net contacts · ${r.routing_audit?.continuous_nets?.length??0} continuous nets. Review before building.`);installDrag()}
+function accept(r){Object.assign(symbols,r.symbol_parts);design=r.design;currentSVG=r.image.svg;dirty=false;$('canvas').innerHTML=currentSVG;$('count').textContent=`${design.components.length} components · ${design.nets.length} nets`;renderTables();syncJSON();save();showValidation(r.validation);showWiringTable(r.connection_table);showCalculations(r.calculations);initTrace(r.routing_audit);status(design.presentation==='wiring'?`Verified schematic · ${r.routed_nets.length} continuous nets · ${r.unrouted_nets.length} via named terminals.`:`Draft ready · ${r.routed_nets?.length??0} routed nets · ${r.unrouted_nets?.length??0} label-only nets · ${r.routing_audit?.conflicts.length??0} visible cross-net contacts · ${r.routing_audit?.continuous_nets?.length??0} continuous nets. Review before building.`);installDrag()}
 let routeAudit;
 function initTrace(audit){
   routeAudit=audit;
@@ -42,11 +42,12 @@ function traceNet(){
   if(!svg)return;
   const selected=$('netTrace').value, net=design.nets.find(n=>n.name===selected);
   svg.classList.toggle('tracing',Boolean(net));
-  for(const node of svg.querySelectorAll('[data-route-net],[data-junction-net],[data-label-net],[data-pin]')){
-    const name=node.dataset.routeNet??node.dataset.junctionNet??node.dataset.labelNet??node.dataset.net;
+  for(const node of svg.querySelectorAll('[data-route-net],[data-junction-net],[data-label-net],[data-terminal-net],[data-pin]')){
+    const name=node.dataset.routeNet??node.dataset.junctionNet??node.dataset.labelNet??node.dataset.terminalNet??node.dataset.net;
     node.classList.toggle('trace-match',Boolean(net)&&name===selected);
   }
   const path=routeAudit?.continuous_nets?.includes(selected)?'Continuous wire':
+    routeAudit?.terminal_connected_nets?.includes(selected)?'Verified via named terminals':
     routeAudit?.label_only_nets?.includes(selected)?'Label-only connection':'Interrupted wire';
   $('traceInfo').textContent=net?path+' · '+net.pins.join(', '):'';
 }
