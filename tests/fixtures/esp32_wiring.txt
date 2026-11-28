@@ -1,0 +1,69 @@
+Generate a complete, readable wiring schematic for an ESP32-WROOM-32
+DevKit with the components and exact connections below. Label both ends
+of every wire with the actual module pin and ESP32 GPIO. Use the ESP32
+DevKit board symbol with its header pins.
+
+POWER
+- Power the ESP32 DevKit through USB.
+- Use a separate regulated 5 V supply for the 5 V modules.
+- Connect the 5 V supply negative and ESP32 GND to a common GND net.
+- Keep the external +5 V rail separate from the ESP32 VIN/5V pin.
+- Use the ESP32 3V3 pin for the 3.3 V modules and the level shifter LV pin.
+- Show low-voltage DC wiring only. Exclude the household AC socket and lamp.
+
+SENSORS
+1. Water level sensor: + to 3V3, − to GND, S to GPIO34.
+2. HC-SR501 PIR motion sensor: VCC to 5 V, GND to GND, OUT to GPIO27.
+3. Upper HC-SR04: VCC to 5 V, GND to GND, TRIG to GPIO25.
+   Route ECHO through a 10 kΩ resistor to GPIO36 (VP).
+   Place a 15 kΩ resistor from the GPIO36 junction to GND.
+4. Lower HC-SR04: VCC to 5 V, GND to GND, TRIG to GPIO26.
+   Route ECHO through a separate 10 kΩ resistor to GPIO39 (VN).
+   Place a separate 15 kΩ resistor from the GPIO39 junction to GND.
+5. MQ-6 LPG gas sensor module: VCC to 5 V, GND to GND.
+   Route AO through a 10 kΩ resistor to GPIO35.
+   Place a separate 15 kΩ resistor from the GPIO35 junction to GND.
+   Leave DO unconnected.
+6. Blue IR flame sensor module: VCC to 3V3, GND to GND, DO to GPIO18.
+   Leave AO unconnected.
+7. Red HW-484 V0.2 module: show as optional. Connect + to 3V3,
+   G to GND, and D0 to GPIO19 only if the module supports 3.3 V.
+   Leave A0 unconnected. Annotate that its exact sensor type is unconfirmed
+   and it is disabled by default in the sketch.
+8. Bare four-pin DHT22: VCC to 3V3, DATA to GPIO4, GND to GND.
+   Add a 10 kΩ pull-up from DATA to 3V3. Leave NC unconnected.
+
+I2C LCD
+9. Use a 16×2 LCD with a four-pin 5 V I²C backpack.
+   Connect LCD VCC to 5 V and LCD GND to common GND.
+   Use a bidirectional I²C level shifter with LV to 3V3, HV to 5 V,
+   and GND to common GND. Wire the channels as follows:
+   - ESP32 GPIO21 (SDA) → LV1. HV1 → LCD SDA.
+   - ESP32 GPIO22 (SCL) → LV2. HV2 → LCD SCL.
+   Show the four backpack connections. Omit parallel LCD wiring.
+
+OUTPUTS
+10. SG90 servo: signal to GPIO23, red to an external supply within the
+    servo's voltage rating, and brown/black to common GND.
+11. Single-channel 5 V relay module: VCC to 5 V, GND to GND, IN to
+    GPIO32. Specify a module with a 3.3 V-compatible control input.
+    Annotate that the sketch defaults to active-low. Label COM, NO and NC.
+    Show a low-voltage test load on the contacts: battery positive to COM,
+    NO to test lamp positive, and lamp negative to battery negative.
+    Leave NC open.
+12. Buzzer: GPIO33 controls a transistor driver for the bare two-pin
+    buzzer. Use the buzzer's rated supply voltage and common GND.
+    Label the driver as active-high to match the sketch defaults.
+    Include a flyback diode across the buzzer if it is magnetic.
+
+SCHEMATIC CHECKS
+- Use standard symbols, readable reference designators, and distinct
+  3V3, +5V, and GND labels.
+- Show three separate 10 kΩ / 15 kΩ voltage dividers. Each ESP32 input
+  must connect at its own divider junction.
+- Mark electrical junctions with dots. A wire crossing without a junction
+  dot must have no connection. Mark unused pins with no-connect symbols.
+- Group sensors, LCD, and outputs so the wiring is easy to trace.
+- Verify there are no duplicated GPIO assignments, unintended connections,
+  or direct 5 V signal paths to ESP32 pins.
+- Include a pin-to-pin connection table alongside the schematic.

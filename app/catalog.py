@@ -1,5 +1,6 @@
 """Versioned logical pin catalog. Generic symbols do not claim package pinouts."""
 from app.package_catalog import PACKAGE_CATALOG
+from app.controller_parts import CONTROLLER_PARTS
 
 def part(name, symbol, pins, required=(), voltage=None, source=None):
     return dict(name=name, symbol=symbol, pins=pins, required=list(required), voltage=voltage, source=source)
@@ -144,3 +145,5 @@ CATALOG['adc0804lcn'] = dict(part(
     ))), supply_range=(4.5,5.5))
 
 CATALOG.update(PACKAGE_CATALOG)
+
+CATALOG.update(CONTROLLER_PARTS)

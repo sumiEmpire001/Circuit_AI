@@ -17,6 +17,8 @@ from app.circuitlm import draft_local
 from app.design import Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
 from app.route_repair import render_repaired, route_names
+from app.route_guard import audit_routes
+from app.wiring_render import connection_table, render_wiring
 from app.symbol_library import LICENSE, SOURCE, normalized, registry, specification
 
 router=APIRouter()
@@ -82,11 +84,16 @@ def automatic_design(prompt):
 
 def result_for(design,image_format='svg'):
     validation=check_design(design)
-    svg,boxes,size,routing_audit=render_repaired(design,validation)
+    if design.presentation=='wiring':
+        svg,boxes,size=render_wiring(design)
+        routing_audit=audit_routes(svg)
+    else:
+        svg,boxes,size,routing_audit=render_repaired(design,validation)
     # Persist positions to make drag/edit/import round trips deterministic.
     data=design.model_dump(exclude_none=True)
-    for c in data['components']:
-        x,y,_,_=boxes[c['ref']];c['position']={'x':x,'y':y}
+    if design.presentation!='wiring':
+        for c in data['components']:
+            x,y,_,_=boxes[c['ref']];c['position']={'x':x,'y':y}
     image={'mime_type':'image/svg+xml','svg':svg}
     if image_format=='png':
         zoom=min(2,4096/max(size))
@@ -95,7 +102,7 @@ def result_for(design,image_format='svg'):
     symbol_parts = {c.part:specification(c.part) for c in design.components if c.part in registry()}
     return dict(schema_version='2.0',design=data,validation=validation,image=image,symbol_parts=symbol_parts,
                 routing='Continuous wire routes where feasible; matching labels connect unrouted nets. Interior wire crossings connect only at junction dots.',
-                routing_audit=routing_audit,
+                routing_audit=routing_audit, connection_table=connection_table(design) if design.presentation=='wiring' else [],
                 calculations=calculate(design,validation),
                 routed_nets=sorted(route_names(svg)),
                 unrouted_nets=sorted(set(n.name for n in design.nets)-route_names(svg)),

@@ -25,6 +25,7 @@ class Component(Strict):
     part: str = Field(pattern=ID)
     value: str = Field(default='',max_length=80)
     position: Position | None = None
+    section: str | None = Field(default=None, min_length=1, max_length=80)
 class Net(Strict):
     name: str = Field(pattern=ID)
     pins: list[str] = Field(min_length=2,max_length=400)
@@ -33,12 +34,15 @@ class Design(Strict):
     components: list[Component] = Field(min_length=1,max_length=200)
     nets: list[Net] = Field(default_factory=list,max_length=1000)
     custom_parts: dict[str,CustomPart] = Field(default_factory=dict,max_length=100)
+    presentation: Literal['wiring'] | None = None
     notes: list[str] = Field(default_factory=list,max_length=40)
     @model_validator(mode='after')
     def valid(self):
         if any(len(n)>1000 for n in self.notes): raise ValueError('Note exceeds 1000 characters')
         if any(not re.fullmatch(ID,k) for k in self.custom_parts): raise ValueError('Invalid custom part identifier')
         if self.custom_parts.keys() & (CATALOG.keys() | registry().keys()): raise ValueError('Custom parts cannot override built-in definitions')
+        if self.presentation=='wiring' and not any(c.part=='esp32_devkitc_v4' and c.section=='Controller' for c in self.components):
+            raise ValueError('Wiring presentation requires an ESP32 DevKitC in the Controller section.')
         refs = {c.ref:c for c in self.components}
         if len(refs)!=len(self.components): raise ValueError('Duplicate component reference')
         catalog = self.catalog()
@@ -128,6 +132,7 @@ def check_design(design):
             sig=pin_net.get(f'{c.ref}.SIG')
             if sig is not None and sig in (pin_net.get(f'{c.ref}.VCC'),pin_net.get(f'{c.ref}.GND')):
                 issue(c.ref,'servo_signal_rail','Servo signal is tied directly to its power or ground rail',True)
+    raw_outputs = {'hc_sr04':'ECHO','mq6_module':'AO'}
     for n in design.nets:
         info=[]
         for p in n.pins:
@@ -140,6 +145,17 @@ def check_design(design):
                  if p in spec.get('open_collector', ()) or p in spec.get('open_drain', ())}
         driven = roles.count('output')-len(sinks)
         if 'power_out' in roles and 'ground' in roles: issue(n.name,'power_short','Supply output and ground are directly connected',True)
+        controller_signals = [(r,p) for r,p,role,s in info
+                              if refs[r].part=='esp32_devkitc_v4' and 'GPIO' in s['pin_labels'][p]]
+        if controller_signals:
+            unsafe = any(raw_outputs.get(refs[r].part)==p or (refs[r].part=='i2c_shifter_2ch' and p in {'HV1','HV2'})
+                         or (refs[r].part=='lcd1602_i2c_5v' and p in {'SDA','SCL'})
+                         or (refs[r].part=='dc_source' and p=='+' and (voltage(refs[r].value) or 0)>3.3)
+                         for r,p,_,_ in info)
+            if unsafe:
+                issue(n.name,'esp32_overvoltage','ESP32 GPIO requires an appropriate divider or level shifter for this signal.',True)
+            if len(controller_signals)>1:
+                issue(n.name,'esp32_gpio_tie','Multiple ESP32 GPIO pins share one wiring net.',True)
         if driven>1: issue(n.name,'output_conflict','Multiple driven outputs share this net',True)
         if sinks and (driven or 'power_out' in roles):
             issue(n.name, 'open_collector_conflict', 'Open-collector or open-drain output shares a net with a driven output or direct supply', True)
