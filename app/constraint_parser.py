@@ -32,6 +32,7 @@ UNIT_FAMILIES = {
     'potentiometer': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm'},
     'capacitor': {'pf': 'pF', 'nf': 'nF', 'uf': 'uF', 'mf': 'mF', 'f': 'F'},
     'inductor': {'nh': 'nH', 'uh': 'uH', 'mh': 'mH', 'h': 'H'},
+    'fuse': {'ma': 'mA', 'a': 'A'},
 }
 UNIT_FAMILIES['capacitor_polarized'] = UNIT_FAMILIES['capacitor']
 VALUE = re.compile(rf'({NUMBER})\s*([a-zA-ZµμΩ]+)')

@@ -55,7 +55,7 @@ CATALOG.update({
  'pmos': part('Generic P-channel MOSFET','custom',{'G':'input','D':'passive','S':'passive'},('G','D','S')),
  'relay_spdt': part('Generic SPDT relay (coil rating required)','custom',{'COIL1':'passive','COIL2':'passive','COM':'passive','NO':'passive','NC':'passive'},('COIL1','COIL2','COM')),
  'dc_motor': part('Brushed DC motor (rating required)','motor',{'+':'passive','-':'passive'},('+','-')),
- 'fuse': part('Fuse (rating required)','custom',{'1':'passive','2':'passive'},('1','2')),
+ 'fuse': part('Fuse (rating required)','fuse',{'1':'passive','2':'passive'},('1','2')),
 })
 
 # Manufacturer-documented logical interfaces. Physical package mapping is separate.

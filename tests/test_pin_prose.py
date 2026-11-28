@@ -78,3 +78,15 @@ def test_unnamed_join_cannot_short_two_named_nets_silently():
     result=submit(PROMPT+' Join R2.2 and R3.2.')
     assert result.status_code==422
     assert 'OUTPUT, RETURN' in result.json()['detail']
+
+
+@pytest.mark.parametrize('current,status', [('100 mA',200),('.25 A',200),('0 A',422),('100 mV',422)])
+def test_fuse_declaration_uses_positive_current_units(current,status):
+    response=submit(
+        f'Use a 5 V DC source named V1, a {current} fuse named F1 and a 470 ohm resistor named R1. '
+        'Connect V1 positive to F1.1. Connect F1.2 to R1.1. Connect R1.2 to V1 negative.'
+    )
+    assert response.status_code==status
+    if status==200:
+        fuse=next(c for c in response.json()['design']['components'] if c['ref']=='F1')
+        assert fuse['value']==(f'0{current}' if current.startswith('.') else current)

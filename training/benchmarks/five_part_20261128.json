@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-28",
+  "cases": [
+    {
+      "id": "fused_switch_indicator",
+      "kind": "pin prose",
+      "prompt": "Use a 5 V DC source named V1, a 100 mA fuse named F1, a switch named S1, a 470 ohm resistor named R1, and a red LED named D1. Connect V1 positive to F1.1 on net SUPPLY. Connect F1.2 to S1.1 on net FUSED. Connect S1.2 to R1.1 on net ENABLED. Connect R1.2 to D1.A on net LED_IN. Connect D1.K to V1 negative on net RETURN.",
+      "components": {"V1":["dc_source","5 V"],"F1":["fuse","100 mA"],"S1":["switch",""],"R1":["resistor","470 ohm"],"D1":["led","Red"]},
+      "nets": {"SUPPLY":["V1.+","F1.1"],"FUSED":["F1.2","S1.1"],"ENABLED":["S1.2","R1.1"],"LED_IN":["R1.2","D1.A"],"RETURN":["D1.K","V1.-"]}
+    },
+    {
+      "id": "rlc_test_output",
+      "kind": "pin prose",
+      "prompt": "Use a 3.3 V DC source named V1, a 220 ohm resistor named R1, a 1 mH inductor named L1, a 100 nF capacitor named C1 and a connector named J1. Join V1 positive and R1.1 on net DRIVE. Connect R1.2 to L1.1 on net SERIES. Join L1.2, C1.1 and J1.1 on net OUTPUT. Join V1 negative, C1.2 and J1.2 on net RETURN.",
+      "components": {"V1":["dc_source","3.3 V"],"R1":["resistor","220 ohm"],"L1":["inductor","1 mH"],"C1":["capacitor","100 nF"],"J1":["connector2",""]},
+      "nets": {"DRIVE":["V1.+","R1.1"],"SERIES":["R1.2","L1.1"],"OUTPUT":["L1.2","C1.1","J1.1"],"RETURN":["V1.-","C1.2","J1.2"]}
+    },
+    {
+      "id": "light_sensor_filtered",
+      "kind": "pin prose",
+      "prompt": "Use a 3.3 V DC source named V1, an ldr named LS1, a 10 kohm resistor named R1, a 47 nF capacitor named C1 and a connector named J1. Connect V1 positive to LS1.1 on net EXCITE. Join LS1.2, R1.1, C1.1 and J1.1 on net SENSE. Join V1 negative, R1.2, C1.2 and J1.2 on net RETURN.",
+      "components": {"V1":["dc_source","3.3 V"],"LS1":["ldr",""],"R1":["resistor","10 kohm"],"C1":["capacitor","47 nF"],"J1":["connector2",""]},
+      "nets": {"EXCITE":["V1.+","LS1.1"],"SENSE":["LS1.2","R1.1","C1.1","J1.1"],"RETURN":["V1.-","R1.2","C1.2","J1.2"]}
+    },
+    {
+      "id": "relay_self_indication",
+      "kind": "pin prose",
+      "prompt": "Use a 5 V DC source named V1, a switch named S1, a relay_spdt named K1, a diode named D1 and a lamp_bulb named L1. Connect V1 positive to S1.1 on net SUPPLY. Join S1.2, K1.COIL1, K1.COM and D1.K on net SWITCHED. Join K1.COIL2, D1.A, L1.2 and V1 negative on net RETURN. Connect K1.NO to L1.1 on net LAMP.",
+      "components": {"V1":["dc_source","5 V"],"S1":["switch",""],"K1":["relay_spdt",""],"D1":["diode",""],"L1":["lamp_bulb",""]},
+      "nets": {"SUPPLY":["V1.+","S1.1"],"SWITCHED":["S1.2","K1.COIL1","K1.COM","D1.K"],"RETURN":["K1.COIL2","D1.A","L1.2","V1.-"],"LAMP":["K1.NO","L1.1"]}
+    },
+    {
+      "id": "reverse_input_protection",
+      "kind": "pin prose",
+      "prompt": "Use a 9 V DC source named V1, a diode named D1, a 10 uF polarized capacitor named C1, a 4.7 kohm resistor named R1 and a connector named J1. Connect V1 positive to D1.A on net RAW. Join D1.K, C1.+, R1.1 and J1.1 on net PROTECTED. Join V1 negative, C1.-, R1.2 and J1.2 on net RETURN.",
+      "components": {"V1":["dc_source","9 V"],"D1":["diode",""],"C1":["capacitor_polarized","10 uF"],"R1":["resistor","4.7 kohm"],"J1":["connector2",""]},
+      "nets": {"RAW":["V1.+","D1.A"],"PROTECTED":["D1.K","C1.+","R1.1","J1.1"],"RETURN":["V1.-","C1.-","R1.2","J1.2"]}
+    },
+    {
+      "id": "four_point_five_volt_latch",
+      "kind": "functional",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc00.pdf",
+      "prompt": "Design an active-low SR latch using two NAND gates from an SN74HC00N and a 4.5 V DC supply. Use a 22 kohm pull-up on reset, bring out set and reset on a header, and take Q out on a separate connector. Ground the unused gates’ inputs.",
+      "components": {"V1":["dc_source","4.5 V"],"U1":["sn74hc00n",""],"R1":["resistor","22 kohm"],"J1":["connector3",""],"J2":["connector2",""]},
+      "nets": {"VCC":["V1.+","R1.1","U1.14"],"RETURN":["V1.-","U1.7","J1.3","J2.2","U1.9","U1.10","U1.12","U1.13"],"RESET_N":["J1.1","R1.2","U1.1"],"SET_N":["J1.2","U1.5"],"Q":["U1.6","U1.2","J2.1"],"Q_N":["U1.3","U1.4"]}
+    }
+  ]
+}

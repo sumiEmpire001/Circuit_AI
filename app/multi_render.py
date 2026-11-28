@@ -271,6 +271,9 @@ def render_design(design,validation,route_order=None):
                     line(f'M {x+78} {cy-40} l 16 18 m -9 -2 l 9 2 l -1 -9 M {x+110} {cy-40} l 16 18 m -9 -2 l 9 2 l -1 -9')
                 elif kind=='thermistor':
                     line(f'M {x+85} {cy+22} L {x+145} {cy-22} h 12')
+            elif kind=='fuse':
+                parts.append(f'<rect class="symbol" x="{x+80}" y="{cy-10}" width="70" height="20"/>')
+                line(f'M {x+70} {cy} H {x+160}')
             elif kind=='crystal':
                 line(f'M {x+70} {cy} H {x+96} M {x+96} {cy-17} V {cy+17} M {x+134} {cy-17} V {cy+17} M {x+134} {cy} H {x+160}')
                 parts.append(f'<rect class="symbol" x="{x+104}" y="{cy-14}" width="22" height="28"/>')
@@ -296,7 +299,7 @@ def render_design(design,validation,route_order=None):
                 parts.append('</g>')
             if kind=='motor':
                 text(x+115,cy+4,'FAN' if c.part=='dc_fan' else 'M',anchor='middle')
-            elif kind not in {'resistor','ldr','thermistor','capacitor','led','diode','source','switch','inductor','crystal','lamp'}:
+            elif kind not in {'resistor','ldr','thermistor','capacitor','led','diode','source','switch','inductor','crystal','lamp','fuse'}:
                 text(x+115,cy+4,spec['name'][:12],anchor='middle')
         elif kind=='pot':
             line(f'M {x} {cy} H {x+70} M {x+160} {cy} H {x+w}','wire')
