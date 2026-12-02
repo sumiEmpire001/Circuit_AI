@@ -139,6 +139,12 @@ def layout(design):
         elif c.part=='uln2003a': left=[f'IN{i}' for i in range(1,8)]+['E']; right=[f'OUT{i}' for i in range(1,8)]+['COM']
         elif c.part=='l293d': left=['EN12','IN1','IN2','VCC1','VCC2','EN34','IN3','IN4','GND1','GND2','GND3','GND4']; right=['OUT1','OUT2','OUT3','OUT4']
         elif c.part=='lm35': left=['VS','GND']; right=['VOUT']
+        elif c.part=='ne555p':
+            # Keep the open-collector discharge pin beside the other timing pins.
+            left=['2','4','6','8','1','7','5']; right=['3']
+        elif c.part=='esp32_devkitc_v4':
+            left=[pin for pin in pins if pin.startswith('J2_')]
+            right=[pin for pin in pins if pin.startswith('J3_')]
         elif spec.get('pin_labels'):
             left=[p for role in ('input','power_in','ground','passive','bidirectional') for p in pins if spec['pins'][p]==role]
             right=[p for p in pins if p not in left]
@@ -355,11 +361,14 @@ def render_design(design,validation,route_order=None):
                 line(f'M {px} {py} H {edge}','wire')
             label=pin+(' '+LCD_LABELS[pin] if c.part=='lcd1602' else ' '+spec['pin_labels'][pin] if pin in spec.get('pin_labels', {}) else '')
             if not art:
+                if kind == 'devkit':
+                    label = spec['pin_labels'][pin]
                 if pin in spec.get('open_collector', ()):
                     label += ' (OC)'
                 if pin in spec.get('open_drain', ()):
                     label += ' (OD)'
-                text(edge+5 if left else edge-5,py-5,label,'pin','start' if left else 'end')
+                text(edge+5 if left else edge-5,py-5,label,'pin','start' if left else 'end',
+                     f'data-pin-number="{c.ref}.{pin}"')
             if net:
                 if side in {'top','bottom'}:
                     label_x,label_y,anchor=px,py+(-7 if side=='top' else 15),'middle'

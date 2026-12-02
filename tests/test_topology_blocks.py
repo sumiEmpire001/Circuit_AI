@@ -53,3 +53,55 @@ def test_nand_latch_binds_catalog_pins_and_rejects_missing_unused_gate_handling(
     }
     assert next(c for c in data['design']['components'] if c['ref']=='R1')['value']=='47 kohm'
     assert client.post('/v2/draft',json={'prompt':prompt.split('. Tie')[0]}).status_code==422
+
+
+CLOCK = (
+    'Create a Schmitt trigger RC clock using one gate from an SN74HC14N powered from a 3.3 V supply. '
+    'Fit a 47 kΩ feedback resistor and a 10 nF timing capacitor to ground. '
+    'Take the clock output and ground to a two pin connector and ground the unused inverter inputs.'
+)
+FILTERED_SENSOR = (
+    'Assemble a filtered temperature sensor with an LM35DT TO-220 powered by a 7 V DC source. '
+    'Add a 3.3 kΩ series resistor on the sensor output and a 68 nF shunt capacitor to ground after it. '
+    'Bring out the filtered output and return on a two pin header.'
+)
+BUTTON = (
+    'Make a 4.5 V button inverter using one gate from an SN74HC14N. '
+    'Fit a momentary pushbutton to ground and a 27 kΩ pull up on the gate input so the output goes high when pressed. '
+    'Take the output and ground out on a two pin connector. Ground the unused inverter inputs.'
+)
+
+
+@pytest.mark.parametrize('prompt,part,expected', [
+    (CLOCK, 'sn74hc14n', {'VCC':{'V1.+','U1.14'}, 'CLOCK':{'U1.2','R1.1','J1.1'},
+     'RETURN':{'V1.-','U1.7','U1.3','U1.5','U1.9','U1.11','U1.13','C1.2','J1.2'},
+     'TIMING':{'U1.1','R1.2','C1.1'}}),
+    (FILTERED_SENSOR, 'lm35dt', {'VCC':{'V1.+','U1.1'}, 'SENSOR':{'U1.3','R1.1'},
+     'RETURN':{'V1.-','U1.2','C1.2','J1.2'}, 'FILTERED_OUT':{'R1.2','C1.1','J1.1'}}),
+    (BUTTON, 'sn74hc14n', {'VCC':{'V1.+','U1.14','R1.1'}, 'OUTPUT':{'U1.2','J1.1'},
+     'RETURN':{'V1.-','U1.7','U1.3','U1.5','U1.9','U1.11','U1.13','S1.2','J1.2'},
+     'BUTTON':{'U1.1','R1.2','S1.1'}}),
+])
+def test_new_blocks_generalize_values_and_keep_exact_catalog_pins(prompt, part, expected):
+    result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert result.status_code == 200, result.text[:500]
+    data = result.json()
+    components = {c['ref']:c['part'] for c in data['design']['components']}
+    assert components['U1'] == part
+    assert len(set(components.values())) == 5
+    assert {n['name']:set(n['pins']) for n in data['design']['nets']} == expected
+    assert not data['validation']['errors']
+
+
+@pytest.mark.parametrize('prompt', [
+    CLOCK.replace('3.3 V', '9 V'),
+    CLOCK.replace('47 kΩ', '0 kΩ'),
+    CLOCK.replace(' and ground the unused inverter inputs', ''),
+    FILTERED_SENSOR.replace('TO-220', 'TO-92'),
+    FILTERED_SENSOR.replace('68 nF', '0 nF'),
+    BUTTON.replace('Ground the unused inverter inputs.', 'Ground the unused inverter outputs.'),
+    BUTTON + ' Add a debounce capacitor.',
+])
+def test_new_blocks_reject_unsafe_incomplete_or_extra_constraints(prompt):
+    result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert result.status_code == 422, result.text[:500]

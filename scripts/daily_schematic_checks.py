@@ -1,5 +1,7 @@
 """Check five-component prompts through Studio, including emitted wire geometry."""
 import argparse
+from collections import defaultdict
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,8 +10,14 @@ from playwright.sync_api import sync_playwright
 from published_benchmark import submit
 from routing_measurement import DOM_SNAPSHOT, measure
 
+VISIBLE_PIN_LABELS = r"""svg => Array.from(svg.querySelectorAll('[data-pin-number]'), node => {
+    const pin = node.getAttribute('data-pin-number');
+    const label = node.parentElement.querySelector(`[data-pin-label="${pin}"]`);
+    return [pin, [node.textContent, label?.textContent].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim()];
+})"""
 
-def check(page, case):
+
+def check(page, case, screenshots=None):
     expected = case['components']
     if len(expected)!=5 or len({model for model,_ in expected.values()})!=5:
         raise ValueError(f'{case["id"]} must specify five distinct component types.')
@@ -19,37 +27,63 @@ def check(page, case):
     if not response.ok:
         return result | {'problem':data.get('detail')}
     parts = {c['ref']:[c['part'],c['value']] for c in data['design']['components']}
-    required = {frozenset(pins) for pins in case['nets'].values()}
+    required = {name:set(pins) for name,pins in case['nets'].items()}
     nets = {n['name']:set(n['pins']) for n in data['design']['nets']}
-    if parts!=expected or {frozenset(pins) for pins in nets.values()}!=required:
-        return result | {'problem':'component values or pin membership differ','parts':parts,
-                         'nets':{name:sorted(pins) for name,pins in nets.items()}}
+    result.update(parts=parts, actual_nets={name:sorted(pins) for name,pins in nets.items()})
+    expected_groups = {frozenset(pins) for pins in required.values()}
+    actual_groups = {frozenset(pins) for pins in nets.values()}
+    if parts!=expected or actual_groups!=expected_groups or len(nets)!=len(required):
+        return result | {'problem':'component values or pin membership differ'}
+    if case['kind']=='pin prose' and required!=nets:
+        return result | {'problem':'explicit net names differ'}
+
     image = page.locator('#canvas svg')
     geometry = measure(image.evaluate(DOM_SNAPSHOT),nets)
+    visible = defaultdict(list)
+    for pin,label in image.evaluate(VISIBLE_PIN_LABELS):
+        visible[pin].append(label)
+    expected_labels = case.get('pin_labels', {})
+    label_failures = {pin:{'expected':label,'actual':visible[pin]} for pin,label in expected_labels.items()
+                      if visible[pin]!=[label]}
+    if screenshots:
+        expanded = page.add_style_tag(content='#canvas { height: auto; overflow: visible; }')
+        try:
+            image.screenshot(path=str(screenshots / f'{case["id"]}.png'))
+        finally:
+            expanded.evaluate('style => style.remove()')
     errors = data['validation']['errors']
     conflicts = data['routing_audit']['conflicts']
-    passed = geometry['strict_passed']==len(nets) and not errors and not conflicts
+    passed = geometry['strict_passed']==len(nets) and not errors and not conflicts and not label_failures
     return result | {'passed':passed,'nets':len(nets),'geometry':geometry,
-                     'electrical_errors':errors,'contacts':conflicts}
+                     'electrical_errors':errors,'contacts':conflicts,'pin_label_failures':label_failures,
+                     'visible_pin_labels':{pin:visible[pin] for pin in expected_labels}}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('fixture',type=Path)
+    parser.add_argument('--screenshots', type=Path)
     args = parser.parse_args()
-    fixture=json.loads(args.fixture.read_text())
+    fixture_bytes = args.fixture.read_bytes()
+    fixture=json.loads(fixture_bytes)
     cases=fixture['cases']
     if not 5<=len(cases)<=10 or len({c['id'] for c in cases})!=len(cases):
         parser.error('Use five to ten uniquely identified circuits.')
+    if args.screenshots:
+        args.screenshots.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE'))
         page=browser.new_page()
         page.goto(os.getenv('STUDIO_TEST_URL','http://127.0.0.1:8765/studio'))
         page.get_by_text('Input options',exact=True).click()
-        results=[check(page,c) for c in cases]
+        results=[check(page,c,args.screenshots) for c in cases]
         browser.close()
-    print(json.dumps({'date':fixture['date'],'passed':sum(r['passed'] for r in results),
-                      'total':len(results),'results':results},indent=2))
+    scores = {kind:{'passed':sum(r['passed'] for r in results if r['kind']==kind),
+                    'total':sum(r['kind']==kind for r in results)}
+              for kind in dict.fromkeys(r['kind'] for r in results)}
+    print(json.dumps({'date':fixture['date'],'fixture_sha256':hashlib.sha256(fixture_bytes).hexdigest(),
+                      'passed':sum(r['passed'] for r in results), 'total':len(results),
+                      'scores':scores,'results':results},indent=2))
     return 0 if all(r['passed'] for r in results) else 1
 
 

@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "cases": [
+    {
+      "id": "timer_as_threshold_buffer",
+      "kind": "pin prose",
+      "source_url": "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+      "prompt": "Use a 5 V DC source named V1, an NE555P named U1, a 100 nF capacitor named C1, a 47 kohm resistor named R1 and a three-pin connector named J1. Tie V1 positive, U1 pin 8 (VCC), U1 pin 4 (RESET), C1 terminal 1 and R1 terminal 1 on net SUPPLY. Tie V1 negative, U1 pin 1 (GND), C1 terminal 2 and J1 terminal 3 on net RETURN. Join J1.1, U1 pin 2 (TRIG), U1 pin 6 (THRES) and R1.2 on net INPUT. Wire U1 pin 3 (OUT) to J1.2 on net OUTPUT.",
+      "components": {"V1":["dc_source","5 V"],"U1":["ne555p",""],"C1":["capacitor","100 nF"],"R1":["resistor","47 kohm"],"J1":["connector3",""]},
+      "pin_labels": {"U1.1":"1 GND","U1.2":"2 TRIG","U1.3":"3 OUT","U1.4":"4 RESET","U1.6":"6 THRES","U1.7":"7 DISCH (OC)","U1.8":"8 VCC"},
+      "nets": {"SUPPLY":["V1.+","U1.8","U1.4","C1.1","R1.1"],"RETURN":["V1.-","U1.1","C1.2","J1.3"],"INPUT":["J1.1","U1.2","U1.6","R1.2"],"OUTPUT":["U1.3","J1.2"]}
+    },
+    {
+      "id": "dual_op_amp_line_buffer",
+      "kind": "pin prose",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm358-n.pdf",
+      "prompt": "Use a 9 V DC source named V1, an LM358N named U1, a 100 nF capacitor named C1, a 1 kohm resistor named R1 and a four-pin header named J1. Connect V1 positive, U1 V+ and C1.1 on net SUPPLY. Tie V1 negative, U1 pin 4 (V-), U1 IN2+, C1.2 and J1.3 on net RETURN. Wire J1.1 to U1 IN1+ on net INPUT. Join U1 OUT1, U1 IN1- and R1.1 on net FOLLOWER. Connect R1.2 to J1.2 on net OUTPUT. Tie U1 OUT2 to U1 IN2- on net SPARE_FEEDBACK.",
+      "components": {"V1":["dc_source","9 V"],"U1":["lm358n",""],"C1":["capacitor","100 nF"],"R1":["resistor","1 kohm"],"J1":["connector4",""]},
+      "pin_labels": {"U1.1":"1 OUT1","U1.2":"2 IN1-","U1.3":"3 IN1+","U1.4":"4 V-","U1.5":"5 IN2+","U1.6":"6 IN2-","U1.7":"7 OUT2","U1.8":"8 V+"},
+      "nets": {"SUPPLY":["V1.+","U1.8","C1.1"],"RETURN":["V1.-","U1.4","U1.5","C1.2","J1.3"],"INPUT":["J1.1","U1.3"],"FOLLOWER":["U1.1","U1.2","R1.1"],"OUTPUT":["R1.2","J1.2"],"SPARE_FEEDBACK":["U1.6","U1.7"]}
+    },
+    {
+      "id": "devkit_button_with_output_header",
+      "kind": "pin prose",
+      "source_url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+      "prompt": "Use an esp32_devkitc_v4 named U1, a pushbutton named S1, a 10 kohm resistor named R1, a 100 nF capacitor named C1 and a two-pin header named J1. Join U1 J2_1, R1 terminal 1 and C1 terminal 1 on net LOGIC_3V3. Join U1 J2_14, S1 terminal 2, C1 terminal 2 and J1 terminal 2 on net RETURN. Tie U1 J3_6, R1 terminal 2 and S1 terminal 1 on net BUTTON. Wire U1 J3_2 to J1 terminal 1 on net GPIO_OUT.",
+      "components": {"U1":["esp32_devkitc_v4",""],"S1":["pushbutton",""],"R1":["resistor","10 kohm"],"C1":["capacitor","100 nF"],"J1":["connector2",""]},
+      "pin_labels": {"U1.J2_1":"J2.1 3V3","U1.J2_14":"J2.14 GND","U1.J3_6":"J3.6 GPIO21","U1.J3_2":"J3.2 GPIO23"},
+      "nets": {"LOGIC_3V3":["U1.J2_1","R1.1","C1.1"],"RETURN":["U1.J2_14","S1.2","C1.2","J1.2"],"BUTTON":["U1.J3_6","R1.2","S1.1"],"GPIO_OUT":["U1.J3_2","J1.1"]}
+    },
+    {
+      "id": "fused_motor_jog",
+      "kind": "pin prose",
+      "prompt": "Use a 6 V DC source named V1, a 1 A fuse named F1, a pushbutton named S1, a dc_motor named M1 and a diode named D1. Connect V1 positive to F1.1 on net RAW. Wire F1.2 to S1.1 on net FUSED. Tie S1.2, M1.+ and D1 cathode on net MOTOR_PLUS. Join V1 negative, M1.- and D1 anode on net RETURN.",
+      "components": {"V1":["dc_source","6 V"],"F1":["fuse","1 A"],"S1":["pushbutton",""],"M1":["dc_motor",""],"D1":["diode",""]},
+      "pin_labels": {"V1.+":"+","V1.-":"-","D1.A":"A","D1.K":"K","M1.+":"+","M1.-":"-"},
+      "nets": {"RAW":["V1.+","F1.1"],"FUSED":["F1.2","S1.1"],"MOTOR_PLUS":["S1.2","M1.+","D1.K"],"RETURN":["V1.-","M1.-","D1.A"]}
+    },
+    {
+      "id": "schmitt_rc_clock",
+      "kind": "functional",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+      "prompt": "Make a Schmitt-trigger RC oscillator with one gate of an SN74HC14N powered by a 5 V DC source. Use a 68 kohm feedback resistor and a 22 nF timing capacitor to ground. Bring the oscillator output and ground to a two-pin header and ground the unused inverter inputs.",
+      "components": {"V1":["dc_source","5 V"],"U1":["sn74hc14n",""],"R1":["resistor","68 kohm"],"C1":["capacitor","22 nF"],"J1":["connector2",""]},
+      "pin_labels": {"U1.1":"1 1A","U1.2":"2 1Y","U1.3":"3 2A","U1.5":"5 3A","U1.7":"7 GND","U1.9":"9 4A","U1.11":"11 5A","U1.13":"13 6A","U1.14":"14 VCC"},
+      "nets": {"VCC":["V1.+","U1.14"],"RETURN":["V1.-","U1.7","U1.3","U1.5","U1.9","U1.11","U1.13","C1.2","J1.2"],"TIMING":["U1.1","R1.2","C1.1"],"CLOCK":["U1.2","R1.1","J1.1"]}
+    },
+    {
+      "id": "filtered_analog_temperature_port",
+      "kind": "functional",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+      "prompt": "Draft a filtered analog temperature sensor using an LM35DZ/NOPB powered from a 5 V DC supply. Place a 2.2 kohm series resistor at the sensor output and a 100 nF shunt capacitor to ground after it. Expose the filtered output and ground on a two-pin connector.",
+      "components": {"V1":["dc_source","5 V"],"U1":["lm35dz",""],"R1":["resistor","2.2 kohm"],"C1":["capacitor","100 nF"],"J1":["connector2",""]},
+      "pin_labels": {"U1.1":"1 VS","U1.2":"2 VOUT","U1.3":"3 GND"},
+      "nets": {"VCC":["V1.+","U1.1"],"RETURN":["V1.-","U1.3","C1.2","J1.2"],"SENSOR":["U1.2","R1.1"],"FILTERED_OUT":["R1.2","C1.1","J1.1"]}
+    },
+    {
+      "id": "schmitt_active_high_button",
+      "kind": "functional",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc14.pdf",
+      "prompt": "Build a 5 V DC button inverter from one gate of an SN74HC14N. Use a momentary pushbutton to ground and a 12 kohm pull-up on the gate input so the output goes high when pressed. Bring output and ground out on a two-pin header. Ground the other inverter inputs.",
+      "components": {"V1":["dc_source","5 V"],"U1":["sn74hc14n",""],"R1":["resistor","12 kohm"],"S1":["pushbutton",""],"J1":["connector2",""]},
+      "pin_labels": {"U1.1":"1 1A","U1.2":"2 1Y","U1.3":"3 2A","U1.5":"5 3A","U1.7":"7 GND","U1.9":"9 4A","U1.11":"11 5A","U1.13":"13 6A","U1.14":"14 VCC"},
+      "nets": {"VCC":["V1.+","U1.14","R1.1"],"RETURN":["V1.-","U1.7","U1.3","U1.5","U1.9","U1.11","U1.13","S1.2","J1.2"],"BUTTON":["U1.1","R1.2","S1.1"],"OUTPUT":["U1.2","J1.1"]}
+    }
+  ]
+}

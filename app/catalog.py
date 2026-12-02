@@ -77,7 +77,8 @@ CATALOG.update({
             'output','input','output','input','output','input','power_in',
         ), 1)}, ('7','14'), source='https://www.ti.com/lit/ds/symlink/sn74hc14.pdf'),
         pin_labels=dict(zip(map(str, range(1,15)),
-            ('1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC')))),
+            ('1A','1Y','2A','2Y','3A','3Y','GND','4Y','4A','5Y','5A','6Y','6A','VCC'))),
+        supply_range=(2.0,6.0), supply_return='7', input_family='CMOS'),
     'lm358n': dict(part(
         'LM358N dual operational amplifier (PDIP-8)', 'custom',
         {'1':'output','2':'input','3':'input','4':'passive',
@@ -116,11 +117,11 @@ CATALOG.update({
     'ne555p': dict(part(
         'NE555P precision timer (PDIP-8)', 'custom',
         {'1':'ground','2':'input','3':'output','4':'input',
-         '5':'bidirectional','6':'input','7':'passive','8':'power_in'},
+         '5':'bidirectional','6':'input','7':'output','8':'power_in'},
         ('1','2','4','6','8'), source='https://www.ti.com/lit/ds/symlink/ne555.pdf'),
         pin_labels=dict(zip(map(str,range(1,9)),
             ('GND','TRIG','OUT','RESET','CONT','THRES','DISCH','VCC'))),
-        supply_range=(4.5,16.0)),
+        supply_range=(4.5,16.0), supply_return='1', active_low=('4',), open_collector=('7',)),
     'lm324n': dict(part(
         'LM324N quad op amp (PDIP-14)', 'custom',
         {str(i):role for i,role in enumerate((

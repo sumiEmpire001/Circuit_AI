@@ -30,5 +30,29 @@
     "Create a bistable circuit with logic gates and expose the Q output on a connector",
     "Latch a digital state with set and reset terminals on an active low SR latch",
     "Tie spare NAND gate inputs to ground on the SN74HC00N dual NAND feedback latch"
+  ],
+  "filtered_temperature_sensor": [
+    "Buffer a capacitive load from the LM35DZ precision analog temperature sensor by inserting a series resistor.",
+    "Use a low pass filter on the sensor signal from the TO220 LM35DT with one series resistor and a shunt capacitor.",
+    "Connect an LM35 output through a resistance to a filtered analog measurement port.",
+    "Design an analog temperature probe with a resistor between VOUT and the grounded filter capacitor.",
+    "Bring an isolated RC temperature sensor output and return to a connector after the filter.",
+    "Suppress noise at the temperature measurement output without connecting a heavy capacitance directly to the LM35DZ."
+  ],
+  "schmitt_rc_oscillator": [
+    "Produce a square wave with a single SN74HC14N logic inverter and a feedback resistor to the timing node.",
+    "Create a Schmitt inverter relaxation clock by charging and discharging a capacitor through output feedback.",
+    "Use one HC14 gate to oscillate, with the RC network between the driven output and return.",
+    "Bring out the free-running clock signal from a resistor-capacitor Schmitt-trigger oscillator.",
+    "Generate an oscillation from a Schmitt inverter threshold with negative feedback and a grounded timing capacitor.",
+    "Power the SN74HC14N, terminate spare inputs, and use a timing resistor and capacitor to make a clock."
+  ],
+  "schmitt_button": [
+    "Invert a switch signal with one SN74HC14N so that closing the switch makes the connector output high.",
+    "Feed a normally open button into a Schmitt logic inverter with an input pullup.",
+    "A momentary switch pulls the inverter input down so the output rises while the button is held.",
+    "Set unused HC14 inputs to ground and route the first stage output to the switch status port.",
+    "Give an active-high indication when a pushbutton shorts the pulled-up logic input to return.",
+    "Make a button-state inverter using a supply and a bias resistor with a Schmitt-trigger input."
   ]
 }

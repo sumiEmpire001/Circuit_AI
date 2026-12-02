@@ -13,9 +13,11 @@ DECLARATION = re.compile(
     rf'(?:an?\s+)?(?P<part_value>.+?)\s+named\s+(?P<ref>{IDENTIFIER})', re.I
 )
 REFERENCE_DECLARATION = re.compile(rf'({IDENTIFIER})\s+is\s+(.+)', re.I)
-CONNECTION = re.compile(rf'(?:connect|join)\s+(.+?)(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
+CONNECTION = re.compile(rf'(?:connect|join|tie|wire)\s+(.+?)(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
 TERMINAL = re.compile(
-    rf'({IDENTIFIER})(?:\s+pin\s+|\s+|\.)([A-Za-z0-9_+\-]{{1,24}}(?:\.[A-Za-z0-9_+\-]{{1,12}})?)', re.I
+    rf'({IDENTIFIER})(?:\s+(?:pin|terminal)\s+|\s+|\.)'
+    r'([A-Za-z0-9_+\-]{1,24}(?:\.[A-Za-z0-9_+\-]{1,12})?)'
+    r'(?:\s*\(([^()]{1,48})\))?', re.I
 )
 LIST_SEPARATOR = re.compile(r'\s*,\s*(?:and\s+)?|\s+(?:and|to)\s+', re.I)
 NUMBER = r'(?:\d+(?:\.\d+)?|\.\d+)'
@@ -24,7 +26,16 @@ PART_NAMES = {
     'dc source': 'dc_source', 'resistor': 'resistor', 'capacitor': 'capacitor',
     'polarized capacitor': 'capacitor_polarized', 'inductor': 'inductor',
     'potentiometer': 'potentiometer', 'connector': 'connector2',
+    **{f'{count}{separator}pin {name}': f'connector{pins}'
+       for count, pins in (('two', 2), ('three', 3), ('four', 4))
+       for separator in ('-', ' ') for name in ('connector', 'header')},
     'led': 'led', 'ne555p': 'ne555p', 'lm324n': 'lm324n',
+}
+PIN_ALIASES = {
+    'dc_source': {'POSITIVE': '+', 'NEGATIVE': '-'},
+    'capacitor_polarized': {'POSITIVE': '+', 'NEGATIVE': '-'},
+    'diode': {'ANODE': 'A', 'CATHODE': 'K'},
+    'led': {'ANODE': 'A', 'CATHODE': 'K'},
 }
 UNIT_FAMILIES = {
     'dc_source': {'v': 'V'},
@@ -87,6 +98,15 @@ def parse_component(description):
     return dict(ref=match['ref'].upper(), part=part, value=value)
 
 
+def pin_label_spellings(part, label):
+    label = ' '.join(label.upper().split())
+    if part == 'esp32_devkitc_v4' and label:
+        # Board labels include the physical header position followed by its aliases.
+        signal = label.split(maxsplit=1)[1]
+        return {label, *(name.strip() for name in signal.split('/'))}
+    return {label} if label else set()
+
+
 def resolve_terminal(token, components):
     match = TERMINAL.fullmatch(token)
     if not match:
@@ -95,12 +115,23 @@ def resolve_terminal(token, components):
     component = components.get(ref)
     if component is None:
         raise ValueError(f'Unknown component {ref}.')
-    spec = CATALOG.get(component['part']) or specification(component['part'])
-    if component['part']=='dc_source':
-        pin = {'POSITIVE': '+', 'NEGATIVE': '-'}.get(pin, pin)
+    part = component['part']
+    spec = CATALOG.get(part) or specification(part)
+    aliases = PIN_ALIASES.get(part, {})
+    labels = spec.get('pin_labels', {})
+    if part == 'esp32_devkitc_v4':
+        pin = pin.replace('.', '_')
+    annotation = match[3]
+    if annotation:
+        label = ' '.join(annotation.upper().split())
+        if pin not in spec['pins'] or (
+            label not in pin_label_spellings(part, labels.get(pin, '')) and aliases.get(label) != pin
+        ):
+            raise ValueError(f'Pin label “{annotation}” does not match physical terminal {ref}.{pin}.')
+        return f'{ref}.{pin}'
+    pin = aliases.get(pin, pin)
     if pin not in spec['pins']:
-        candidates = [number for number,label in spec.get('pin_labels', {}).items()
-                      if label.upper()==pin]
+        candidates = [number for number, label in labels.items() if pin in pin_label_spellings(part, label)]
         if len(candidates)>1:
             raise ValueError(f'Ambiguous pin label {ref}.{pin}. Use the physical pin number.')
         if candidates:

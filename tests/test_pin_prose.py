@@ -90,3 +90,34 @@ def test_fuse_declaration_uses_positive_current_units(current,status):
     if status==200:
         fuse=next(c for c in response.json()['design']['components'] if c['ref']=='F1')
         assert fuse['value']==(f'0{current}' if current.startswith('.') else current)
+
+
+def test_terminal_annotations_must_agree_with_physical_number():
+    prompt = (
+        'Use a 5 V DC source named V1, an NE555P named U1 and a three pin header named J1. '
+        'Wire V1 positive to U1 pin 8 (VCC). Tie V1 negative and U1 pin 1 (GND). '
+        'Join U1 OUT and J1 terminal 2.'
+    )
+    response = submit(prompt)
+    assert response.status_code == 200, response.text
+    assert {frozenset(net['pins']) for net in response.json()['design']['nets']} == {
+        frozenset(('V1.+', 'U1.8')), frozenset(('V1.-', 'U1.1')), frozenset(('U1.3', 'J1.2')),
+    }
+    rejected = submit(prompt.replace('pin 8 (VCC)', 'pin 7 (VCC)'))
+    assert rejected.status_code == 422
+    assert 'does not match physical terminal U1.7' in rejected.json()['detail']
+
+
+def test_esp32_board_labels_resolve_without_choosing_an_ambiguous_ground():
+    prompt = (
+        'Use an esp32_devkitc_v4 named U1 and a two-pin header named J1. '
+        'Tie U1 GPIO22 to J1.1. Tie U1 pin J3.7 (GND) to J1.2.'
+    )
+    response = submit(prompt)
+    assert response.status_code == 200, response.text
+    assert {frozenset(net['pins']) for net in response.json()['design']['nets']} == {
+        frozenset(('U1.J3_3', 'J1.1')), frozenset(('U1.J3_7', 'J1.2')),
+    }
+    rejected = submit(prompt.replace('pin J3.7 (GND)', 'GND'))
+    assert rejected.status_code == 422
+    assert 'Ambiguous pin label U1.GND' in rejected.json()['detail']
