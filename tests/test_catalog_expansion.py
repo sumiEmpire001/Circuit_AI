@@ -221,3 +221,13 @@ def test_pin_level_prompt_accepts_regulator_orderable_number():
     )
     assert next(component.part for component in design.components if component.ref=='U1') == 'lm1117t_33'
     assert not check_design(design)['errors']
+
+
+def test_existing_comparator_direct_input_ground_is_flagged():
+    design = comparator()
+    spare = next(net for net in design.nets if net.name == 'SPARE_IN_PLUS')
+    design.nets.remove(spare)
+    next(net for net in design.nets if net.name == 'RETURN').pins.append('U1.5')
+    warnings = check_design(design)['warnings']
+    assert any(warning['code'] == 'comparator_input_on_rail' and 'U1.5' in warning['message']
+               for warning in warnings)

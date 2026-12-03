@@ -113,6 +113,12 @@ def check_design(design):
                         if role == 'input' and f'{c.ref}.{pin}' not in pin_net]
             if floating:
                 issue(c.ref, 'floating_cmos_input', 'Give these CMOS inputs a defined logic level: '+', '.join(floating))
+        if c.part in {'lm393p','lm2903p'}:
+            rails = {pin_net.get(f'{c.ref}.{pin}') for pin in ('4','8')} - {None}
+            for pin, role in spec['pins'].items():
+                if role == 'input' and pin_net.get(f'{c.ref}.{pin}') in rails:
+                    issue(c.ref, 'comparator_input_on_rail',
+                          f'{c.ref}.{pin} is tied directly to a supply pin. Provide current-limiting impedance.')
         if c.part in ('servo_generic','relay_spdt','dc_motor','lcd1602_i2c_5v','ssd1306_i2c_3v3','capacitor_polarized','pnp','pmos','fuse'):
             issue(c.ref,'rating_review','Verify exact module pinout, voltage, current, polarity and interface requirements against its datasheet')
         if c.part in design.custom_parts: issue(c.ref,'custom_unverified','Custom symbol: verify pinout and voltage limits against the datasheet')

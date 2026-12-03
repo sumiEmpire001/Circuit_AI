@@ -14,6 +14,9 @@ DECLARATION = re.compile(
 )
 REFERENCE_DECLARATION = re.compile(rf'({IDENTIFIER})\s+is\s+(.+)', re.I)
 CONNECTION = re.compile(rf'(?:connect|join|tie|wire)\s+(.+?)(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
+NET_FIRST = re.compile(
+    rf'(?:on net ({IDENTIFIER}),\s*(?:connect|join|tie|wire)|net ({IDENTIFIER})\s+joins?)\s+(.+)', re.I)
+OPEN_TERMINALS = re.compile(r'leave\s+(.+?)\s+(?:open|unconnected)', re.I)
 TERMINAL = re.compile(
     rf'({IDENTIFIER})(?:\s+(?:pin|terminal)\s+|\s+|\.)'
     r'([A-Za-z0-9_+\-]{1,24}(?:\.[A-Za-z0-9_+\-]{1,12})?)'
@@ -27,9 +30,11 @@ PART_NAMES = {
     'polarized capacitor': 'capacitor_polarized', 'inductor': 'inductor',
     'potentiometer': 'potentiometer', 'connector': 'connector2',
     **{f'{count}{separator}pin {name}': f'connector{pins}'
-       for count, pins in (('two', 2), ('three', 3), ('four', 4))
-       for separator in ('-', ' ') for name in ('connector', 'header')},
+       for word, pins in (('two', 2), ('three', 3), ('four', 4))
+       for count in (word, str(pins)) for separator in ('-', ' ') for name in ('connector', 'header')},
     'led': 'led', 'ne555p': 'ne555p', 'lm324n': 'lm324n',
+    'n-channel mosfet': 'nmos', 'p-channel mosfet': 'pmos',
+    'npn transistor': 'npn', 'pnp transistor': 'pnp',
 }
 PIN_ALIASES = {
     'dc_source': {'POSITIVE': '+', 'NEGATIVE': '-'},
@@ -37,6 +42,10 @@ PIN_ALIASES = {
     'diode': {'ANODE': 'A', 'CATHODE': 'K'},
     'led': {'ANODE': 'A', 'CATHODE': 'K'},
 }
+for transistor in ('nmos', 'pmos'):
+    PIN_ALIASES[transistor] = {'GATE': 'G', 'DRAIN': 'D', 'SOURCE': 'S'}
+for transistor in ('npn', 'pnp'):
+    PIN_ALIASES[transistor] = {'BASE': 'B', 'COLLECTOR': 'C', 'EMITTER': 'E'}
 UNIT_FAMILIES = {
     'dc_source': {'v': 'V'},
     'resistor': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm'},
@@ -147,6 +156,7 @@ def parse_constraints(prompt):
     title_seen = False
     components = {}
     claims = []
+    opens = []
     clauses = re.split(r'[;\n]+|(?<=\.)[ \t]+', prompt.strip())
     for raw_clause in clauses:
         clause = raw_clause.strip().removesuffix('.').strip()
@@ -169,11 +179,25 @@ def parse_constraints(prompt):
             title_seen = True
         elif claim := CONNECTION.fullmatch(clause):
             claims.append((claim[2].upper() if claim[2] else None, LIST_SEPARATOR.split(claim[1])))
+        elif claim := NET_FIRST.fullmatch(clause):
+            claims.append(((claim[1] or claim[2]).upper(), LIST_SEPARATOR.split(claim[3])))
+        elif declaration := OPEN_TERMINALS.fullmatch(clause):
+            opens.extend(LIST_SEPARATOR.split(declaration[1]))
         else:
             raise ValueError(f'Unsupported clause “{clause[:100]}”. Use explicit pin connections.')
 
-    return Design(title=title, components=list(components.values()),
-                  nets=connected_nets(claims, components))
+    nets = connected_nets(claims, components)
+    used = {pin for net in nets for pin in net['pins']}
+    for token in opens:
+        terminal = resolve_terminal(token, components)
+        if terminal in used:
+            raise ValueError(f'{terminal} is both wired and declared open.')
+        ref, pin = terminal.split('.')
+        part = components[ref]['part']
+        spec = CATALOG.get(part) or specification(part)
+        if pin in spec['required']:
+            raise ValueError(f'{terminal} is required for the selected part. Specify its connection.')
+    return Design(title=title, components=list(components.values()), nets=nets)
 
 
 def connected_nets(claims, components):

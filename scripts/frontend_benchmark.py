@@ -60,7 +60,7 @@ CASES += [
     ('ldr','local','Arduino Mega with an LDR light sensor',4,3),
     ('schmitt_inverter','local','Make a 5V SN74HC14N inverter with input and output connectors.',5,4),
     ('nand_gate','builtin','nand_gate',5,5),
-    ('comparator','builtin','comparator',6,5),
+    ('comparator','builtin','comparator',8,7),
 ]
 EXPLICIT_COMPONENTS = {
     'hct_nand': 'J1 connector3; U1 sn74hct00dr; J2 connector2; V1 dc_source 5 V; C1 capacitor 100 nF',

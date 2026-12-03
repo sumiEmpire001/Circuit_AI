@@ -54,5 +54,25 @@
     "Set unused HC14 inputs to ground and route the first stage output to the switch status port.",
     "Give an active-high indication when a pushbutton shorts the pulled-up logic input to return.",
     "Make a button-state inverter using a supply and a bias resistor with a Schmitt-trigger input."
+  ],
+  "logic_gate_breakout": [
+    "Expose two inputs A and B of an exclusive OR logic package on a header and observe the Y output.",
+    "Create a breakout for an SN74HC08N one AND gate with separate three pin input and two pin output headers.",
+    "Fit a bypass capacitor across the SN74HC86N logic supply and terminate the spare gate inputs.",
+    "Use a quad NOR package for a single two-input logic function with ground on both headers.",
+    "Bring A B and Y out from the first SN74HC32N gate and ground all other logic inputs.",
+    "Make an isolated test breakout for an XOR gate with power bypass and separate input and output connectors."
+  ],
+  "comparator_breakout": [
+    "Compare an external signal against an external reference with one LM393P channel and expose its pulled-up result.",
+    "An open collector comparator needs an output pull up and separate signal and threshold input terminals.",
+    "Make the result low whenever the sensor voltage is above the reference using a dual comparator LM2903P.",
+    "Bring the analog threshold and signal into a comparator breakout and route the digital result to an output header.",
+    "Ground the unused comparator inputs and use a resistor from the driven result node to the supply rail.",
+    "Design a threshold decision board with an open-collector output and separately provided reference voltage.",
+    "Use both LM393P channels as an analog window detector with a lower and upper threshold and one open collector pullup.",
+    "Wire OR the sink outputs of two LM2903P comparators so the result falls if the monitored voltage passes either limit.",
+    "Expose the analog signal and two threshold references on a four terminal input for an open collector window comparator.",
+    "Build a range detector with two comparator channels pulling a shared output with a single resistor to the supply."
   ]
 }

@@ -1,0 +1,637 @@
+{
+  "date": "2026-12-03",
+  "baseline_commit": "67c94f9c0799465ab31a65cc4ea78c1ba8e5a2eb",
+  "prompt_and_net_fixture": "five_part_20261203.json",
+  "fixture_sha256": "e59604957dad4df128b98d7a41cb9fefed71f2152daf8c466e16af91ea637f38",
+  "baseline_scores": {
+    "pin prose": {
+      "passed": 0,
+      "total": 4
+    },
+    "functional": {
+      "passed": 0,
+      "total": 3
+    }
+  },
+  "candidate_scores": {
+    "pin prose": {
+      "passed": 4,
+      "total": 4
+    },
+    "functional": {
+      "passed": 2,
+      "total": 3
+    }
+  },
+  "strict_nets_passed": 30,
+  "visible_pin_labels_checked": 39,
+  "undotted_crossings": 43,
+  "cases": [
+    {
+      "id": "regulated_aux_output",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Unknown part in declaration for J1."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "7 V"
+          ],
+          "U1": [
+            "lm1117t_33",
+            ""
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "C2": [
+            "capacitor_polarized",
+            "22 uF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "RAW": [
+            "C1.1",
+            "U1.3",
+            "V1.+"
+          ],
+          "REGULATED": [
+            "C2.+",
+            "J1.1",
+            "U1.2"
+          ],
+          "RETURN": [
+            "C1.2",
+            "C2.-",
+            "J1.2",
+            "U1.1",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3578,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 GND"
+          ],
+          "U1.2": [
+            "2 VOUT"
+          ],
+          "U1.3": [
+            "3 VIN"
+          ],
+          "C2.+": [
+            "+"
+          ],
+          "C2.-": [
+            "-"
+          ]
+        }
+      }
+    },
+    {
+      "id": "d_latch_sample_header",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Unknown part in declaration for J1."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "3.3 V"
+          ],
+          "U1": [
+            "sn74hc74n",
+            ""
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector4",
+            ""
+          ],
+          "J2": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "POWER": [
+            "C1.1",
+            "U1.10",
+            "U1.13",
+            "U1.14",
+            "U1.4",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.4",
+            "J2.2",
+            "U1.11",
+            "U1.12",
+            "U1.7",
+            "V1.-"
+          ],
+          "DATA": [
+            "J1.1",
+            "U1.2"
+          ],
+          "CLOCK": [
+            "J1.2",
+            "U1.3"
+          ],
+          "CLEAR_N": [
+            "J1.3",
+            "U1.1"
+          ],
+          "STORED": [
+            "J2.1",
+            "U1.5"
+          ]
+        },
+        "nets": 6,
+        "geometry": {
+          "net_labels": 6,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 5830,
+          "strict_passed": 6,
+          "strict_failures": {},
+          "undotted_crossings": 15
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 1CLR"
+          ],
+          "U1.2": [
+            "2 1D"
+          ],
+          "U1.3": [
+            "3 1CLK"
+          ],
+          "U1.4": [
+            "4 1PRE"
+          ],
+          "U1.5": [
+            "5 1Q"
+          ],
+          "U1.6": [
+            "6 1Q_N"
+          ],
+          "U1.7": [
+            "7 GND"
+          ],
+          "U1.14": [
+            "14 VCC"
+          ]
+        }
+      }
+    },
+    {
+      "id": "timed_gate_input",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Unsupported clause \u201cNet SUPPLY joins V1 positive, R1.1, U1 pin 8 (VDD) and U1 pin 4 (RESET)\u201d. Use explicit pin connections."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "tlc555cp",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "100 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SUPPLY": [
+            "R1.1",
+            "U1.4",
+            "U1.8",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.3",
+            "U1.1",
+            "V1.-"
+          ],
+          "TIMING": [
+            "C1.1",
+            "R1.2",
+            "U1.6",
+            "U1.7"
+          ],
+          "START": [
+            "J1.1",
+            "U1.2"
+          ],
+          "PULSE": [
+            "J1.2",
+            "U1.3"
+          ]
+        },
+        "nets": 5,
+        "geometry": {
+          "net_labels": 5,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 6340,
+          "strict_passed": 5,
+          "strict_failures": {},
+          "undotted_crossings": 11
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 GND"
+          ],
+          "U1.2": [
+            "2 TRIG"
+          ],
+          "U1.3": [
+            "3 OUT"
+          ],
+          "U1.4": [
+            "4 RESET"
+          ],
+          "U1.5": [
+            "5 CONT"
+          ],
+          "U1.6": [
+            "6 THRES"
+          ],
+          "U1.7": [
+            "7 DISCH (OC)"
+          ],
+          "U1.8": [
+            "8 VDD"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bench_mosfet_indicator",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Unknown part in declaration for Q1."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "3.3 V"
+          ],
+          "Q1": [
+            "nmos",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "330 ohm"
+          ],
+          "D1": [
+            "led",
+            "Amber"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "POS": [
+            "R1.1",
+            "V1.+"
+          ],
+          "RETURN": [
+            "J1.2",
+            "Q1.S",
+            "V1.-"
+          ],
+          "GATE": [
+            "J1.1",
+            "Q1.G"
+          ],
+          "ANODE": [
+            "D1.A",
+            "R1.2"
+          ],
+          "CATHODE": [
+            "D1.K",
+            "Q1.D"
+          ]
+        },
+        "nets": 5,
+        "geometry": {
+          "net_labels": 5,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3172,
+          "strict_passed": 5,
+          "strict_failures": {},
+          "undotted_crossings": 3
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "Q1.G": [
+            "G"
+          ],
+          "Q1.D": [
+            "D"
+          ],
+          "Q1.S": [
+            "S"
+          ],
+          "D1.A": [
+            "A"
+          ],
+          "D1.K": [
+            "K"
+          ]
+        }
+      }
+    },
+    {
+      "id": "xor_status_breakout",
+      "kind": "functional",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "3.3 V"
+          ],
+          "U1": [
+            "sn74hc86n",
+            ""
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector3",
+            ""
+          ],
+          "J2": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "VCC": [
+            "C1.1",
+            "U1.14",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.3",
+            "J2.2",
+            "U1.10",
+            "U1.12",
+            "U1.13",
+            "U1.4",
+            "U1.5",
+            "U1.7",
+            "U1.9",
+            "V1.-"
+          ],
+          "A": [
+            "J1.1",
+            "U1.1"
+          ],
+          "B": [
+            "J1.2",
+            "U1.2"
+          ],
+          "Y": [
+            "J2.1",
+            "U1.3"
+          ]
+        },
+        "nets": 5,
+        "geometry": {
+          "net_labels": 5,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3545,
+          "strict_passed": 5,
+          "strict_failures": {},
+          "undotted_crossings": 7
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 1A"
+          ],
+          "U1.2": [
+            "2 1B"
+          ],
+          "U1.3": [
+            "3 1Y"
+          ],
+          "U1.7": [
+            "7 GND"
+          ],
+          "U1.14": [
+            "14 VCC"
+          ]
+        }
+      }
+    },
+    {
+      "id": "comparator_reference_port",
+      "kind": "functional",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 422,
+        "passed": false,
+        "problem": "Specify separate current-limited biases for the unused comparator inputs. Direct grounding is unsuitable."
+      }
+    },
+    {
+      "id": "dual_threshold_window_port",
+      "kind": "functional",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "lm393p",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "5.1 kohm"
+          ],
+          "J1": [
+            "connector4",
+            ""
+          ],
+          "J2": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "VCC": [
+            "R1.1",
+            "U1.8",
+            "V1.+"
+          ],
+          "RETURN": [
+            "J1.4",
+            "J2.2",
+            "U1.4",
+            "V1.-"
+          ],
+          "SIGNAL": [
+            "J1.1",
+            "U1.3",
+            "U1.6"
+          ],
+          "LOWER": [
+            "J1.2",
+            "U1.2"
+          ],
+          "UPPER": [
+            "J1.3",
+            "U1.5"
+          ],
+          "OUTPUT": [
+            "J2.1",
+            "R1.2",
+            "U1.1",
+            "U1.7"
+          ]
+        },
+        "nets": 6,
+        "geometry": {
+          "net_labels": 6,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3589,
+          "strict_passed": 6,
+          "strict_failures": {},
+          "undotted_crossings": 7
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 1OUT (OC)"
+          ],
+          "U1.2": [
+            "2 1IN-"
+          ],
+          "U1.3": [
+            "3 1IN+"
+          ],
+          "U1.4": [
+            "4 GND"
+          ],
+          "U1.5": [
+            "5 2IN+"
+          ],
+          "U1.6": [
+            "6 2IN-"
+          ],
+          "U1.7": [
+            "7 2OUT (OC)"
+          ],
+          "U1.8": [
+            "8 VCC"
+          ]
+        }
+      }
+    }
+  ]
+}

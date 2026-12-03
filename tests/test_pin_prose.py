@@ -121,3 +121,29 @@ def test_esp32_board_labels_resolve_without_choosing_an_ambiguous_ground():
     rejected = submit(prompt.replace('pin J3.7 (GND)', 'GND'))
     assert rejected.status_code == 422
     assert 'Ambiguous pin label U1.GND' in rejected.json()['detail']
+
+
+def test_net_first_forms_and_explicit_open_output_preserve_pin_assignments():
+    response = submit(
+        'U1 is an SN74HC86N. J1 is a 2-pin header. '
+        'Net INPUT joins J1.1 and U1 pin 1 (1A). On net RETURN, tie J1.2 and U1.7. '
+        'Leave U1 pin 3 (1Y) open.'
+    )
+    assert response.status_code == 200, response.text
+    data = response.json()
+    assert {n['name']: set(n['pins']) for n in data['design']['nets']} == {
+        'INPUT': {'J1.1', 'U1.1'}, 'RETURN': {'J1.2', 'U1.7'},
+    }
+    assert 'data-open-pin="U1.3"' in data['image']['svg']
+
+
+@pytest.mark.parametrize('directive,detail', [
+    ('Leave D1 cathode open.', 'D1.K is both wired and declared open.'),
+    ('Leave V1 negative unconnected.', 'V1.- is required for the selected part.'),
+    ('Leave D1.X open.', 'Unknown pin D1.X.'),
+])
+def test_open_directives_cannot_conflict_or_remove_required_pins(directive, detail):
+    result = submit('Use a 5 V DC source named V1 and a red LED named D1. '
+                    'Connect V1 positive to D1 cathode. '+directive)
+    assert result.status_code == 422
+    assert detail in result.json()['detail']

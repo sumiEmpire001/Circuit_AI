@@ -8,7 +8,7 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 from published_benchmark import submit
-from routing_measurement import DOM_SNAPSHOT, measure
+from routing_measurement import DOM_SNAPSHOT, intersection, measure
 
 VISIBLE_PIN_LABELS = r"""svg => Array.from(svg.querySelectorAll('[data-pin-number]'), node => {
     const pin = node.getAttribute('data-pin-number');
@@ -38,13 +38,21 @@ def check(page, case, screenshots=None):
         return result | {'problem':'explicit net names differ'}
 
     image = page.locator('#canvas svg')
-    geometry = measure(image.evaluate(DOM_SNAPSHOT),nets)
+    snapshot = image.evaluate(DOM_SNAPSHOT)
+    geometry = measure(snapshot,nets)
     visible = defaultdict(list)
     for pin,label in image.evaluate(VISIBLE_PIN_LABELS):
         visible[pin].append(label)
     expected_labels = case.get('pin_labels', {})
     label_failures = {pin:{'expected':label,'actual':visible[pin]} for pin,label in expected_labels.items()
                       if visible[pin]!=[label]}
+    open_pins = image.locator('[data-open-pin]').evaluate_all(
+        'nodes => nodes.map(node => [node.dataset.openPin, Number(node.dataset.x), Number(node.dataset.y)])')
+    missing_open_pins = sorted(set(case.get('open_pins', ())) - {pin for pin, _, _ in open_pins})
+    open_contacts = sorted({
+        (pin, name) for pin, x, y in open_pins for name, a, b, c, d in snapshot['segments']
+        if intersection((x,y,x,y), (min(a,c),min(b,d),max(a,c),max(b,d)))
+    })
     if screenshots:
         expanded = page.add_style_tag(content='#canvas { height: auto; overflow: visible; }')
         try:
@@ -53,9 +61,11 @@ def check(page, case, screenshots=None):
             expanded.evaluate('style => style.remove()')
     errors = data['validation']['errors']
     conflicts = data['routing_audit']['conflicts']
-    passed = geometry['strict_passed']==len(nets) and not errors and not conflicts and not label_failures
+    passed = (geometry['strict_passed']==len(nets) and
+              not (errors or conflicts or label_failures or missing_open_pins or open_contacts))
     return result | {'passed':passed,'nets':len(nets),'geometry':geometry,
                      'electrical_errors':errors,'contacts':conflicts,'pin_label_failures':label_failures,
+                     'missing_open_pins':missing_open_pins,'open_pin_contacts':open_contacts,
                      'visible_pin_labels':{pin:visible[pin] for pin in expected_labels}}
 
 

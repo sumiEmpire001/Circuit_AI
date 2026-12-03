@@ -170,14 +170,19 @@ def comparator():
         dict(ref='V1', part='dc_source', value='5 V'),
         dict(ref='R1', part='resistor', value='10 kohm'),
         dict(ref='C1', part='capacitor', value='100 nF'),
+        dict(ref='R2', part='resistor', value='10 kohm'),
+        dict(ref='R3', part='resistor', value='10 kohm'),
     ], nets=[
         dict(name='SIGNAL', pins=['J1.1', 'U1.3']),
         dict(name='REFERENCE', pins=['J1.2', 'U1.2']),
         dict(name='OUTPUT', pins=['U1.1', 'R1.2', 'J2.1']),
-        dict(name='VCC', pins=['V1.+', 'U1.8', 'R1.1', 'C1.1']),
-        dict(name='RETURN', pins=['V1.-', 'U1.4', 'U1.5', 'U1.6', 'J1.3', 'J2.2', 'C1.2']),
+        dict(name='VCC', pins=['V1.+', 'U1.8', 'R1.1', 'C1.1', 'R2.1']),
+        dict(name='RETURN', pins=['V1.-', 'U1.4', 'J1.3', 'J2.2', 'C1.2', 'R3.2']),
+        dict(name='SPARE_IN_MINUS', pins=['R2.2','U1.6']),
+        dict(name='SPARE_IN_PLUS', pins=['R3.1','U1.5']),
     ], notes=['INPUTS: Supply external signal and reference voltages within the datasheet common-mode range.',
-              'R1 pulls the open-collector output high when the output transistor is off.'])
+              'R1 pulls the open-collector output high when the output transistor is off.',
+              'R2 and R3 bias the spare channel with TI’s full differential termination for a 5 V single supply. Leave pin 7 open.'])
 
 
 EXAMPLES['comparator'] = comparator

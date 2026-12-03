@@ -56,6 +56,43 @@ BUTTON_INPUT = re.compile(
 BUTTON_PORT = re.compile(
     rf'(?:bring|take)\s+(?:the\s+)?output and ground\s+out\s+on\s+{TWO_PIN_PORT}', re.I)
 INVERTER_UNUSED = re.compile(r'ground the (?:other|unused) inverter inputs', re.I)
+THREE_PIN_INPUT = r'a\s+three[- ]pin\s+input\s+(?:header|connector)'
+TWO_PIN_OUTPUT = r'a\s+two[- ]pin\s+output\s+(?:header|connector)'
+GATE_MODELS = {'xor': 'sn74hc86n', 'and': 'sn74hc08n', 'or': 'sn74hc32n',
+               'nand': 'sn74hc00n', 'nor': 'sn74hc02n'}
+GATE_BREAKOUT_HEAD = re.compile(
+    rf'{ASK}\s+an?\s+(xor|and|or|nand|nor)\s+gate breakout\s+(?:using|with)\s+one gate (?:of|from)\s+'
+    rf'an?\s+(sn74hc(?:86|08|32|00|02)n)\s+and\s+a\s+{VOLTS}\s+(?:dc\s+)?(?:source|supply)', re.I)
+GATE_BYPASS = re.compile(
+    rf'(?:add|fit|place|use)\s+a\s+{NF}\s+(?:supply\s+)?(?:bypass|decoupling) capacitor across the supply', re.I)
+GATE_PORTS = re.compile(
+    rf'(?:bring|expose|route)\s+a,?\s+b\s+and ground\s+(?:to|on)\s+{THREE_PIN_INPUT}\s+'
+    rf'and\s+y\s+and ground\s+(?:to\s+|on\s+)?{TWO_PIN_OUTPUT}', re.I)
+GATE_UNUSED = re.compile(r'ground the (?:unused|other) gate inputs', re.I)
+COMPARATOR_HEAD = re.compile(
+    rf'{ASK}\s+a\s+window comparator breakout\s+(?:using|with)\s+both channels (?:of|from)\s+'
+    rf'an?\s+(lm393p|lm2903p)\s+and\s+a\s+{VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+COMPARATOR_PULLUP = re.compile(
+    rf'(?:put|add|fit|use)\s+a\s+{KOHM}\s+pull[- ]up(?: resistor)?\s+from the output to the supply', re.I)
+COMPARATOR_PORTS = re.compile(
+    r'(?:expose|bring|route)\s+the signal,?\s+lower reference,?\s+upper reference\s+and ground\s+(?:on|to)\s+'
+    r'a\s+four[- ]pin\s+input\s+(?:header|connector)\s+'
+    rf'and\s+the (?:result|output)\s+and ground\s+(?:on\s+|to\s+)?{TWO_PIN_OUTPUT}', re.I)
+COMPARATOR_WINDOW = re.compile(
+    r'(?:combine|join|tie) the open[- ]collector outputs so the (?:result|output) is high inside the window', re.I)
+COMPARATOR_GROUND = re.compile(r'\b(?:ground|tie to ground) the unused comparator inputs\b', re.I)
+HARDWARE_ANCHOR = re.compile(
+    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86)n\b)', re.I)
+HARDWARE_INTENTS = {
+    'lm35dz': {'temperature_sensor','filtered_temperature_sensor'},
+    'lm35dt': {'temperature_sensor','filtered_temperature_sensor'},
+    'lm1117': {'fixed_ldo'},
+    'lm393p': {'comparator_breakout'},
+    'lm2903p': {'comparator_breakout'},
+    'sn74hc14n': {'schmitt_rc_oscillator','schmitt_button'},
+    **{model:{'logic_gate_breakout'} for model in GATE_MODELS.values()},
+    'sn74hc00n': {'logic_gate_breakout','nand_latch'},
+}
 
 
 @lru_cache(maxsize=1)
@@ -65,12 +102,17 @@ def weights():
 
 def classify_block(text):
     model=weights()
+    heading = re.split(r'[.!?]\s+', text.strip(), maxsplit=1)[0]
+    anchor = HARDWARE_ANCHOR.search(heading)
+    compatible = HARDWARE_INTENTS[anchor[1].casefold()] if anchor else None
     vocab=set(model['vocabulary'])
     words=[word for word in re.findall(r'[a-z0-9]+',text.casefold()) if word in vocab]
     if not words:
         return 'other'
     scores=[]
     for label,counts in model['counts'].items():
+        if compatible is not None and label not in compatible and label != 'other':
+            continue
         total=model['totals'][label]+0.5*len(vocab)
         scores.append((sum(log((counts.get(word,0)+0.5)/total) for word in words),label))
     return max(scores)[1]
@@ -212,13 +254,69 @@ def schmitt_block(volts, resistance, capacitance=None):
                   notes=[*notes, 'Review supply bypassing and output loading for the physical build.'])
 
 
+def breakout_block(title, part, volts, support, terms, notes, input_header='connector3'):
+    components = [
+        dc_supply(volts, part), dict(ref='U1', part=part), support,
+        dict(ref='J1', part=input_header), dict(ref='J2', part='connector2'),
+    ]
+    # Arrange the signal path left to right, below the supply and its support part.
+    positions = [(210,125), (620,310), (620,125), (210,360), (980,360)]
+    for component, (x, y) in zip(components, positions):
+        component['position'] = dict(x=x, y=y)
+    nets = [dict(name=name, pins=[
+        'U1.' + label_pin(part, terminal[3:]) if terminal.startswith('U1.') else terminal
+        for terminal in terminals
+    ]) for name, terminals in terms.items()]
+    return Design(title=title, components=components, nets=nets, notes=notes)
+
+
+def gate_breakout(head, bypass):
+    gate, part = (head[index].casefold() for index in (1, 2))
+    if GATE_MODELS[gate] != part:
+        raise ValueError(f'{part.upper()} is not a {gate.upper()} gate. Choose a matching logic package.')
+    capacitance = float(bypass[1])
+    if not 1 <= capacitance <= 1000:
+        raise ValueError('Specify a bypass capacitor from 1 to 1000 nF.')
+    unused = [f'U1.{gate}{input_name}' for gate in range(2, 5) for input_name in ('A', 'B')]
+    return breakout_block(
+        f'{part.upper()} {gate.upper()} breakout', part, float(head[3]),
+        dict(ref='C1', part='capacitor', value=f'{capacitance:g} nF'),
+        {'VCC':['V1.+','U1.VCC','C1.1'],
+         'RETURN':['V1.-','U1.GND','C1.2','J1.3','J2.2',*unused],
+         'A':['J1.1','U1.1A'], 'B':['J1.2','U1.1B'], 'Y':['U1.1Y','J2.1']},
+        ['Drive both inputs with defined logic levels compatible with the selected supply.'],
+    )
+
+
+def comparator_breakout(head, pullup):
+    part = head[1].casefold()
+    volts = float(head[2])
+    resistance = float(pullup[1])
+    if not 1 <= resistance <= 100:
+        raise ValueError('Specify a pull-up resistor from 1 to 100 kohm.')
+    if volts / resistance >= 5:
+        raise ValueError('Increase the pull-up resistance so the comparator sinks less than 5 mA.')
+    return breakout_block(
+        f'{part.upper()} window comparator breakout', part, volts,
+        dict(ref='R1', part='resistor', value=f'{resistance:g} kohm'),
+        {'VCC':['V1.+','U1.VCC','R1.1'], 'RETURN':['V1.-','U1.GND','J1.4','J2.2'],
+         'SIGNAL':['J1.1','U1.1IN+','U1.2IN-'], 'LOWER':['J1.2','U1.1IN-'],
+         'UPPER':['J1.3','U1.2IN+'], 'OUTPUT':['U1.1OUT','U1.2OUT','R1.2','J2.1']},
+        ['Keep the signal and both references within the common-mode range, with the lower reference below the upper reference.',
+         'Provide input source impedance or series protection to limit fault currents.',
+         'Confirm output loading and supply bypassing for the physical build.'],
+        input_header='connector4',
+    )
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
     if len(clauses) not in {2,3,4}:
         return None
     first=clauses[0]
     # Require an identifiable hardware anchor before applying the trained classifier.
-    if not re.search(r'\b(?:lm(?:35d[zt]\b|1117)|sn74hc(?:00|14)n\b)', first, re.I):
+    anchor = HARDWARE_ANCHOR.search(first)
+    if not anchor:
         return None
     label=classify_block(prompt)
     if label=='temperature_sensor' and len(clauses)==2:
@@ -251,4 +349,16 @@ def parse_topology_block(prompt):
         input_clause = BUTTON_INPUT.fullmatch(clauses[1])
         if head and input_clause and BUTTON_PORT.fullmatch(clauses[2]) and INVERTER_UNUSED.fullmatch(clauses[3]):
             return schmitt_block(float(head[1]), float(input_clause[1]))
+    if label == 'logic_gate_breakout' and len(clauses) == 4:
+        head = GATE_BREAKOUT_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if head and bypass and GATE_PORTS.fullmatch(clauses[2]) and GATE_UNUSED.fullmatch(clauses[3]):
+            return gate_breakout(head, bypass)
+    if label == 'comparator_breakout' and len(clauses) == 4:
+        head = COMPARATOR_HEAD.fullmatch(first)
+        pullup = COMPARATOR_PULLUP.fullmatch(clauses[1])
+        if head and pullup and COMPARATOR_WINDOW.fullmatch(clauses[3]) and COMPARATOR_PORTS.fullmatch(clauses[2]):
+            return comparator_breakout(head, pullup)
+        if re.search(r'\b(?:lm393p|lm2903p)\b', first, re.I) and COMPARATOR_GROUND.search(clauses[3]):
+            raise ValueError('Specify separate current-limited biases for the unused comparator inputs. Direct grounding is unsuitable.')
     return None

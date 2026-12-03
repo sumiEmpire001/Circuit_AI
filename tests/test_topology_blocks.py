@@ -105,3 +105,48 @@ def test_new_blocks_generalize_values_and_keep_exact_catalog_pins(prompt, part, 
 def test_new_blocks_reject_unsafe_incomplete_or_extra_constraints(prompt):
     result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
     assert result.status_code == 422, result.text[:500]
+
+
+NOR_BREAKOUT = (
+    'Create a NOR gate breakout with one gate from an SN74HC02N and a 4.5 V supply. '
+    'Fit a 47 nF decoupling capacitor across the supply. '
+    'Expose A, B and ground on a three pin input connector and Y and ground on a two pin output connector. '
+    'Ground the other gate inputs.'
+)
+WINDOW_BREAKOUT = (
+    'Make a window comparator breakout with both channels from an LM2903P and a 9 V DC source. '
+    'Add a 10 kohm pull up resistor from the output to the supply. '
+    'Expose the signal, lower reference, upper reference and ground on a four pin input connector '
+    'and the output and ground on a two pin output connector. '
+    'Join the open collector outputs so the output is high inside the window.'
+)
+
+
+@pytest.mark.parametrize('prompt,values,groups', [
+    (NOR_BREAKOUT, {'C1':'47 nF','V1':'4.5 V'},
+     {'A':{'J1.1','U1.2'},'B':{'J1.2','U1.3'},'Y':{'U1.1','J2.1'}}),
+    (WINDOW_BREAKOUT, {'R1':'10 kohm','V1':'9 V'},
+     {'SIGNAL':{'J1.1','U1.3','U1.6'},'LOWER':{'J1.2','U1.2'},'UPPER':{'J1.3','U1.5'},
+      'OUTPUT':{'U1.1','U1.7','R1.2','J2.1'}}),
+])
+def test_breakouts_generalize_without_reusing_physical_pin_numbers(prompt, values, groups):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 200, response.text[:500]
+    draft = response.json()
+    assert not draft['validation']['errors']
+    parts = {component['ref']:component['value'] for component in draft['design']['components']}
+    nets = {net['name']:set(net['pins']) for net in draft['design']['nets']}
+    assert len(parts) == 5
+    assert {ref:parts[ref] for ref in values} == values
+    assert {name:nets[name] for name in groups} == groups
+
+
+@pytest.mark.parametrize('prompt,detail', [
+    (NOR_BREAKOUT.replace('SN74HC02N','SN74HC86N'), 'matching logic package'),
+    (WINDOW_BREAKOUT.replace('10 kohm','1 kohm'), 'less than 5 mA'),
+    (WINDOW_BREAKOUT.replace('high inside the window','low inside the window'), 'needs clarification'),
+])
+def test_breakout_synthesis_checks_polarity_package_and_sink_current(prompt, detail):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 422
+    assert detail in response.json()['detail']

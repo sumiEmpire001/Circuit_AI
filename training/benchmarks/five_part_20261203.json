@@ -1,0 +1,467 @@
+{
+  "date": "2026-12-03",
+  "cases": [
+    {
+      "id": "regulated_aux_output",
+      "kind": "pin prose",
+      "prompt": "Title: Auxiliary regulation test. V1 is a 7 V DC source. U1 is an LM1117T-3.3/NOPB. C1 is a 100 nF capacitor. C2 is a 22 uF polarized capacitor. J1 is a 2-pin header. On net RAW, connect V1 positive, U1 pin 3 (VIN), and C1.1. On net REGULATED, tie U1 pin 2 (VOUT), C2 positive, and J1.1. On net RETURN, join V1 negative, U1 pin 1 (GND), C1.2, C2 negative, and J1.2.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "7 V"
+        ],
+        "U1": [
+          "lm1117t_33",
+          ""
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "C2": [
+          "capacitor_polarized",
+          "22 uF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "RAW": [
+          "V1.+",
+          "U1.3",
+          "C1.1"
+        ],
+        "REGULATED": [
+          "U1.2",
+          "C2.+",
+          "J1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.1",
+          "C1.2",
+          "C2.-",
+          "J1.2"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 GND",
+        "U1.2": "2 VOUT",
+        "U1.3": "3 VIN",
+        "C2.+": "+",
+        "C2.-": "-"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm1117.pdf"
+    },
+    {
+      "id": "d_latch_sample_header",
+      "kind": "pin prose",
+      "prompt": "Use a 3.3 V DC source named V1, an SN74HC74N named U1, a 100 nF capacitor named C1, a 4-pin header named J1, and a 2-pin connector named J2. Connect V1 positive, U1.14, U1.4, U1.10, U1.13 and C1.1 on net POWER. Tie V1 negative, U1.7, U1.11, U1.12, C1.2, J1.4 and J2.2 on net RETURN. Join J1.1 and U1.2 on net DATA. Join J1.2 and U1.3 on net CLOCK. Join J1.3 and U1.1 on net CLEAR_N. Connect U1.5 and J2.1 on net STORED. Leave U1.6, U1.8 and U1.9 unconnected.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "3.3 V"
+        ],
+        "U1": [
+          "sn74hc74n",
+          ""
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector4",
+          ""
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "POWER": [
+          "V1.+",
+          "U1.14",
+          "U1.4",
+          "U1.10",
+          "U1.13",
+          "C1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.7",
+          "U1.11",
+          "U1.12",
+          "C1.2",
+          "J1.4",
+          "J2.2"
+        ],
+        "DATA": [
+          "J1.1",
+          "U1.2"
+        ],
+        "CLOCK": [
+          "J1.2",
+          "U1.3"
+        ],
+        "CLEAR_N": [
+          "J1.3",
+          "U1.1"
+        ],
+        "STORED": [
+          "U1.5",
+          "J2.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 1CLR",
+        "U1.2": "2 1D",
+        "U1.3": "3 1CLK",
+        "U1.4": "4 1PRE",
+        "U1.5": "5 1Q",
+        "U1.6": "6 1Q_N",
+        "U1.7": "7 GND",
+        "U1.14": "14 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf",
+      "open_pins": [
+        "U1.6",
+        "U1.8",
+        "U1.9"
+      ]
+    },
+    {
+      "id": "timed_gate_input",
+      "kind": "pin prose",
+      "prompt": "Use a 5 V DC source named V1, a TLC555CP named U1, a 100 kohm resistor named R1, a 100 nF capacitor named C1 and a three pin header named J1. Net SUPPLY joins V1 positive, R1.1, U1 pin 8 (VDD) and U1 pin 4 (RESET). Net RETURN joins V1 negative, U1 pin 1 (GND), C1.2 and J1.3. Net TIMING joins R1.2, C1.1, U1 pin 7 (DISCH) and U1 pin 6 (THRES). Net START joins J1.1 and U1 pin 2 (TRIG). Net PULSE joins U1 pin 3 (OUT) and J1.2. Leave U1 pin 5 (CONT) open.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "tlc555cp",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "100 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "SUPPLY": [
+          "V1.+",
+          "R1.1",
+          "U1.8",
+          "U1.4"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.1",
+          "C1.2",
+          "J1.3"
+        ],
+        "TIMING": [
+          "R1.2",
+          "C1.1",
+          "U1.7",
+          "U1.6"
+        ],
+        "START": [
+          "J1.1",
+          "U1.2"
+        ],
+        "PULSE": [
+          "U1.3",
+          "J1.2"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 GND",
+        "U1.2": "2 TRIG",
+        "U1.3": "3 OUT",
+        "U1.4": "4 RESET",
+        "U1.5": "5 CONT",
+        "U1.6": "6 THRES",
+        "U1.7": "7 DISCH (OC)",
+        "U1.8": "8 VDD"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+      "open_pins": [
+        "U1.5"
+      ]
+    },
+    {
+      "id": "bench_mosfet_indicator",
+      "kind": "pin prose",
+      "prompt": "Use a 3.3 V DC source named V1, an N-channel MOSFET named Q1, a 330 ohm resistor named R1, an amber LED named D1 and a 2 pin header named J1. On net POS, wire V1 positive and R1.1. On net RETURN, wire V1 negative, Q1 source and J1.2. On net GATE, wire J1.1 and Q1 gate. On net ANODE, wire R1.2 and D1 anode. On net CATHODE, wire Q1 drain and D1 cathode.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "3.3 V"
+        ],
+        "Q1": [
+          "nmos",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "330 ohm"
+        ],
+        "D1": [
+          "led",
+          "Amber"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "POS": [
+          "V1.+",
+          "R1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "Q1.S",
+          "J1.2"
+        ],
+        "GATE": [
+          "J1.1",
+          "Q1.G"
+        ],
+        "ANODE": [
+          "R1.2",
+          "D1.A"
+        ],
+        "CATHODE": [
+          "Q1.D",
+          "D1.K"
+        ]
+      },
+      "pin_labels": {
+        "Q1.G": "G",
+        "Q1.D": "D",
+        "Q1.S": "S",
+        "D1.A": "A",
+        "D1.K": "K"
+      }
+    },
+    {
+      "id": "xor_status_breakout",
+      "kind": "functional",
+      "prompt": "Build an XOR gate breakout using one gate of an SN74HC86N and a 3.3 V DC source. Add a 100 nF bypass capacitor across the supply. Bring A, B and ground to a three-pin input header and Y and ground to a two-pin output header. Ground the unused gate inputs.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "3.3 V"
+        ],
+        "U1": [
+          "sn74hc86n",
+          ""
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector3",
+          ""
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "VCC": [
+          "V1.+",
+          "U1.14",
+          "C1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.7",
+          "C1.2",
+          "J1.3",
+          "J2.2",
+          "U1.4",
+          "U1.5",
+          "U1.9",
+          "U1.10",
+          "U1.12",
+          "U1.13"
+        ],
+        "A": [
+          "J1.1",
+          "U1.1"
+        ],
+        "B": [
+          "J1.2",
+          "U1.2"
+        ],
+        "Y": [
+          "U1.3",
+          "J2.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 1A",
+        "U1.2": "2 1B",
+        "U1.3": "3 1Y",
+        "U1.7": "7 GND",
+        "U1.14": "14 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc86.pdf"
+    },
+    {
+      "id": "comparator_reference_port",
+      "kind": "functional",
+      "prompt": "Draw a threshold comparator breakout using one channel of an LM393P and a 5 V DC supply. Put a 4.7 kohm pull-up from the output to the supply. Expose the signal, reference and ground on a three-pin input header and the result and ground on a two-pin output header. Make the output high when the signal exceeds the reference and ground the unused comparator inputs.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "lm393p",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "4.7 kohm"
+        ],
+        "J1": [
+          "connector3",
+          ""
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "VCC": [
+          "V1.+",
+          "U1.8",
+          "R1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.4",
+          "U1.5",
+          "U1.6",
+          "J1.3",
+          "J2.2"
+        ],
+        "SIGNAL": [
+          "J1.1",
+          "U1.3"
+        ],
+        "REFERENCE": [
+          "J1.2",
+          "U1.2"
+        ],
+        "OUTPUT": [
+          "U1.1",
+          "R1.2",
+          "J2.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 1OUT (OC)",
+        "U1.2": "2 1IN-",
+        "U1.3": "3 1IN+",
+        "U1.4": "4 GND",
+        "U1.5": "5 2IN+",
+        "U1.6": "6 2IN-",
+        "U1.8": "8 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/an/snoaa35f/snoaa35f.pdf",
+      "reference_note": "The expected nets transcribe the original request. TI SNOAA35F \u00a79.1 advises against directly grounding the spare inputs. Clarification is a scored miss."
+    },
+    {
+      "id": "dual_threshold_window_port",
+      "kind": "functional",
+      "prompt": "Design a window comparator breakout using both channels of an LM393P and a 5 V DC supply. Fit a 5.1 kohm pull-up from the output to the supply. Bring the signal, lower reference, upper reference and ground to a four-pin input header and the result and ground to a two-pin output header. Combine the open-collector outputs so the result is high inside the window.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "lm393p",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "5.1 kohm"
+        ],
+        "J1": [
+          "connector4",
+          ""
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "VCC": [
+          "V1.+",
+          "U1.8",
+          "R1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.4",
+          "J1.4",
+          "J2.2"
+        ],
+        "SIGNAL": [
+          "J1.1",
+          "U1.3",
+          "U1.6"
+        ],
+        "LOWER": [
+          "J1.2",
+          "U1.2"
+        ],
+        "UPPER": [
+          "J1.3",
+          "U1.5"
+        ],
+        "OUTPUT": [
+          "U1.1",
+          "U1.7",
+          "R1.2",
+          "J2.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 1OUT (OC)",
+        "U1.2": "2 1IN-",
+        "U1.3": "3 1IN+",
+        "U1.4": "4 GND",
+        "U1.5": "5 2IN+",
+        "U1.6": "6 2IN-",
+        "U1.7": "7 2OUT (OC)",
+        "U1.8": "8 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/an/snoaa35f/snoaa35f.pdf",
+      "reference_note": "Both outputs share one resistor because both are open collector. The lower channel sinks below the lower reference. The upper channel sinks above the upper reference. Signal and threshold sources connect externally and share the return."
+    }
+  ]
+}

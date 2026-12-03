@@ -377,7 +377,8 @@ def render_design(design,validation,route_order=None):
                 text(label_x,label_y,net,'label',anchor,f'data-label-net="{escape(net)}"')
                 parts.append(f'<circle cx="{px}" cy="{py}" r="2.7" fill="#285b36" data-pin="{c.ref}.{pin}" data-net="{net}"/>')
             else:
-                line(f'M {px-3} {py-3} l 6 6 M {px-3} {py+3} l 6 -6')
+                line(f'M {px-3} {py-3} l 6 6 M {px-3} {py+3} l 6 -6',
+                     attrs=f'data-open-pin="{c.ref}.{pin}" data-x="{px}" data-y="{py}"')
         parts.append('</g>')
     text(30,height-22,'Draft schematic. Crossed unused pins. Named nets connect across the sheet. Verify package pinouts before building.')
     parts.append('</svg>')
