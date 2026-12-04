@@ -81,8 +81,24 @@ COMPARATOR_PORTS = re.compile(
 COMPARATOR_WINDOW = re.compile(
     r'(?:combine|join|tie) the open[- ]collector outputs so the (?:result|output) is high inside the window', re.I)
 COMPARATOR_GROUND = re.compile(r'\b(?:ground|tie to ground) the unused comparator inputs\b', re.I)
+SELECTOR_HEAD = re.compile(
+    rf'{ASK}\s+a\s+(?:2|two)[- ]to[- ](?:1|one)\s+(?:digital selector|multiplexer)\s+'
+    rf'(?:with|using)\s+channel 1 (?:of|from) an? (sn74hc157n) and a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+DECODER_HEAD = re.compile(
+    rf'{ASK}\s+an?\s+active[- ]low address decoder\s+(?:with|using) an? '
+    rf'(sn74hc138n) and a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+SELECTOR_PORTS = re.compile(
+    r'(?:bring|expose|route)\s+a,?\s+b,?\s+select\s+and ground\s+(?:to|on)\s+'
+    rf'a four[- ]pin input (?:header|connector) and y and ground (?:to |on )?{TWO_PIN_OUTPUT}', re.I)
+DECODER_PORTS = re.compile(
+    r'(?:bring|expose|route)\s+a,?\s+b,?\s+c\s+and ground\s+(?:to|on)\s+'
+    r'a four[- ]pin input (?:header|connector) and y0,?\s+y1 and ground\s+'
+    r'(?:(?:to|on)\s+)?a three[- ]pin output (?:header|connector)', re.I)
+SELECTOR_TRUTH = re.compile(r'select a when select is low and b when (?:select is )?high', re.I)
+SELECTOR_ENABLE = re.compile(r'(?:keep|hold) the strobe enabled and ground (?:all )?unused data inputs', re.I)
+DECODER_ENABLE = re.compile(r'(?:hold|keep) the decoder enabled and leave the other outputs (?:open|unconnected)', re.I)
 HARDWARE_ANCHOR = re.compile(
-    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86)n\b)', re.I)
+    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|138|157)n\b)', re.I)
 HARDWARE_INTENTS = {
     'lm35dz': {'temperature_sensor','filtered_temperature_sensor'},
     'lm35dt': {'temperature_sensor','filtered_temperature_sensor'},
@@ -92,6 +108,8 @@ HARDWARE_INTENTS = {
     'sn74hc14n': {'schmitt_rc_oscillator','schmitt_button'},
     **{model:{'logic_gate_breakout'} for model in GATE_MODELS.values()},
     'sn74hc00n': {'logic_gate_breakout','nand_latch'},
+    'sn74hc138n': {'address_decoder'},
+    'sn74hc157n': {'digital_selector'},
 }
 
 
@@ -254,13 +272,16 @@ def schmitt_block(volts, resistance, capacitance=None):
                   notes=[*notes, 'Review supply bypassing and output loading for the physical build.'])
 
 
-def breakout_block(title, part, volts, support, terms, notes, input_header='connector3'):
+def breakout_block(title, part, volts, support, terms, notes, input_header='connector3',
+                   output_header='connector2'):
     components = [
         dc_supply(volts, part), dict(ref='U1', part=part), support,
-        dict(ref='J1', part=input_header), dict(ref='J2', part='connector2'),
+        dict(ref='J1', part=input_header), dict(ref='J2', part=output_header),
     ]
     # Arrange the signal path left to right, below the supply and its support part.
     positions = [(210,125), (620,310), (620,125), (210,360), (980,360)]
+    if part in {'sn74hc138n', 'sn74hc157n'}:
+        positions = [(210,120), (620,290), (580,120), (210,330), (980,310)]
     for component, (x, y) in zip(components, positions):
         component['position'] = dict(x=x, y=y)
     nets = [dict(name=name, pins=[
@@ -270,17 +291,21 @@ def breakout_block(title, part, volts, support, terms, notes, input_header='conn
     return Design(title=title, components=components, nets=nets, notes=notes)
 
 
+def bypass_capacitor(value):
+    capacitance = float(value)
+    if not 1 <= capacitance <= 1000:
+        raise ValueError('Specify a bypass capacitor from 1 to 1000 nF.')
+    return dict(ref='C1', part='capacitor', value=f'{capacitance:g} nF')
+
+
 def gate_breakout(head, bypass):
     gate, part = (head[index].casefold() for index in (1, 2))
     if GATE_MODELS[gate] != part:
         raise ValueError(f'{part.upper()} is not a {gate.upper()} gate. Choose a matching logic package.')
-    capacitance = float(bypass[1])
-    if not 1 <= capacitance <= 1000:
-        raise ValueError('Specify a bypass capacitor from 1 to 1000 nF.')
     unused = [f'U1.{gate}{input_name}' for gate in range(2, 5) for input_name in ('A', 'B')]
     return breakout_block(
         f'{part.upper()} {gate.upper()} breakout', part, float(head[3]),
-        dict(ref='C1', part='capacitor', value=f'{capacitance:g} nF'),
+        bypass_capacitor(bypass[1]),
         {'VCC':['V1.+','U1.VCC','C1.1'],
          'RETURN':['V1.-','U1.GND','C1.2','J1.3','J2.2',*unused],
          'A':['J1.1','U1.1A'], 'B':['J1.2','U1.1B'], 'Y':['U1.1Y','J2.1']},
@@ -309,9 +334,33 @@ def comparator_breakout(head, pullup):
     )
 
 
+def selector_breakout(head, bypass):
+    unused_inputs = [f'U1.{channel}{signal}' for channel in range(2, 5) for signal in ('A','B')]
+    return breakout_block(
+        'SN74HC157N two-input selector', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','C1.1'],
+         'RETURN':['V1.-','U1.GND','C1.2','J1.4','J2.2','U1.G',*unused_inputs],
+         'A':['J1.1','U1.1A'], 'B':['J1.2','U1.1B'], 'SELECT':['J1.3','U1.SEL'], 'Y':['U1.1Y','J2.1']},
+        ['The strobe is held low. Select low passes A and select high passes B. Drive A, B and select at compatible logic levels.'],
+        input_header='connector4',
+    )
+
+
+def decoder_breakout(head, bypass):
+    return breakout_block(
+        'SN74HC138N active-low address decoder', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','U1.G1','C1.1'],
+         'RETURN':['V1.-','U1.GND','U1.G2A','U1.G2B','C1.2','J1.4','J2.3'],
+         'A':['J1.1','U1.A'], 'B':['J1.2','U1.B'], 'C':['J1.3','U1.C'],
+         'Y0':['U1.Y0','J2.1'], 'Y1':['U1.Y1','J2.2']},
+        ['A is the least significant address bit. Y0 and Y1 are active low; apply defined logic levels to all address inputs.'],
+        input_header='connector4', output_header='connector3',
+    )
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
-    if len(clauses) not in {2,3,4}:
+    if len(clauses) not in {2,3,4,5}:
         return None
     first=clauses[0]
     # Require an identifiable hardware anchor before applying the trained classifier.
@@ -361,4 +410,15 @@ def parse_topology_block(prompt):
             return comparator_breakout(head, pullup)
         if re.search(r'\b(?:lm393p|lm2903p)\b', first, re.I) and COMPARATOR_GROUND.search(clauses[3]):
             raise ValueError('Specify separate current-limited biases for the unused comparator inputs. Direct grounding is unsuitable.')
+    if label == 'digital_selector' and len(clauses) == 5:
+        head = SELECTOR_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if (head and bypass and SELECTOR_PORTS.fullmatch(clauses[2]) and
+                SELECTOR_TRUTH.fullmatch(clauses[3]) and SELECTOR_ENABLE.fullmatch(clauses[4])):
+            return selector_breakout(head, bypass)
+    if label == 'address_decoder' and len(clauses) == 4:
+        head = DECODER_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if head and bypass and DECODER_PORTS.fullmatch(clauses[2]) and DECODER_ENABLE.fullmatch(clauses[3]):
+            return decoder_breakout(head, bypass)
     return None

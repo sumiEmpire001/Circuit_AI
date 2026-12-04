@@ -74,5 +74,21 @@
     "Wire OR the sink outputs of two LM2903P comparators so the result falls if the monitored voltage passes either limit.",
     "Expose the analog signal and two threshold references on a four terminal input for an open collector window comparator.",
     "Build a range detector with two comparator channels pulling a shared output with a single resistor to the supply."
+  ],
+  "digital_selector": [
+    "Switch between two logic sources using the first SN74HC157N multiplexer output.",
+    "A low address selects channel one data A, while a high address selects B in a two input multiplexer.",
+    "Use an active low strobe to enable the four selector cells, then tie spare data pins to return.",
+    "Route two candidate bits to a selector with a select line and a single noninverting output.",
+    "Build a digital input selector using 74HC157 and expose the address, data and common return.",
+    "Choose the low or high data source with the control input on a multiplexer test board."
+  ],
+  "address_decoder": [
+    "Decode the three address bits using the 74HC138, a one of eight decoder with active low outputs.",
+    "Expose just the first two decoded outputs while leaving the other six unused.",
+    "Use a three to eight demultiplexer with both low enables asserted and the high enable asserted.",
+    "Supply the SN74HC138N and route the address lines to indicate addresses zero and one.",
+    "Keep a decoder enabled and bring out Y0 and Y1 for an external readout.",
+    "Run a decoded output low when its binary address is selected and leave spare outputs open."
   ]
 }

@@ -1,3 +1,4 @@
+import json
 import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -9,23 +10,7 @@ from app.main import app
 PROMPT = (Path(__file__).parent/'fixtures'/'esp32_wiring.txt').read_text()
 client = TestClient(app)
 
-EXPECTED = {
-    'P3V3':'A1.J2_1 U1.+ U6.VCC U7.+ U8.1 R7.1 U9.LV',
-    'EXT5V':'PS1.+ U2.VCC U3.VCC U4.VCC U5.VCC K1.VCC U9.HV DS1.VCC',
-    'GND':'A1.J2_14 PS1.- U1.- U2.GND R2.2 U3.GND R4.2 U4.GND R6.2 U5.GND U6.GND U7.G U8.4 PS2.- M1.GND K1.GND PS3.- Q1.S R9.2 U9.GND DS1.GND',
-    'GPIO34':'A1.J2_5 U1.S', 'GPIO27':'A1.J2_11 U2.OUT',
-    'GPIO36':'A1.J2_3 R1.2 R2.1', 'U3_ECHO_RAW':'U3.ECHO R1.1',
-    'GPIO25':'A1.J2_9 U3.TRIG', 'GPIO39':'A1.J2_4 R3.2 R4.1',
-    'U4_ECHO_RAW':'U4.ECHO R3.1', 'GPIO26':'A1.J2_10 U4.TRIG',
-    'GPIO35':'A1.J2_6 R5.2 R6.1', 'U5_AO_RAW':'U5.AO R5.1',
-    'GPIO18':'A1.J3_9 U6.DO', 'GPIO19':'A1.J3_8 U7.D0', 'GPIO4':'A1.J3_13 U8.2 R7.2',
-    'SERVO_V':'PS2.+ M1.VCC', 'GPIO23':'A1.J3_2 M1.SIG',
-    'BAT_PLUS':'BT1.+ K1.COM', 'LAMP_PLUS':'K1.NO L1.1', 'BAT_MINUS':'BT1.- L1.2',
-    'GPIO32':'A1.J2_7 K1.IN', 'GPIO33':'A1.J2_8 R8.1',
-    'BUZ_GATE':'R8.2 R9.1 Q1.G', 'BUZ_SWITCH':'BZ1.- Q1.D D1.A',
-    'BUZ_V':'PS3.+ BZ1.+ D1.K', 'GPIO21':'A1.J3_6 U9.LV1', 'I2C_SDA_5V':'U9.HV1 DS1.SDA',
-    'GPIO22':'A1.J3_3 U9.LV2', 'I2C_SCL_5V':'U9.HV2 DS1.SCL',
-}
+EXPECTED = json.loads((Path(__file__).parent/'fixtures'/'esp32_wiring_nets.json').read_text())
 
 # Header positions independently transcribed for the remappable control lines.
 TRIGGER = {13:'J2_15',14:'J2_12',16:'J3_12',17:'J3_11',25:'J2_9',26:'J2_10'}

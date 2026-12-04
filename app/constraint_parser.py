@@ -19,7 +19,7 @@ NET_FIRST = re.compile(
 OPEN_TERMINALS = re.compile(r'leave\s+(.+?)\s+(?:open|unconnected)', re.I)
 TERMINAL = re.compile(
     rf'({IDENTIFIER})(?:\s+(?:pin|terminal)\s+|\s+|\.)'
-    r'([A-Za-z0-9_+\-]{1,24}(?:\.[A-Za-z0-9_+\-]{1,12})?)'
+    r'(/?[A-Za-z0-9_+\-−]+(?:[.\/ \t]+[A-Za-z0-9_+\-−]+){0,3})'
     r'(?:\s*\(([^()]{1,48})\))?', re.I
 )
 LIST_SEPARATOR = re.compile(r'\s*,\s*(?:and\s+)?|\s+(?:and|to)\s+', re.I)
@@ -35,12 +35,14 @@ PART_NAMES = {
     'led': 'led', 'ne555p': 'ne555p', 'lm324n': 'lm324n',
     'n-channel mosfet': 'nmos', 'p-channel mosfet': 'pmos',
     'npn transistor': 'npn', 'pnp transistor': 'pnp',
+    'arduino uno r3': 'arduino_uno', 'photoresistor': 'ldr',
 }
 PIN_ALIASES = {
     'dc_source': {'POSITIVE': '+', 'NEGATIVE': '-'},
     'capacitor_polarized': {'POSITIVE': '+', 'NEGATIVE': '-'},
     'diode': {'ANODE': 'A', 'CATHODE': 'K'},
     'led': {'ANODE': 'A', 'CATHODE': 'K'},
+    'lm311p': {'EMITTER': '1', 'COLLECTOR': '7', 'BALANCE': '5'},
 }
 for transistor in ('nmos', 'pmos'):
     PIN_ALIASES[transistor] = {'GATE': 'G', 'DRAIN': 'D', 'SOURCE': 'S'}
@@ -116,11 +118,15 @@ def pin_label_spellings(part, label):
     return {label} if label else set()
 
 
+def datasheet_spelling(label):
+    return re.sub(r'[ \t/]+', '_', label.upper().replace('−', '-'))
+
+
 def resolve_terminal(token, components):
     match = TERMINAL.fullmatch(token)
     if not match:
         raise ValueError(f'Use a pin number or label for “{token}”.')
-    ref, pin = match[1].upper(), match[2].upper()
+    ref, pin = match[1].upper(), match[2].upper().replace('−', '-')
     component = components.get(ref)
     if component is None:
         raise ValueError(f'Unknown component {ref}.')
@@ -128,19 +134,25 @@ def resolve_terminal(token, components):
     spec = CATALOG.get(part) or specification(part)
     aliases = PIN_ALIASES.get(part, {})
     labels = spec.get('pin_labels', {})
+    def matches_label(label, number):
+        active_low = label.startswith('/')
+        if active_low and number not in spec.get('active_low', ()):
+            return False
+        spelling = datasheet_spelling(label.removeprefix('/'))
+        return (aliases.get(spelling) == number or spelling in {
+            datasheet_spelling(name) for name in pin_label_spellings(part, labels.get(number, ''))
+        })
+
     if part == 'esp32_devkitc_v4':
         pin = pin.replace('.', '_')
     annotation = match[3]
     if annotation:
-        label = ' '.join(annotation.upper().split())
-        if pin not in spec['pins'] or (
-            label not in pin_label_spellings(part, labels.get(pin, '')) and aliases.get(label) != pin
-        ):
+        if pin not in spec['pins'] or not matches_label(annotation.strip(), pin):
             raise ValueError(f'Pin label “{annotation}” does not match physical terminal {ref}.{pin}.')
         return f'{ref}.{pin}'
     pin = aliases.get(pin, pin)
     if pin not in spec['pins']:
-        candidates = [number for number, label in labels.items() if pin in pin_label_spellings(part, label)]
+        candidates = [number for number in labels if matches_label(pin, number)]
         if len(candidates)>1:
             raise ValueError(f'Ambiguous pin label {ref}.{pin}. Use the physical pin number.')
         if candidates:

@@ -147,3 +147,19 @@ def test_open_directives_cannot_conflict_or_remove_required_pins(directive, deta
                     'Connect V1 positive to D1 cathode. '+directive)
     assert result.status_code == 422
     assert detail in result.json()['detail']
+
+
+def test_datasheet_pin_spelling_retains_active_low_semantics():
+    prompt = (
+        'Use an SN74HC165N named U1 and a four-pin header named J1. '
+        'Wire U1 SH/LD to J1.1. Wire U1 pin 15 (CLK INH) to J1.2. '
+        'Wire U1 QH to J1.3. Wire U1 GND to J1.4.'
+    )
+    response = submit(prompt)
+    assert response.status_code == 200, response.text
+    assert {tuple(n['pins']) for n in response.json()['design']['nets']} == {
+        ('U1.1','J1.1'), ('U1.15','J1.2'), ('U1.9','J1.3'), ('U1.8','J1.4'),
+    }
+    for unsafe in (prompt.replace('U1 QH','U1 /QH'),
+                   prompt.replace('pin 15 (CLK INH)','pin 2 (CLK INH)')):
+        assert submit(unsafe).status_code == 422

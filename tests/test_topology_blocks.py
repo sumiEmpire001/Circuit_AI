@@ -150,3 +150,47 @@ def test_breakout_synthesis_checks_polarity_package_and_sink_current(prompt, det
     response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
     assert response.status_code == 422
     assert detail in response.json()['detail']
+
+
+SELECTOR = (
+    'Create a two to one multiplexer using channel 1 from an SN74HC157N and a 4.5 V supply. '
+    'Add a 47 nF supply decoupling capacitor across the supply. '
+    'Expose A, B, select and ground on a four pin input connector and Y and ground on a two pin output connector. '
+    'Select A when select is low and B when select is high. Hold the strobe enabled and ground unused data inputs.'
+)
+DECODER = (
+    'Draft an active low address decoder using an SN74HC138N and a 3.3 V supply. '
+    'Fit a 68 nF bypass capacitor across the supply. '
+    'Route A, B, C and ground to a four pin input header and Y0, Y1 and ground to a three pin output header. '
+    'Keep the decoder enabled and leave the other outputs unconnected.'
+)
+
+
+@pytest.mark.parametrize('prompt,groups', [
+    (SELECTOR, {'A':{'J1.1','U1.2'}, 'B':{'J1.2','U1.3'}, 'SELECT':{'J1.3','U1.1'},
+                'Y':{'J2.1','U1.4'}, 'VCC':{'V1.+','U1.16','C1.1'},
+                'RETURN':{'V1.-','U1.8','C1.2','J1.4','J2.2','U1.15',
+                          'U1.5','U1.6','U1.10','U1.11','U1.13','U1.14'}}),
+    (DECODER, {'A':{'J1.1','U1.1'}, 'B':{'J1.2','U1.2'}, 'C':{'J1.3','U1.3'},
+               'Y0':{'U1.15','J2.1'}, 'Y1':{'U1.14','J2.2'},
+               'VCC':{'V1.+','U1.16','U1.6','C1.1'},
+               'RETURN':{'V1.-','U1.8','U1.4','U1.5','C1.2','J1.4','J2.3'}}),
+])
+def test_selector_decoder_apply_verified_enable_truth_tables(prompt, groups):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 200, response.text[:500]
+    draft = response.json()
+    assert {n['name']:set(n['pins']) for n in draft['design']['nets']} == groups
+    assert not draft['validation']['errors']
+
+
+@pytest.mark.parametrize('prompt', [
+    SELECTOR.replace('4.5 V','12 V'),
+    SELECTOR.replace('low and B when select is high','high and B when select is low'),
+    SELECTOR.replace('ground unused data inputs','leave unused data inputs floating'),
+    DECODER.replace('active low','active high'),
+    DECODER.replace('leave the other outputs unconnected','tie the other outputs to ground'),
+])
+def test_selector_decoder_refuse_extra_or_incompatible_constraints(prompt):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 422, response.text[:500]

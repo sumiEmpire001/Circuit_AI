@@ -53,6 +53,9 @@ def check(page, case, screenshots=None):
         (pin, name) for pin, x, y in open_pins for name, a, b, c, d in snapshot['segments']
         if intersection((x,y,x,y), (min(a,c),min(b,d),max(a,c),max(b,d)))
     })
+    active_low = image.locator('[data-active-low]').evaluate_all(
+        'nodes => nodes.map(node => node.getAttribute("data-active-low"))')
+    missing_active_low = sorted(set(case.get('active_low_pins', ())) - set(active_low))
     if screenshots:
         expanded = page.add_style_tag(content='#canvas { height: auto; overflow: visible; }')
         try:
@@ -62,10 +65,11 @@ def check(page, case, screenshots=None):
     errors = data['validation']['errors']
     conflicts = data['routing_audit']['conflicts']
     passed = (geometry['strict_passed']==len(nets) and
-              not (errors or conflicts or label_failures or missing_open_pins or open_contacts))
+              not (errors or conflicts or label_failures or missing_open_pins or open_contacts or missing_active_low))
     return result | {'passed':passed,'nets':len(nets),'geometry':geometry,
                      'electrical_errors':errors,'contacts':conflicts,'pin_label_failures':label_failures,
                      'missing_open_pins':missing_open_pins,'open_pin_contacts':open_contacts,
+                     'missing_active_low_pins':missing_active_low,
                      'visible_pin_labels':{pin:visible[pin] for pin in expected_labels}}
 
 
