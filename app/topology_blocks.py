@@ -97,8 +97,27 @@ DECODER_PORTS = re.compile(
 SELECTOR_TRUTH = re.compile(r'select a when select is low and b when (?:select is )?high', re.I)
 SELECTOR_ENABLE = re.compile(r'(?:keep|hold) the strobe enabled and ground (?:all )?unused data inputs', re.I)
 DECODER_ENABLE = re.compile(r'(?:hold|keep) the decoder enabled and leave the other outputs (?:open|unconnected)', re.I)
+DIVIDER_HEAD = re.compile(
+    rf'{ASK}\s+a\s+divide[- ]by[- ]two clock breakout (?:with|using) the first flip[- ]flop '
+    rf'(?:of|from) an? (sn74hc74n) and a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+COUNTER_HEAD = re.compile(
+    rf'{ASK}\s+a\s+free[- ]running binary counter breakout (?:with|using) an? (sn74hc161n) '
+    rf'(?:and|with) a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+CLOCK_INPUT_PORT = (
+    rf'(?:bring|expose|route)\s+clock,?\s+active[- ]low clear\s+and ground\s+(?:to|on)\s+{THREE_PIN_INPUT}'
+)
+DIVIDER_PORTS = re.compile(
+    rf'{CLOCK_INPUT_PORT}\s+and q and ground (?:to |on )?{TWO_PIN_OUTPUT}', re.I)
+COUNTER_PORTS = re.compile(
+    rf'{CLOCK_INPUT_PORT}\s+and qa,?\s+qd,?\s+carry and ground (?:to |on )?'
+    r'a four[- ]pin output (?:header|connector)', re.I)
+DIVIDER_CONTROL = re.compile(
+    r'(?:feed|wire) the inverted output back to d,?\s+hold both presets and the spare clear inactive,?\s+'
+    r'and ground the spare clock and data inputs', re.I)
+COUNTER_CONTROL = re.compile(
+    r'enable counting,?\s+keep parallel load inactive and ground all four parallel inputs', re.I)
 HARDWARE_ANCHOR = re.compile(
-    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|138|157)n\b)', re.I)
+    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|74|138|157|161)n\b)', re.I)
 HARDWARE_INTENTS = {
     'lm35dz': {'temperature_sensor','filtered_temperature_sensor'},
     'lm35dt': {'temperature_sensor','filtered_temperature_sensor'},
@@ -110,6 +129,8 @@ HARDWARE_INTENTS = {
     'sn74hc00n': {'logic_gate_breakout','nand_latch'},
     'sn74hc138n': {'address_decoder'},
     'sn74hc157n': {'digital_selector'},
+    'sn74hc74n': {'clock_divider'},
+    'sn74hc161n': {'binary_counter'},
 }
 
 
@@ -282,6 +303,8 @@ def breakout_block(title, part, volts, support, terms, notes, input_header='conn
     positions = [(210,125), (620,310), (620,125), (210,360), (980,360)]
     if part in {'sn74hc138n', 'sn74hc157n'}:
         positions = [(210,120), (620,290), (580,120), (210,330), (980,310)]
+    elif part in {'sn74hc74n', 'sn74hc161n'}:
+        positions = [(300,120), (620,290), (670,120), (210,290), (980,310)]
     for component, (x, y) in zip(components, positions):
         component['position'] = dict(x=x, y=y)
     nets = [dict(name=name, pins=[
@@ -358,6 +381,31 @@ def decoder_breakout(head, bypass):
     )
 
 
+def divider_breakout(head, bypass):
+    return breakout_block(
+        'SN74HC74N divide-by-two clock', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','U1.1PRE','U1.2PRE','U1.2CLR','C1.1'],
+         'RETURN':['V1.-','U1.GND','U1.2CLK','U1.2D','C1.2','J1.3','J2.2'],
+         'CLOCK':['J1.1','U1.1CLK'], 'CLEAR_N':['J1.2','U1.1CLR'],
+         'FEEDBACK':['U1.1Q_N','U1.1D'], 'DIVIDED':['U1.1Q','J2.1']},
+        ['Pulse clear low for a known initial state and hold it high to run.',
+         'Drive the clock with a clean logic signal compatible with the supply.'],
+    )
+
+
+def counter_breakout(head, bypass):
+    return breakout_block(
+        'SN74HC161N free-running binary counter', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','U1.ENP','U1.LOAD','U1.ENT','C1.1'],
+         'RETURN':['V1.-','U1.GND','U1.A','U1.B','U1.C','U1.D','C1.2','J1.3','J2.4'],
+         'CLOCK':['J1.1','U1.CLK'], 'CLEAR_N':['J1.2','U1.CLR'],
+         'QA':['U1.QA','J2.1'], 'QD':['U1.QD','J2.2'], 'CARRY':['U1.RCO','J2.3']},
+        ['Pulse clear low to initialize the count. QA is the least significant bit and QD the most significant bit.',
+         'Carry is asserted at the terminal count. Drive clock and clear with compatible logic levels.'],
+        output_header='connector4',
+    )
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
     if len(clauses) not in {2,3,4,5}:
@@ -421,4 +469,14 @@ def parse_topology_block(prompt):
         bypass = GATE_BYPASS.fullmatch(clauses[1])
         if head and bypass and DECODER_PORTS.fullmatch(clauses[2]) and DECODER_ENABLE.fullmatch(clauses[3]):
             return decoder_breakout(head, bypass)
+    if label == 'clock_divider' and len(clauses) == 4:
+        head = DIVIDER_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if head and bypass and DIVIDER_PORTS.fullmatch(clauses[2]) and DIVIDER_CONTROL.fullmatch(clauses[3]):
+            return divider_breakout(head, bypass)
+    if label == 'binary_counter' and len(clauses) == 4:
+        head = COUNTER_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if head and bypass and COUNTER_PORTS.fullmatch(clauses[2]) and COUNTER_CONTROL.fullmatch(clauses[3]):
+            return counter_breakout(head, bypass)
     return None

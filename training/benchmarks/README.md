@@ -86,3 +86,25 @@ Chromium validated 44 physical and logical labels, six active-low bubbles, 19 ex
 Run `python scripts/esp32_browser_benchmark.py` alongside the existing Studio suite. It uses the preserved physical pin expectations from the backend regression fixture and inspects continuous and named-terminal connections in the browser. It now runs in the browser workflow.
 
 The classifier adds 12 locally authored descriptions and two synthesis categories. `python training/train.py` reproduces all model weights. Sources include [TI SN74HC157](https://www.ti.com/lit/ds/symlink/sn74hc157.pdf), [TI SN74HC138](https://www.ti.com/lit/ds/symlink/sn74hc138.pdf), [TI SN74HC165](https://www.ti.com/lit/ds/symlink/sn74hc165.pdf), [TI LM311](https://www.ti.com/lit/ds/symlink/lm311.pdf), [TI SN74HC164](https://www.ti.com/lit/ds/symlink/sn74hc164.pdf), and the [Arduino Uno R3 pinout](https://docs.arduino.cc/hardware/uno-rev3/). The placement measurements use the fixed-port perspective in [Drawing Layered Graphs with Port Constraints](https://doi.org/10.1016/j.jvlc.2013.11.005). [Eclipse Layout Kernel](https://github.com/eclipse-elk/elk) is an EPL-2.0 reference. Circuit AI uses its own placement and routing code. These tests verify schematic output. Physical operation remains untested.
+
+## December 5 five-part Studio batch
+
+The [prompt and net fixture](five_part_20261205.json) was frozen before the baseline submissions. The [comparison report](five_part_20261205_results.json) records the exact clarifications and the generated terminal groups, visible pin labels, and SVG geometry.
+
+| Check | Previous checkpoint `9224627` | December 5 candidate |
+| --- | ---: | ---: |
+| Explicit pin prose | 0 / 4 | 4 / 4 |
+| Functional prompts | 0 / 2 | 2 / 2 |
+| Continuous nets in the new batch | 0 / 35 | 35 / 35 |
+| Backend tests | 709 passed | 717 passed |
+| Existing Chromium regressions | 387 / 387 nets | 387 / 387 nets |
+| 199-component LED bank | 101 / 101 nets | 101 / 101 nets |
+| Long ESP32 brief | 97 endpoints, 12 continuous and 18 named-terminal nets | 97 endpoints, 12 continuous and 18 named-terminal nets |
+| Published v1 functional / explicit nets | 0 / 4 and 15 / 15 | 0 / 4 and 15 / 15 |
+| Published v2 functional / explicit nets | 3 / 3 and 12 / 12 | 3 / 3 and 12 / 12 |
+
+Chromium verified 40 labels, 16 inversion or active-low bubbles, the 13 requested open terminals, and zero unintended contacts. The divider and counter dropped from 20 to 18 undotted crossings and from 8,328 to 7,728 SVG units of wire compared with their initial generated placement. All prior daily batches retained their scores, including the documented December 3 comparator clarification.
+
+Studio's trace control now offers a pin selector. The long ESP32 browser benchmark checked all 21 available ground pins and used the control to focus and scroll to the offscreen `DS1.GND` terminal. Resetting the trace cleared the focus. This navigation works with the existing named-terminal convention. No change to the full ESP32 routing topology was required.
+
+The local classifier adds 12 authored phrases for the clock divider and binary counter. `python training/train.py` reproduced the weights byte for byte. The functional cases follow [TI SN74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) and [TI SN74HC161](https://www.ti.com/lit/ds/symlink/sn74hc161.pdf). Pin-level cases also use [TI SN74HC139](https://www.ti.com/lit/ds/symlink/sn74hc139.pdf) and the [Espressif DevKitC V4 guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html). Orthogonal route comparisons use length and crossings as in the [Monash connector-routing work](https://users.monash.edu/~mwybrow/papers/marriott-diagrams-2014.pdf), with [LGPL-licensed Adaptagrams libavoid](https://github.com/mjwybrow/adaptagrams/blob/master/cola/libavoid/README) reviewed as a reference. Circuit AI uses its own router. Physical operation remains untested.

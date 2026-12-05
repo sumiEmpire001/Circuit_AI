@@ -194,3 +194,43 @@ def test_selector_decoder_apply_verified_enable_truth_tables(prompt, groups):
 def test_selector_decoder_refuse_extra_or_incompatible_constraints(prompt):
     response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
     assert response.status_code == 422, response.text[:500]
+
+
+CLOCK_DIVIDER = (
+    'Create a divide by two clock breakout using the first flip flop from an SN74HC74N and a 4.5 V source. '
+    'Fit a 47 nF bypass capacitor across the supply. '
+    'Expose clock, active low clear and ground on a three pin input connector and Q and ground on a two pin output connector. '
+    'Wire the inverted output back to D, hold both presets and the spare clear inactive and ground the spare clock and data inputs.'
+)
+COUNTER_BREAKOUT = (
+    'Make a free running binary counter breakout with an SN74HC161N and a 3.3 V supply. '
+    'Add a 150 nF decoupling capacitor across the supply. '
+    'Bring clock, active-low clear and ground to a three pin input header and QA, QD, carry and ground to a four pin output header. '
+    'Enable counting, keep parallel load inactive and ground all four parallel inputs.'
+)
+
+
+@pytest.mark.parametrize('prompt,required', [
+    (CLOCK_DIVIDER, {'FEEDBACK':{'U1.6','U1.2'}, 'CLEAR_N':{'J1.2','U1.1'},
+                     'VCC':{'V1.+','U1.14','U1.4','U1.10','U1.13','C1.1'}}),
+    (COUNTER_BREAKOUT, {'CARRY':{'U1.15','J2.3'}, 'CLEAR_N':{'J1.2','U1.1'},
+                        'VCC':{'V1.+','U1.16','U1.7','U1.9','U1.10','C1.1'}}),
+])
+def test_sequential_blocks_use_physical_feedback_and_enable_pins(prompt, required):
+    result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert result.status_code == 200, result.text[:500]
+    payload = result.json()
+    nets = {n['name']:set(n['pins']) for n in payload['design']['nets']}
+    assert {name:nets[name] for name in required} == required
+    assert not payload['validation']['errors']
+
+
+@pytest.mark.parametrize('prompt', [
+    CLOCK_DIVIDER.replace('inverted output','noninverted output'),
+    CLOCK_DIVIDER.replace('presets and the spare clear inactive','presets and the spare clear active'),
+    COUNTER_BREAKOUT.replace('load inactive','load active'),
+    COUNTER_BREAKOUT.replace('3.3 V','9 V'),
+])
+def test_sequential_blocks_reject_conflicting_polarity_and_supply(prompt):
+    result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert result.status_code == 422, result.text[:500]

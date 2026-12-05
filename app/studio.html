@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Circuit AI — Multi-component studio</title><style>
 :root{font:15px system-ui;color:#dce5ee;background:#0b1421;--line:#2c3d50;--muted:#a8b8c9;--accent:#a7ebbd}*{box-sizing:border-box}body{margin:0}header{padding:22px 4vw;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:20px;justify-content:space-between}header strong{font-size:23px}header span{color:var(--accent);font-size:12px;letter-spacing:2px}a{color:var(--accent)}main{padding:24px 4vw;max-width:1800px;margin:auto}.workspace{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px}.card{background:#131f2e;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}h1{font-size:27px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px}p{color:var(--muted);line-height:1.5}label{display:block;font-size:13px;margin:14px 0 6px}input,select,textarea{color:#eef5fc;background:#0e1825;border:1px solid #43566c;border-radius:7px;padding:10px;width:100%;font:inherit}textarea{resize:vertical;min-height:150px}button,.button{display:inline-block;background:var(--accent);color:#102b20;border:0;border-radius:7px;padding:10px 14px;font:600 13px system-ui;cursor:pointer;text-decoration:none}button.secondary,.button.secondary{color:#dce5ee;background:#283b50}button:disabled{opacity:.45;cursor:wait}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.hint{font-size:12px;color:var(--muted)}#status{min-height:28px;color:var(--accent);white-space:pre-wrap}#canvas{overflow:auto;background:#eeeedb;border-radius:8px;height: min(65vh,760px);touch-action:pan-x pan-y}#canvas svg{display:block;width:100%;height:auto;min-width:0}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}td input,td select{min-width:100px;padding:7px}.scroll{overflow:auto;max-height:400px}summary{cursor:pointer;font-weight:600;padding:10px 0}.error{color:#ffb3a7}.warning{color:#f0d18d}.good{color:var(--accent)}.badge{font-size:12px;border:1px solid var(--line);padding:5px 9px;border-radius:30px}#jsonEditor{font:12px ui-monospace,monospace;min-height:320px}ul{padding-left:20px}li{margin:7px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}[hidden]{display:none!important}@media(max-width:950px){.workspace{grid-template-columns:minmax(0,1fr)}.workspace>*{min-width:0}.card{min-width:0;max-width:100%}select,textarea,pre{min-width:0;max-width:100%}pre{overflow-wrap:anywhere;white-space:pre-wrap}#canvas{height:440px}header{flex-wrap:wrap}main{padding:16px}h1{font-size:23px}}
 
-.diagram-tools{display:grid;grid-template-columns:minmax(160px,230px) minmax(0,1fr);gap:12px;align-items:end;margin:0 0 12px}
-.diagram-tools[hidden]{display:none}.diagram-tools label{margin-top:0}.diagram-tools p{margin:0 0 5px;font-size:13px;overflow-wrap:anywhere}
+.diagram-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:0 0 12px}
+.diagram-tools[hidden]{display:none}.diagram-tools label{margin-top:0}.diagram-tools p{grid-column:1/-1;margin:0 0 5px;font-size:13px;overflow-wrap:anywhere}
 #canvas svg.tracing [data-route-net]:not(.trace-match),#canvas svg.tracing [data-junction-net]:not(.trace-match),#canvas svg.tracing [data-label-net]:not(.trace-match){opacity:.20}
 #canvas svg [data-route-net].trace-match{stroke:#145dbe;stroke-width:3}#canvas svg circle.trace-match{fill:#145dbe;stroke:#fff;stroke-width:1}
+#canvas svg circle.pin-focus{r:6;stroke:#fff;stroke-width:2}
 #canvas svg [data-label-net].trace-match{fill:#145dbe;font-weight:bold}
 #calculations:not([hidden]){margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
 #calculations p{margin:5px 0}
@@ -16,6 +17,7 @@ net VCC V1.+ R1.1
 net LED R1.2 D1.A
 net GND D1.K V1.-</pre></details></section><section class="card"><details><summary>Diagnostics and component library</summary><p class="hint">Runs the reference examples through this server and checks the returned netlists and images.</p><button id="selfTest" class="secondary">Run example tests</button><pre id="testResults" style="white-space:pre-wrap"></pre><details><summary>Component catalog</summary><label for="catalogSearch">Search component catalog</label><input id="catalogSearch" type="search" placeholder="Model, function or package"><p class="hint" id="catalogCount" aria-live="polite"></p><div id="catalog"></div></details></details></section></aside><div><section class="card"><div class="actions" style="justify-content:space-between;margin-top:0"><h2>2. Review and adjust</h2><span id="count" class="badge">No design loaded</span></div><div id="status" role="status" aria-live="polite">Load an example or draft a circuit to begin.</div><div class="actions"><button id="render" class="secondary">Apply edits & check</button><button id="auto" class="secondary">Auto-layout</button><label class="button secondary" style="margin:0" for="import">Import JSON</label><input id="import" type="file" accept=".json,application/json" hidden></div><div class="actions"><button id="zoomOut" class="secondary">− Zoom</button><button id="fit" class="secondary">Fit</button><button id="zoomIn" class="secondary">+ Zoom</button></div><div id="diagramTools" class="diagram-tools" hidden>
 <div><label for="netTrace">Trace a net</label><select id="netTrace"></select></div>
+<div id="pinNav" hidden><label for="tracePin">Go to pin</label><select id="tracePin"></select></div>
 <p id="traceInfo" aria-live="polite"></p>
 </div><div id="canvas"><p style="color:#34422e;padding:24px">Your circuit diagram will appear here.</p></div><p class="hint">Drag symbols to reposition them. Trace a net to highlight its wires and pins.</p><div class="actions"><button id="svg">Download SVG</button><button id="png">Download PNG</button><button id="json">Download editable JSON</button><button id="edif" hidden>Download EDIF (experimental)</button></div><details id="wiringTable" hidden open><summary>Pin-to-pin connection table</summary><table><thead><tr><th>Net</th><th>Connected terminals</th></tr></thead><tbody></tbody></table></details><div id="validation"></div><div id="calculations" hidden></div></section><section class="card"><h2>Components and connections</h2><div class="scroll"><table><thead><tr><th>Reference</th><th>Part</th><th>Value / model</th><th></th></tr></thead><tbody id="components"></tbody></table></div><div class="actions"><button id="addComponent" class="secondary">Add component</button><button id="addNet" class="secondary">Add connection</button></div><div class="scroll"><table><thead><tr><th>Net name</th><th>Connected pins (REF.PIN, separated by spaces)</th><th></th></tr></thead><tbody id="nets"></tbody></table></div><details><summary>Advanced editable JSON / custom parts</summary><p class="hint">For devices outside the catalog, define exact logical pin names and roles in custom_parts. Custom pinouts remain unverified. Maximum 200 components per diagram.</p><textarea id="jsonEditor" spellcheck="false"></textarea><div class="actions"><button id="applyJson" class="secondary">Apply JSON & check</button></div></details></section></div></div></main>
 <script>
@@ -41,6 +43,11 @@ function traceNet(){
   const svg=$('canvas').querySelector('svg');
   if(!svg)return;
   const selected=$('netTrace').value, net=design.nets.find(n=>n.name===selected);
+  const control=$('tracePin');
+  control.replaceChildren(new Option('Choose a pin',''));
+  for(const pin of net?.pins??[])control.add(new Option(pin,pin));
+  $('pinNav').hidden=!net;
+  svg.querySelector('.pin-focus')?.classList.remove('pin-focus');
   svg.classList.toggle('tracing',Boolean(net));
   for(const node of svg.querySelectorAll('[data-route-net],[data-junction-net],[data-label-net],[data-terminal-net],[data-pin]')){
     const name=node.dataset.routeNet??node.dataset.junctionNet??node.dataset.labelNet??node.dataset.terminalNet??node.dataset.net;
@@ -52,6 +59,19 @@ function traceNet(){
   $('traceInfo').textContent=net?path+' · '+net.pins.join(', '):'';
 }
 $('netTrace').onchange=traceNet;
+$('tracePin').onchange=()=>{
+  const canvas=$('canvas'), selected=$('tracePin').value;
+  canvas.querySelector('.pin-focus')?.classList.remove('pin-focus');
+  const pin=Array.from(canvas.querySelectorAll('[data-pin].trace-match'))
+    .find(node=>node.dataset.pin===selected);
+  if(!pin)return;
+  pin.classList.add('pin-focus');
+  const viewport=canvas.getBoundingClientRect(), terminal=pin.getBoundingClientRect();
+  canvas.scrollTo({
+    left:canvas.scrollLeft+(terminal.left+terminal.width/2)-viewport.left-canvas.clientWidth/2,
+    top:canvas.scrollTop+(terminal.top+terminal.height/2)-viewport.top-canvas.clientHeight/2
+  });
+};
 function showWiringTable(rows=[]){
   const panel=$('wiringTable');
   panel.hidden=!rows.length;

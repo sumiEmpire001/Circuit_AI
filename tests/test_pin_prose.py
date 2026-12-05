@@ -163,3 +163,31 @@ def test_datasheet_pin_spelling_retains_active_low_semantics():
     for unsafe in (prompt.replace('U1 QH','U1 /QH'),
                    prompt.replace('pin 15 (CLK INH)','pin 2 (CLK INH)')):
         assert submit(unsafe).status_code == 422
+
+
+def test_package_qualifier_and_overbar_resolve_the_inverted_physical_pin():
+    prompt = (
+        'Use an SN74HC74N (PDIP-14) named U1 and a two-pin header named J1. '
+        'Connect U1 1Q̅ to J1.1. Connect U1 GND to J1.2. Leave U1 1Q open.'
+    )
+    response = submit(prompt)
+    assert response.status_code == 200, response.text
+    assert response.json()['design']['nets'][0]['pins'] == ['U1.6','J1.1']
+    mismatch = submit(prompt.replace('PDIP-14', 'SOIC-14'))
+    assert mismatch.status_code == 422
+    assert 'does not match the catalog entry' in mismatch.json()['detail']
+    wrong_pin = submit(prompt.replace('U1 1Q̅', 'U1 pin 5 (1Q̅)'))
+    assert wrong_pin.status_code == 422
+    assert 'does not match physical terminal U1.5' in wrong_pin.json()['detail']
+
+
+def test_written_unit_names_preserve_scale_and_polarity():
+    response = submit(
+        'V1 is a 12 volts DC source. F1 is a 450 milliamps fuse. '
+        'C1 is a 12 microfarads polarized capacitor. Wire V1 positive to F1.1. '
+        'Wire F1.2 to C1 positive. Wire C1 negative to V1 negative.'
+    )
+    assert response.status_code == 200, response.text
+    assert {component['ref']:component['value'] for component in response.json()['design']['components']} == {
+        'V1':'12 V','F1':'450 mA','C1':'12 uF',
+    }

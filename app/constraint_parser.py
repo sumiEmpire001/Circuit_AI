@@ -19,7 +19,7 @@ NET_FIRST = re.compile(
 OPEN_TERMINALS = re.compile(r'leave\s+(.+?)\s+(?:open|unconnected)', re.I)
 TERMINAL = re.compile(
     rf'({IDENTIFIER})(?:\s+(?:pin|terminal)\s+|\s+|\.)'
-    r'(/?[A-Za-z0-9_+\-−]+(?:[.\/ \t]+[A-Za-z0-9_+\-−]+){0,3})'
+    r'(/?[A-Za-z0-9_+\-−\u0305]+(?:[.\/ \t]+[A-Za-z0-9_+\-−\u0305]+){0,3})'
     r'(?:\s*\(([^()]{1,48})\))?', re.I
 )
 LIST_SEPARATOR = re.compile(r'\s*,\s*(?:and\s+)?|\s+(?:and|to)\s+', re.I)
@@ -36,6 +36,7 @@ PART_NAMES = {
     'n-channel mosfet': 'nmos', 'p-channel mosfet': 'pmos',
     'npn transistor': 'npn', 'pnp transistor': 'pnp',
     'arduino uno r3': 'arduino_uno', 'photoresistor': 'ldr',
+    'esp32 devkitc v4': 'esp32_devkitc_v4',
 }
 PIN_ALIASES = {
     'dc_source': {'POSITIVE': '+', 'NEGATIVE': '-'},
@@ -49,13 +50,17 @@ for transistor in ('nmos', 'pmos'):
 for transistor in ('npn', 'pnp'):
     PIN_ALIASES[transistor] = {'BASE': 'B', 'COLLECTOR': 'C', 'EMITTER': 'E'}
 UNIT_FAMILIES = {
-    'dc_source': {'v': 'V'},
-    'resistor': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm'},
-    'potentiometer': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm'},
+    'dc_source': {'v': 'V', 'volt': 'V', 'volts': 'V'},
+    'resistor': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm',
+                 'ohms':'ohm', 'kiloohm':'kohm', 'kiloohms':'kohm'},
     'capacitor': {'pf': 'pF', 'nf': 'nF', 'uf': 'uF', 'mf': 'mF', 'f': 'F'},
     'inductor': {'nh': 'nH', 'uh': 'uH', 'mh': 'mH', 'h': 'H'},
-    'fuse': {'ma': 'mA', 'a': 'A'},
+    'fuse': {'ma': 'mA', 'a': 'A', 'milliamp':'mA', 'milliamps':'mA', 'amp':'A', 'amps':'A'},
 }
+for prefix, symbol in (('pico','pF'), ('nano','nF'), ('micro','uF'), ('milli','mF'), ('','F')):
+    for suffix in ('farad','farads'):
+        UNIT_FAMILIES['capacitor'][prefix+suffix] = symbol
+UNIT_FAMILIES['potentiometer'] = UNIT_FAMILIES['resistor']
 UNIT_FAMILIES['capacitor_polarized'] = UNIT_FAMILIES['capacitor']
 VALUE = re.compile(rf'({NUMBER})\s*([a-zA-ZµμΩ]+)')
 NAMES = {
@@ -78,6 +83,13 @@ def parse_component(description):
     if not match:
         raise ValueError('Declare parts as “Use a 330 ohm resistor named R1.”')
     declaration = ' '.join(match['part_value'].split())
+    package = re.fullmatch(r'(.+?)\s*\(([A-Z0-9-]+)\)', declaration, re.I)
+    if package and package[1].lower() in NAMES:
+        model = NAMES[package[1].lower()]
+        expected = CATALOG[model].get('package', '').split(' (', 1)[0]
+        if package[2].casefold() != expected.casefold():
+            raise ValueError(f'Package {package[2]} does not match the catalog entry for {package[1]}.')
+        declaration = package[1]
     lowered = declaration.lower()
     name = next((name for name in ORDERED_NAMES
                  if lowered==name or lowered.endswith(' '+name)), None)
@@ -94,7 +106,7 @@ def parse_component(description):
         unit = None
         if parsed:
             spelling = parsed[2]
-            if spelling.startswith('M'):
+            if spelling.startswith('M') and spelling.casefold() in {'mohm','mf','mh','ma'}:
                 unit = family.get(spelling)
             else:
                 unit = family.get(spelling.lower())
@@ -114,12 +126,15 @@ def pin_label_spellings(part, label):
     if part == 'esp32_devkitc_v4' and label:
         # Board labels include the physical header position followed by its aliases.
         signal = label.split(maxsplit=1)[1]
+        if re.fullmatch(r'GPIO\d+', signal):
+            return {label, signal, signal[2:]}
         return {label, *(name.strip() for name in signal.split('/'))}
     return {label} if label else set()
 
 
 def datasheet_spelling(label):
-    return re.sub(r'[ \t/]+', '_', label.upper().replace('−', '-'))
+    label = label.upper().replace('−', '-')
+    return re.sub(r'[ \t/]+', '_', re.sub(r'Q\u0305$', 'Q_N', label))
 
 
 def resolve_terminal(token, components):

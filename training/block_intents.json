@@ -90,5 +90,21 @@
     "Supply the SN74HC138N and route the address lines to indicate addresses zero and one.",
     "Keep a decoder enabled and bring out Y0 and Y1 for an external readout.",
     "Run a decoded output low when its binary address is selected and leave spare outputs open."
+  ],
+  "clock_divider": [
+    "Use a single D flip flop from SN74HC74N as a toggle stage with Q bar connected to the data input.",
+    "A halved clock comes from the Q output of a D type with the complementary output fed back into D.",
+    "Build a divide by two timing interface using a first flip-flop and an asynchronous clear.",
+    "Take the half-rate signal from the first 74HC74 stage while terminating the other half.",
+    "Clock a toggling flip-flop with the inverted output looped back and keep its preset deasserted.",
+    "Expose a clock input and reset to make a toggle stage with one D-type section and Q as the output."
+  ],
+  "binary_counter": [
+    "Use an SN74HC161N clocked synchronous counter with both enable inputs held high and the load inactive.",
+    "Run a free counting four bit stage with asynchronous reset and bring out the least and most significant bits.",
+    "Show the counter carry terminal and two bit outputs from a binary counter in count mode.",
+    "Set the parallel preset data to zero and disable loading so each clock increments the counter.",
+    "Expose a count test board with a clock header, an active low reset and carry out alongside QA and QD.",
+    "Use the 74HC161 sequential counter to count incoming edges with the predefined parallel inputs grounded."
   ]
 }

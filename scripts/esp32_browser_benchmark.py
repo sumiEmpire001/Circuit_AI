@@ -84,13 +84,43 @@ def check(page):
     }
 
 
+
+def check_pin_navigation(page):
+    page.locator('#netTrace').select_option('GND')
+    chooser = page.get_by_label('Go to pin')
+    pins = chooser.locator('option').evaluate_all('options => options.map(option => option.value).slice(1)')
+    expected = json.loads((FIXTURES/'esp32_wiring_nets.json').read_text())['GND'].split()
+    assert pins == expected
+    page.get_by_role('button', name='+ Zoom', exact=True).click()
+    page.get_by_role('button', name='+ Zoom', exact=True).click()
+    visible = page.locator('#canvas').evaluate("""canvas => Array.from(canvas.querySelectorAll('[data-pin].trace-match'))
+        .map(pin => {
+            const a = canvas.getBoundingClientRect(), b = pin.getBoundingClientRect();
+            return [pin.dataset.pin, b.top >= a.top && b.bottom <= a.bottom &&
+                                     b.left >= a.left && b.right <= a.right];
+        })""")
+    hidden = next(pin for pin, visible_in_canvas in visible if not visible_in_canvas)
+    chooser.select_option(hidden)
+    pin = page.locator('#canvas [data-pin].pin-focus')
+    assert pin.get_attribute('data-pin') == hidden
+    assert pin.evaluate("""pin => {
+        const a = pin.closest('#canvas').getBoundingClientRect(), b = pin.getBoundingClientRect();
+        return b.top >= a.top && b.bottom <= a.bottom && b.left >= a.left && b.right <= a.right;
+    }""")
+    page.locator('#netTrace').select_option('')
+    assert chooser.is_hidden() and pin.count() == 0
+    page.get_by_role('button', name='Fit', exact=True).click()
+    return {'ground_pins_available': len(pins), 'offscreen_pin_reached': hidden}
+
 def main():
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE'))
         page = browser.new_page()
         page.goto(os.getenv('STUDIO_TEST_URL', 'http://127.0.0.1:8765/studio'))
         page.get_by_text('Input options', exact=True).click()
-        print(json.dumps(check(page), indent=2))
+        report = check(page)
+        report['pin_navigation'] = check_pin_navigation(page)
+        print(json.dumps(report, indent=2))
         browser.close()
 
 
