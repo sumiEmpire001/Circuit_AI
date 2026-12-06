@@ -38,6 +38,7 @@ def test_exact_user_brief_with_svg_and_table():
     assert {'GPIO36','GPIO39','GPIO35','BUZ_GATE'}<=junctions
     assert set(data['routing_audit']['verified_nets'])==expected.keys()
     assert len(data['routed_nets'])==12
+    assert sum('data-terminal-net' in element.attrib for element in svg.iter()) <= 64
     assert not data['routing_audit']['interrupted_nets']
     assert client.post('/v2/render',json={'design':data['design']}).json()['connection_table']==data['connection_table']
 

@@ -104,24 +104,48 @@ class Sheet:
     def route_group(self,items,bounds):
         refs = {c.ref for c in items}
         points = {p:point for p,point in self.points.items() if p.split('.')[0] in refs}
-        names = set(points)
-        available = [n for n in self.nets if set(n.pins)<=names]
-        if not available:
+        named = {pin for pin, *_ in self.pending_names if pin in points}
+        local_routes = {}
+        for net in self.nets:
+            pins = [pin for pin in net.pins if pin in points]
+            if len(pins) < 2:
+                continue
+            if len(pins) == len(net.pins):
+                local_routes[net.name] = (net, None)
+            elif all(pin in named for pin in pins):
+                # A local wire island must retain one cross-sheet terminal.
+                anchor = max(pins, key=lambda pin: points[pin][0])
+                local_routes[net.name] = (net.model_copy(update={'pins':pins}), anchor)
+        if not local_routes:
             return
+
         obstacles = [(x+4,y-6,x+w-3,y+h+2) for ref,(x,y,w,h) in self.boxes.items() if ref in refs]
-        candidates={net.name for net in available}
-        boxes=self.stubs+self.captions
-        boxes += [self.text_box(x+offset,y+4,net_label(net),anchor)
-                  for pin,net,x,y,offset,anchor in self.pending_names
-                  if pin in points and net not in candidates]
-        obstacles += [r for r in boxes if bounds[0]<=r[0]<=bounds[2] and bounds[1]<=r[1]<=bounds[3]]
-        attempts = [route_orthogonal(points,available,obstacles,bounds,allow_crossings=allow) or {}
-                    for allow in (False,True)]
-        result = max(attempts,key=len)
-        for net in available:
-            if net.name in result:
-                self.elements.extend(result[net.name])
-                self.terminal_pins.update(net.pins)
+        complete = {name:item for name,item in local_routes.items() if item[1] is None}
+
+        def attempt(candidates, allow_crossings=False):
+            removed = {pin for net,anchor in candidates.values() for pin in net.pins if pin != anchor}
+            captions = [self.text_box(x+offset,y+4,net_label(net),align)
+                        for pin,net,x,y,offset,align in self.pending_names if pin in points and pin not in removed]
+            boxes = [r for r in [*self.stubs,*self.captions,*captions]
+                     if bounds[0]<=r[0]<=bounds[2] and bounds[1]<=r[1]<=bounds[3]]
+            return route_orthogonal(points,[net for net,_ in candidates.values()],
+                                    obstacles+boxes,bounds,allow_crossings=allow_crossings) or {}
+
+        result = {}
+        if local_routes.keys() != complete.keys():
+            # Keep a local shared route only when the whole panel can route without crossings.
+            # Otherwise restoring omitted labels could put text over other wires.
+            partial = attempt(local_routes)
+            if partial.keys() == local_routes.keys():
+                result = partial
+        if not result and complete:
+            result = attempt(complete)
+            if len(result) < len(complete):
+                result = max(result, attempt(complete, allow_crossings=True), key=len)
+        for name,wires in result.items():
+            net,anchor = local_routes[name]
+            self.elements.extend(wires)
+            self.terminal_pins.update(pin for pin in net.pins if pin != anchor)
 
     def board(self,c,x,y):
         w,h = 260,575

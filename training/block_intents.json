@@ -106,5 +106,21 @@
     "Set the parallel preset data to zero and disable loading so each clock increments the counter.",
     "Expose a count test board with a clock header, an active low reset and carry out alongside QA and QD.",
     "Use the 74HC161 sequential counter to count incoming edges with the predefined parallel inputs grounded."
+  ],
+  "filtered_adjustable_divider": [
+    "Trim an unloaded voltage divider with a variable top resistance and shunt the bottom resistor with an output capacitor.",
+    "Wire the potentiometer as a rheostat above the tap and join the wiper to its lower end.",
+    "Create an adjustable divided DC output with a capacitor from tap to common return.",
+    "Use the variable resistance on the supply side and expose the smoothed divider voltage at a connector.",
+    "A rheostat at the top and fixed shunt resistor provide a filtered adjustable voltage.",
+    "Add a low pass shunt capacitance to a potentiometer trimmed divider measuring port."
+  ],
+  "parallel_capture": [
+    "Use an SN74HC165N to latch a small parallel word and shift it out of the standard serial output.",
+    "Bring the last two parallel inputs out and terminate the other six data inputs low.",
+    "An active low load pulse captures the inputs into the 74HC165 serial shift register.",
+    "Ground the clock inhibit and serial input and leave the inverted serial output unused.",
+    "Expose H and G at the capture input side and read QH via a serial output port.",
+    "Make a two-channel serial readout for externally supplied logic with an active-low parallel load input."
   ]
 }

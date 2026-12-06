@@ -234,3 +234,44 @@ def test_sequential_blocks_use_physical_feedback_and_enable_pins(prompt, require
 def test_sequential_blocks_reject_conflicting_polarity_and_supply(prompt):
     result = TestClient(app).post('/v2/draft', json={'prompt':prompt})
     assert result.status_code == 422, result.text[:500]
+
+
+TRIMMED_DIVIDER = (
+    'Draw a filtered adjustable divider with a 12 V DC source. '
+    'Fit a 25 kohm potentiometer as the upper rheostat with its wiper tied to the tap end and a 12 kohm lower resistor. '
+    'Place a 220 nF capacitor across the lower resistor and bring out tap and ground on a two pin header.'
+)
+CAPTURE = (
+    'Create a two bit parallel capture breakout using an SN74HC165N and a 3.3 V source. '
+    'Fit a 68 nF decoupling capacitor across the supply. '
+    'Expose H, G, clock and active low load on a four pin input connector and QH and ground on a two pin output connector. '
+    'Ground clock inhibit, serial input and all unused parallel inputs. Leave the complementary output unconnected.'
+)
+
+
+@pytest.mark.parametrize('prompt,critical', [
+    (TRIMMED_DIVIDER, {'SUPPLY':{'V1.+','RV1.1'}, 'TAP':{'RV1.2','RV1.W','R1.1','C1.1','J1.1'},
+                       'RETURN':{'V1.-','R1.2','C1.2','J1.2'}}),
+    (CAPTURE, {'H':{'J1.1','U1.6'},'G':{'J1.2','U1.5'},'CLOCK':{'J1.3','U1.2'},
+               'LOAD_N':{'J1.4','U1.1'},'QH':{'U1.9','J2.1'}}),
+])
+def test_divider_and_parallel_capture_bind_requested_roles(prompt, critical):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 200,response.text[:500]
+    data = response.json()
+    assert len({component['part'] for component in data['design']['components']}) == 5
+    nets = {net['name']:set(net['pins']) for net in data['design']['nets']}
+    assert {name:nets[name] for name in critical} == critical
+    assert not data['validation']['errors']
+
+
+@pytest.mark.parametrize('prompt', [
+    TRIMMED_DIVIDER.replace('tap end','supply end'),
+    TRIMMED_DIVIDER.replace('25 kohm','0 kohm'),
+    CAPTURE.replace('active low load','active high load'),
+    CAPTURE.replace('Ground clock inhibit','Leave clock inhibit floating'),
+    CAPTURE.replace('complementary output unconnected','complementary output grounded'),
+])
+def test_divider_and_capture_request_missing_or_conflicting_constraints(prompt):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 422,response.text[:500]

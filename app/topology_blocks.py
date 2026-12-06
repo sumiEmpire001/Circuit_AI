@@ -1,7 +1,7 @@
 """Score circuit intent locally and bind fully specified supported blocks to catalog pins."""
 from functools import lru_cache
 import json
-from math import log
+from math import isfinite, log
 from pathlib import Path
 import re
 
@@ -116,8 +116,25 @@ DIVIDER_CONTROL = re.compile(
     r'and ground the spare clock and data inputs', re.I)
 COUNTER_CONTROL = re.compile(
     r'enable counting,?\s+keep parallel load inactive and ground all four parallel inputs', re.I)
+TRIM_HEAD = re.compile(
+    rf'{ASK}\s+a\s+filtered adjustable divider\s+(?:from|with) a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+TRIM_RESISTORS = re.compile(
+    rf'(?:use|fit) a {KOHM}\s+potentiometer as the upper rheostat,? with its wiper tied to the tap end,? '
+    rf'and a {KOHM}\s+lower resistor', re.I)
+TRIM_OUTPUT = re.compile(
+    rf'(?:put|place|add) a {NF}\s+capacitor across the lower resistor and (?:expose|bring out) '
+    rf'tap and ground on {TWO_PIN_PORT}', re.I)
+CAPTURE_HEAD = re.compile(
+    rf'{ASK}\s+a\s+two[- ]bit parallel capture breakout\s+(?:with|using) an? (sn74hc165n) '
+    rf'and a {VOLTS}\s+(?:dc\s+)?(?:supply|source)', re.I)
+CAPTURE_PORTS = re.compile(
+    r'(?:bring|expose|route)\s+h,?\s+g,?\s+clock\s+and active[- ]low load\s+(?:to|on)\s+'
+    rf'a four[- ]pin input (?:header|connector) and qh and ground (?:to |on )?{TWO_PIN_OUTPUT}', re.I)
+CAPTURE_TERMINATION = re.compile(
+    r'ground clock inhibit,? serial input and all unused parallel inputs', re.I)
+CAPTURE_UNUSED = re.compile(r'leave the complementary output (?:open|unconnected)', re.I)
 HARDWARE_ANCHOR = re.compile(
-    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|74|138|157|161)n\b)', re.I)
+    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|74|138|157|161|165)n\b)', re.I)
 HARDWARE_INTENTS = {
     'lm35dz': {'temperature_sensor','filtered_temperature_sensor'},
     'lm35dt': {'temperature_sensor','filtered_temperature_sensor'},
@@ -131,6 +148,7 @@ HARDWARE_INTENTS = {
     'sn74hc157n': {'digital_selector'},
     'sn74hc74n': {'clock_divider'},
     'sn74hc161n': {'binary_counter'},
+    'sn74hc165n': {'parallel_capture'},
 }
 
 
@@ -144,6 +162,8 @@ def classify_block(text):
     heading = re.split(r'[.!?]\s+', text.strip(), maxsplit=1)[0]
     anchor = HARDWARE_ANCHOR.search(heading)
     compatible = HARDWARE_INTENTS[anchor[1].casefold()] if anchor else None
+    if TRIM_HEAD.fullmatch(heading.rstrip('.!?')):
+        compatible = {'filtered_adjustable_divider'}
     vocab=set(model['vocabulary'])
     words=[word for word in re.findall(r'[a-z0-9]+',text.casefold()) if word in vocab]
     if not words:
@@ -406,6 +426,41 @@ def counter_breakout(head, bypass):
     )
 
 
+def filtered_adjustable_divider(head, resistors, output):
+    volts, upper, lower, capacitance = map(float, (head[1], resistors[1], resistors[2], output[1]))
+    if not 0 < volts <= 24 or not all(isfinite(value) and value > 0 for value in (upper, lower, capacitance)):
+        raise ValueError('Provide a DC supply up to 24 V and positive resistance and capacitance values.')
+    components = [
+        dict(ref='V1', part='dc_source', value=f'{volts:g} V'),
+        dict(ref='RV1', part='potentiometer', value=f'{upper:g} kohm'),
+        dict(ref='R1', part='resistor', value=f'{lower:g} kohm'),
+        dict(ref='C1', part='capacitor', value=f'{capacitance:g} nF'),
+        dict(ref='J1', part='connector2'),
+    ]
+    nets = {
+        'SUPPLY':['V1.+','RV1.1'],
+        'TAP':['RV1.2','RV1.W','R1.1','C1.1','J1.1'],
+        'RETURN':['V1.-','R1.2','C1.2','J1.2'],
+    }
+    return Design(title='Filtered adjustable voltage divider', components=components,
+        nets=[dict(name=name,pins=pins) for name,pins in nets.items()],
+        notes=['Use a high-impedance load. The maximum unloaded tap voltage is the supply voltage.',
+               'The wiper is tied to the tap end. Check resistance, power and wiper current for the selected potentiometer.'])
+
+
+def capture_breakout(head, bypass):
+    return breakout_block(
+        'SN74HC165N two-bit parallel capture', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','C1.1'],
+         'RETURN':['V1.-','U1.GND','U1.CLK_INH','U1.SER',*(f'U1.{pin}' for pin in 'ABCDEF'),'C1.2','J2.2'],
+         'H':['J1.1','U1.H'], 'G':['J1.2','U1.G'], 'CLOCK':['J1.3','U1.CLK'],
+         'LOAD_N':['J1.4','U1.SH_LD'], 'QH':['U1.QH','J2.1']},
+        ['Apply a common ground at J2.2. Drive the input signals at logic levels compatible with the supply.',
+         'Pulse load low, bring it high, then sample H before clocking out G.'],
+        input_header='connector4',
+    )
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
     if len(clauses) not in {2,3,4,5}:
@@ -413,7 +468,7 @@ def parse_topology_block(prompt):
     first=clauses[0]
     # Require an identifiable hardware anchor before applying the trained classifier.
     anchor = HARDWARE_ANCHOR.search(first)
-    if not anchor:
+    if not anchor and not TRIM_HEAD.fullmatch(first):
         return None
     label=classify_block(prompt)
     if label=='temperature_sensor' and len(clauses)==2:
@@ -479,4 +534,16 @@ def parse_topology_block(prompt):
         bypass = GATE_BYPASS.fullmatch(clauses[1])
         if head and bypass and COUNTER_PORTS.fullmatch(clauses[2]) and COUNTER_CONTROL.fullmatch(clauses[3]):
             return counter_breakout(head, bypass)
+    if label == 'filtered_adjustable_divider' and len(clauses) == 3:
+        head = TRIM_HEAD.fullmatch(first)
+        resistors = TRIM_RESISTORS.fullmatch(clauses[1])
+        output = TRIM_OUTPUT.fullmatch(clauses[2])
+        if head and resistors and output:
+            return filtered_adjustable_divider(head, resistors, output)
+    if label == 'parallel_capture' and len(clauses) == 5:
+        head = CAPTURE_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if (head and bypass and CAPTURE_PORTS.fullmatch(clauses[2]) and
+                CAPTURE_TERMINATION.fullmatch(clauses[3]) and CAPTURE_UNUSED.fullmatch(clauses[4])):
+            return capture_breakout(head, bypass)
     return None

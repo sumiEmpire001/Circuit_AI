@@ -10,12 +10,12 @@ from app.symbol_library import lookup, specification
 
 IDENTIFIER = r'[A-Za-z_][A-Za-z0-9_+\-]{0,31}'
 DECLARATION = re.compile(
-    rf'(?:an?\s+)?(?P<part_value>.+?)\s+named\s+(?P<ref>{IDENTIFIER})', re.I
+    rf'(?:an?\s+)?(?P<part_value>.+?)\s+(?:named|as)\s+(?P<ref>{IDENTIFIER})', re.I
 )
 REFERENCE_DECLARATION = re.compile(rf'({IDENTIFIER})\s+is\s+(.+)', re.I)
 CONNECTION = re.compile(rf'(?:connect|join|tie|wire)\s+(.+?)(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
 NET_FIRST = re.compile(
-    rf'(?:on net ({IDENTIFIER}),\s*(?:connect|join|tie|wire)|net ({IDENTIFIER})\s+joins?)\s+(.+)', re.I)
+    rf'(?:(?:on|for) net ({IDENTIFIER}),\s*(?:connect|join|tie|wire)|net ({IDENTIFIER})\s+joins?)\s+(.+)', re.I)
 OPEN_TERMINALS = re.compile(r'leave\s+(.+?)\s+(?:open|unconnected)', re.I)
 TERMINAL = re.compile(
     rf'({IDENTIFIER})(?:\s+(?:pin|terminal)\s+|\s+|\.)'
@@ -73,7 +73,7 @@ ORDERED_NAMES = sorted(NAMES, key=len, reverse=True)
 
 def matches_constraint_prompt(prompt):
     return bool(re.match(
-        rf'^\s*(?:title\s*:|use\s+.+?\bnamed\s+|create a circuit\.|{IDENTIFIER}\s+is\s+)',
+        rf'^\s*(?:title\s*:|(?:use|install|mount)\s+.+?\b(?:named|as)\s+|create a circuit\.|{IDENTIFIER}\s+is\s+)',
         prompt, re.I,
     ))
 
@@ -191,7 +191,7 @@ def parse_constraints(prompt):
             continue
         subject, _, description = clause.partition(' ')
         assignment = REFERENCE_DECLARATION.fullmatch(clause)
-        if subject.lower()=='use' or assignment:
+        if subject.lower() in {'use','install','mount'} or assignment:
             declarations = [f'{assignment[2]} named {assignment[1]}'] if assignment else LIST_SEPARATOR.split(description)
             for declaration in declarations:
                 component = parse_component(declaration)

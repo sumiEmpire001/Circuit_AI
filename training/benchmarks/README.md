@@ -108,3 +108,28 @@ Chromium verified 40 labels, 16 inversion or active-low bubbles, the 13 requeste
 Studio's trace control now offers a pin selector. The long ESP32 browser benchmark checked all 21 available ground pins and used the control to focus and scroll to the offscreen `DS1.GND` terminal. Resetting the trace cleared the focus. This navigation works with the existing named-terminal convention. No change to the full ESP32 routing topology was required.
 
 The local classifier adds 12 authored phrases for the clock divider and binary counter. `python training/train.py` reproduced the weights byte for byte. The functional cases follow [TI SN74HC74](https://www.ti.com/lit/ds/symlink/sn74hc74.pdf) and [TI SN74HC161](https://www.ti.com/lit/ds/symlink/sn74hc161.pdf). Pin-level cases also use [TI SN74HC139](https://www.ti.com/lit/ds/symlink/sn74hc139.pdf) and the [Espressif DevKitC V4 guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html). Orthogonal route comparisons use length and crossings as in the [Monash connector-routing work](https://users.monash.edu/~mwybrow/papers/marriott-diagrams-2014.pdf), with [LGPL-licensed Adaptagrams libavoid](https://github.com/mjwybrow/adaptagrams/blob/master/cola/libavoid/README) reviewed as a reference. Circuit AI uses its own router. Physical operation remains untested.
+
+## December 6 five-part Studio batch
+
+The frozen [prompt and net fixture](five_part_20261206.json) and [comparison report](five_part_20261206_results.json) record the six exact prompts, initial clarification messages, expected and generated parts and terminal groups, and Chromium SVG checks.
+
+| Check | Previous checkpoint `f46849c` | December 6 candidate |
+| --- | ---: | ---: |
+| Explicit pin prose | 0 / 4 | 4 / 4 |
+| Functional prompts | 0 / 2 | 2 / 2 |
+| Continuous nets in the new batch | 0 / 27 | 27 / 27 |
+| Backend tests | 717 passed | 725 passed |
+| Existing Chromium regressions | 387 / 387 nets | 387 / 387 nets |
+| 199-component LED bank | 101 / 101 nets | 101 / 101 nets |
+| ESP32 long brief | 97 endpoints, 12 continuous nets | 97 endpoints, 12 continuous nets |
+| Printed ESP32 terminals for the 18 named nets | 67 | 64 |
+| ESP32 undotted crossings | 1 | 1 |
+| ESP32 median local render time, 10 warm runs | 302 ms | 347 ms |
+| Published v1 functional / explicit nets | 0 / 4 and 15 / 15 | 0 / 4 and 15 / 15 |
+| Published v2 functional / explicit nets | 3 / 3 and 12 / 12 | 3 / 3 and 12 / 12 |
+
+The six new circuits matched 36 recorded pin labels, four inversion or active-low bubbles and four requested open pins. All had zero unintended contacts. Prior daily batches retained their scores, including the December 3 comparator clarification. The parser accepts `Install the part as U1`, `Mount the part as U1` and `For net NAME, connect ...` clauses.
+
+The grouped ESP32 renderer attempts to share one named terminal for a local group of pins when the entire panel can route without adding crossings. Named terminals preserve cross-panel electrical identity. The browser benchmark verifies that every wire island uses the intended named terminal, every name is visibly printed, and no wire touches an open terminal or another net. The 30-component brief still depends on named terminals for 18 nets.
+
+The two new functional blocks use 12 authored local classifier examples. `python training/train.py` reproduces the weights. Component references include [TI SN74HC165](https://www.ti.com/lit/ds/symlink/sn74hc165.pdf), [TI SN74HC151](https://www.ti.com/lit/ds/symlink/sn74hc151.pdf), [TI LM358](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Aosong AM2302](https://aosong.com/uploadfiles/2025/04/20250417105409216.pdf) and [Microchip's divider reference](https://developerhelp.microchip.com/xwiki/bin/view/products/amplifiers-linear/analog-sensor-conditioning-circuits/voltage-divider/). Panel routing uses explicit terminal positions, drawing on the [port-constrained layout research](https://doi.org/10.1016/j.jvlc.2013.11.005) and KiCad's [junction and label conventions](https://docs.kicad.org/9.0/en/eeschema/eeschema.html). The [GPL-licensed KiCad source](https://github.com/KiCad/kicad-source-mirror) was a reference. Circuit AI uses its own routing implementation. Physical behavior remains outside this verification.

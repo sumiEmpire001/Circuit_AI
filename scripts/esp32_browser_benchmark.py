@@ -80,6 +80,7 @@ def check(page):
         'physical_pin_endpoints':sum(map(len, expected.values())),
         'continuous_nets':len(continuous),
         'named_terminal_nets':len(expected) - len(continuous),
+        'printed_named_terminals':len(named_points),
         'undotted_crossings':geometry['undotted_crossings'],
     }
 

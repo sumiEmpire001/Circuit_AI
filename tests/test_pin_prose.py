@@ -191,3 +191,15 @@ def test_written_unit_names_preserve_scale_and_polarity():
     assert {component['ref']:component['value'] for component in response.json()['design']['components']} == {
         'V1':'12 V','F1':'450 mA','C1':'12 uF',
     }
+
+
+def test_install_and_mount_declarations_share_the_qualified_pin_parser():
+    result = submit(
+        'Mount an SN74HC151N as U1. Install a three-pin header as J1. '
+        'For net SELECT, wire U1 A to J1.1. For net RESULT, wire U1 W to J1.2. '
+        'For net RETURN, join U1 /G, U1 GND and J1.3. Leave U1 Y open.'
+    )
+    assert result.status_code == 200, result.text
+    groups = {net['name']:set(net['pins']) for net in result.json()['design']['nets']}
+    assert groups == {'SELECT':{'U1.11','J1.1'}, 'RESULT':{'U1.6','J1.2'},
+                      'RETURN':{'U1.7','U1.8','J1.3'}}
