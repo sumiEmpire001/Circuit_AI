@@ -133,8 +133,23 @@ CAPTURE_PORTS = re.compile(
 CAPTURE_TERMINATION = re.compile(
     r'ground clock inhibit,? serial input and all unused parallel inputs', re.I)
 CAPTURE_UNUSED = re.compile(r'leave the complementary output (?:open|unconnected)', re.I)
+TIMER_HEAD = re.compile(
+    rf'{ASK}\s+a\s+monostable timer breakout (?:with|using) a (tlc555cp) and a {VOLTS}\s+(?:dc\s+)?(?:source|supply)', re.I)
+TIMER_TIMING = re.compile(
+    rf'(?:use|fit) a {KOHM}\s+timing resistor and a {NF}\s+timing capacitor', re.I)
+TIMER_PORT = re.compile(
+    r'(?:expose|bring) active[- ]low trigger,? output and ground (?:on|to) a three[- ]pin (?:header|connector)', re.I)
+TIMER_CONTROL = re.compile(
+    r'(?:hold|keep) reset inactive and leave the control pin (?:open|unconnected)', re.I)
+HISTORY_HEAD = re.compile(
+    rf'{ASK}\s+a\s+serial history breakout (?:with|using) an? (sn74hc164n) and a {VOLTS}\s+(?:dc\s+)?(?:source|supply)', re.I)
+HISTORY_PORTS = re.compile(
+    r'(?:bring|expose) data,? clock,? active[- ]low clear and ground (?:to|on) a four[- ]pin input (?:header|connector)'
+    r' and qa,? qh and ground (?:to|on) a three[- ]pin output (?:header|connector)', re.I)
+HISTORY_CONTROL = re.compile(
+    r'(?:feed|wire) data into a,? hold b high and leave the other outputs (?:open|unconnected)', re.I)
 HARDWARE_ANCHOR = re.compile(
-    r'\b(lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|74|138|157|161|165)n\b)', re.I)
+    r'\b(tlc555cp\b|lm35d[zt]\b|lm1117|(?:lm393|lm2903)p\b|sn74hc(?:00|02|08|14|32|86|74|138|157|161|164|165)n\b)', re.I)
 HARDWARE_INTENTS = {
     'lm35dz': {'temperature_sensor','filtered_temperature_sensor'},
     'lm35dt': {'temperature_sensor','filtered_temperature_sensor'},
@@ -149,6 +164,8 @@ HARDWARE_INTENTS = {
     'sn74hc74n': {'clock_divider'},
     'sn74hc161n': {'binary_counter'},
     'sn74hc165n': {'parallel_capture'},
+    'sn74hc164n': {'serial_history'},
+    'tlc555cp': {'monostable_timer'},
 }
 
 
@@ -461,6 +478,46 @@ def capture_breakout(head, bypass):
     )
 
 
+def timer_breakout(head, timing):
+    part = head[1].casefold()
+    volts = float(head[2])
+    resistance, capacitance = map(float, timing.groups())
+    if not 5 <= volts <= 15:
+        raise ValueError('The documented TLC555 monostable circuit uses a supply from 5 to 15 V.')
+    if not all(isfinite(v) and v > 0 for v in (resistance, capacitance)):
+        raise ValueError('Provide positive timing resistance and capacitance.')
+    if 1.1 * resistance * capacitance * 1e-6 < 1e-6:
+        raise ValueError('Choose timing values that yield a pulse of at least one microsecond.')
+    terms = {'VDD':['V1.+','U1.8','U1.4','R1.1'], 'RETURN':['V1.-','U1.1','C1.2','J1.3'],
+             'TIMING':['R1.2','C1.1','U1.6','U1.7'], 'TRIGGER_N':['J1.1','U1.2'],
+             'OUTPUT':['U1.3','J1.2']}
+    components = [
+        dc_supply(volts, part), dict(ref='U1',part=part),
+        dict(ref='R1',part='resistor',value=f'{resistance:g} kohm'),
+        dict(ref='C1',part='capacitor',value=f'{capacitance:g} nF'),
+        dict(ref='J1',part='connector3'),
+    ]
+    for component, (x,y) in zip(components, ((210,125),(570,390),(210,510),(570,630),(980,350))):
+        component['position'] = dict(x=x,y=y)
+    return Design(title='TLC555CP triggered monostable', components=components,
+        nets=[dict(name=name,pins=pins) for name,pins in terms.items()],
+        notes=['Drive trigger from a defined high level and return it high before the timing interval ends.',
+               'Review supply bypassing, the control pin and output loading for the physical build.'])
+
+
+def history_breakout(head, bypass):
+    return breakout_block(
+        'SN74HC164N serial history breakout', head[1].casefold(), float(head[2]), bypass_capacitor(bypass[1]),
+        {'VCC':['V1.+','U1.VCC','U1.B','C1.1'],
+         'RETURN':['V1.-','U1.GND','C1.2','J1.4','J2.3'],
+         'DATA':['J1.1','U1.A'], 'CLOCK':['J1.2','U1.CLK'], 'CLEAR_N':['J1.3','U1.CLR'],
+         'QA':['U1.QA','J2.1'], 'QH':['U1.QH','J2.2']},
+        ['With B held high, A determines the bit shifted in on a rising clock edge.',
+         'Drive the inputs at compatible logic levels and pulse clear low to initialize the register.'],
+        input_header='connector4', output_header='connector3',
+    )
+
+
 def parse_topology_block(prompt):
     clauses=re.split(r'[.!?]\s+',prompt.strip().rstrip('.!?'))
     if len(clauses) not in {2,3,4,5}:
@@ -546,4 +603,14 @@ def parse_topology_block(prompt):
         if (head and bypass and CAPTURE_PORTS.fullmatch(clauses[2]) and
                 CAPTURE_TERMINATION.fullmatch(clauses[3]) and CAPTURE_UNUSED.fullmatch(clauses[4])):
             return capture_breakout(head, bypass)
+    if label == 'monostable_timer' and len(clauses) == 4:
+        head = TIMER_HEAD.fullmatch(first)
+        timing = TIMER_TIMING.fullmatch(clauses[1])
+        if head and timing and TIMER_PORT.fullmatch(clauses[2]) and TIMER_CONTROL.fullmatch(clauses[3]):
+            return timer_breakout(head, timing)
+    if label == 'serial_history' and len(clauses) == 4:
+        head = HISTORY_HEAD.fullmatch(first)
+        bypass = GATE_BYPASS.fullmatch(clauses[1])
+        if head and bypass and HISTORY_PORTS.fullmatch(clauses[2]) and HISTORY_CONTROL.fullmatch(clauses[3]):
+            return history_breakout(head, bypass)
     return None

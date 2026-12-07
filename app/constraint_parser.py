@@ -13,7 +13,7 @@ DECLARATION = re.compile(
     rf'(?:an?\s+)?(?P<part_value>.+?)\s+(?:named|as)\s+(?P<ref>{IDENTIFIER})', re.I
 )
 REFERENCE_DECLARATION = re.compile(rf'({IDENTIFIER})\s+is\s+(.+)', re.I)
-CONNECTION = re.compile(rf'(?:connect|join|tie|wire)\s+(.+?)(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
+CONNECTION = re.compile(rf'(?:connect|join|tie|wire)\s+(.+?)(?:\s+together)?(?:\s+(?:on|as)\s+net\s+({IDENTIFIER}))?', re.I)
 NET_FIRST = re.compile(
     rf'(?:(?:on|for) net ({IDENTIFIER}),\s*(?:connect|join|tie|wire)|net ({IDENTIFIER})\s+joins?)\s+(.+)', re.I)
 OPEN_TERMINALS = re.compile(r'leave\s+(.+?)\s+(?:open|unconnected)', re.I)
@@ -35,7 +35,7 @@ PART_NAMES = {
     'led': 'led', 'ne555p': 'ne555p', 'lm324n': 'lm324n',
     'n-channel mosfet': 'nmos', 'p-channel mosfet': 'pmos',
     'npn transistor': 'npn', 'pnp transistor': 'pnp',
-    'arduino uno r3': 'arduino_uno', 'photoresistor': 'ldr',
+    'arduino uno r3': 'arduino_uno', 'arduino mega 2560 rev3': 'arduino_mega', 'photoresistor': 'ldr',
     'esp32 devkitc v4': 'esp32_devkitc_v4',
 }
 PIN_ALIASES = {
@@ -54,7 +54,7 @@ UNIT_FAMILIES = {
     'resistor': {'ohm': 'ohm', 'kohm': 'kohm', 'Mohm': 'Mohm', 'mohm': 'mohm',
                  'ohms':'ohm', 'kiloohm':'kohm', 'kiloohms':'kohm'},
     'capacitor': {'pf': 'pF', 'nf': 'nF', 'uf': 'uF', 'mf': 'mF', 'f': 'F'},
-    'inductor': {'nh': 'nH', 'uh': 'uH', 'mh': 'mH', 'h': 'H'},
+    'inductor': {'nh': 'nH', 'uh': 'uH', 'mh': 'mH', 'h': 'H', 'millihenry':'mH', 'millihenries':'mH'},
     'fuse': {'ma': 'mA', 'a': 'A', 'milliamp':'mA', 'milliamps':'mA', 'amp':'A', 'amps':'A'},
 }
 for prefix, symbol in (('pico','pF'), ('nano','nF'), ('micro','uF'), ('milli','mF'), ('','F')):
@@ -73,7 +73,7 @@ ORDERED_NAMES = sorted(NAMES, key=len, reverse=True)
 
 def matches_constraint_prompt(prompt):
     return bool(re.match(
-        rf'^\s*(?:title\s*:|(?:use|install|mount)\s+.+?\b(?:named|as)\s+|create a circuit\.|{IDENTIFIER}\s+is\s+)',
+        rf'^\s*(?:title\s*:|(?:use|install|mount|fit)\s+.+?\b(?:named|as)\s+|create a circuit\.|{IDENTIFIER}\s+is\s+)',
         prompt, re.I,
     ))
 
@@ -191,7 +191,7 @@ def parse_constraints(prompt):
             continue
         subject, _, description = clause.partition(' ')
         assignment = REFERENCE_DECLARATION.fullmatch(clause)
-        if subject.lower() in {'use','install','mount'} or assignment:
+        if subject.lower() in {'use','install','mount','fit'} or assignment:
             declarations = [f'{assignment[2]} named {assignment[1]}'] if assignment else LIST_SEPARATOR.split(description)
             for declaration in declarations:
                 component = parse_component(declaration)

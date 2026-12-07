@@ -95,6 +95,8 @@ function showCalculations(results=[]){
     const row=document.createElement('p');
     row.textContent=item.kind==='ideal_voltage_divider'
       ?item.net+' · Output '+item.output_v.toPrecision(4)+' V · Gain '+item.gain.toPrecision(4)
+      :item.kind==='nominal_monostable_pulse'
+      ?item.net+' · Pulse width '+(item.pulse_width_s*1000).toPrecision(4)+' ms'
       :item.net+' · Cutoff '+item.cutoff_hz.toPrecision(4)+' Hz · Time constant '+item.time_constant_s.toPrecision(4)+' s';
     const note=document.createElement('p');
     note.className='hint';

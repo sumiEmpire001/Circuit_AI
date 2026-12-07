@@ -203,3 +203,16 @@ def test_install_and_mount_declarations_share_the_qualified_pin_parser():
     groups = {net['name']:set(net['pins']) for net in result.json()['design']['nets']}
     assert groups == {'SELECT':{'U1.11','J1.1'}, 'RESULT':{'U1.6','J1.2'},
                       'RETURN':{'U1.7','U1.8','J1.3'}}
+
+
+def test_fit_declaration_and_together_preserve_units_and_named_terminals():
+    response = submit(
+        'Fit a 5 V DC source as V1 and a 10 millihenries inductor as L1. '
+        'Join V1 positive and L1.1 together on net POS. Tie V1 negative to L1.2 together on net RETURN.'
+    )
+    assert response.status_code == 200,response.text
+    design = response.json()['design']
+    assert design['components'][1]['value'] == '10 mH'
+    assert {n['name']:set(n['pins']) for n in design['nets']} == {
+        'POS':{'V1.+','L1.1'}, 'RETURN':{'V1.-','L1.2'},
+    }

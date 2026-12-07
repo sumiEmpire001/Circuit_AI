@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+from math import isclose
 import os
 from pathlib import Path
 
@@ -56,6 +57,18 @@ def check(page, case, screenshots=None):
     active_low = image.locator('[data-active-low]').evaluate_all(
         'nodes => nodes.map(node => node.getAttribute("data-active-low"))')
     missing_active_low = sorted(set(case.get('active_low_pins', ())) - set(active_low))
+    calculation_failure = None
+    if estimate := case.get('calculation'):
+        result['calculations'] = data.get('calculations', [])
+        matches = [row for row in result['calculations'] if row['kind'] == estimate['kind']]
+        field = estimate['field']
+        if (len(matches)!=1 or field not in matches[0] or
+                not isclose(matches[0][field], estimate['value'], rel_tol=1e-9)):
+            calculation_failure = 'incorrect nominal calculation'
+        elif estimate['visible'] not in page.locator('#calculations').inner_text():
+            calculation_failure = 'nominal calculation is missing from Studio'
+        if calculation_failure:
+            result['problem'] = calculation_failure
     if screenshots:
         expanded = page.add_style_tag(content='#canvas { height: auto; overflow: visible; }')
         try:
@@ -65,7 +78,8 @@ def check(page, case, screenshots=None):
     errors = data['validation']['errors']
     conflicts = data['routing_audit']['conflicts']
     passed = (geometry['strict_passed']==len(nets) and
-              not (errors or conflicts or label_failures or missing_open_pins or open_contacts or missing_active_low))
+              not (errors or conflicts or label_failures or missing_open_pins or open_contacts or
+                   missing_active_low or calculation_failure))
     return result | {'passed':passed,'nets':len(nets),'geometry':geometry,
                      'electrical_errors':errors,'contacts':conflicts,'pin_label_failures':label_failures,
                      'missing_open_pins':missing_open_pins,'open_pin_contacts':open_contacts,

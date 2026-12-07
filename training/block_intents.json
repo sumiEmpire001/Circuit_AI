@@ -122,5 +122,21 @@
     "Ground the clock inhibit and serial input and leave the inverted serial output unused.",
     "Expose H and G at the capture input side and read QH via a serial output port.",
     "Make a two-channel serial readout for externally supplied logic with an active-low parallel load input."
+  ],
+  "monostable_timer": [
+    "Trigger a TLC555 single shot with an externally provided negative pulse and use an RC time constant.",
+    "Make a one shot output pulse with the timer discharge and threshold wired to the timing node.",
+    "Expose the trigger and output for a CMOS 555 monostable with reset deasserted.",
+    "Use a timing capacitor from the threshold node to return and a charging resistor to VDD.",
+    "Generate one timed pulse for a short low trigger with the TLC555CP.",
+    "Build a triggered pulse stretcher with a single resistor and capacitor timing network."
+  ],
+  "serial_history": [
+    "Expose the first and last taps of an SN74HC164N serial in parallel out register.",
+    "Bring a sampled data history out as QA and QH while leaving the intermediate taps unused.",
+    "Use both AND-gated inputs by holding one high and connecting the signal to the other.",
+    "A positive clock edge records the new serial bit and an active low clear resets the history.",
+    "Add a power bypass and expose the clock, serial signal and reset for a 74HC164.",
+    "Shift the incoming bits from the first to the eighth stage and read both endpoint outputs."
   ]
 }

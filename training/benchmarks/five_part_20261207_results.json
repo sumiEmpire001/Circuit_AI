@@ -1,0 +1,607 @@
+{
+  "date": "2026-12-07",
+  "baseline_commit": "ce81ec5fcadb788d1d9ce4bac0b113bc259ee489",
+  "fixture_sha256": "c9dcc8402c4dbeb22b757c99970d34c5c0be1d9dd74285fcb350f976c625fb73",
+  "prompt_and_net_fixture": "five_part_20261207.json",
+  "baseline_scores": {
+    "functional": {
+      "passed": 0,
+      "total": 2
+    },
+    "pin prose": {
+      "passed": 0,
+      "total": 4
+    }
+  },
+  "candidate_scores": {
+    "functional": {
+      "passed": 2,
+      "total": 2
+    },
+    "pin prose": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "continuous_nets": 30,
+  "cases": [
+    {
+      "id": "triggered_timer_port",
+      "kind": "functional",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "tlc555cp",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "100 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "VDD": [
+            "R1.1",
+            "U1.4",
+            "U1.8",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.3",
+            "U1.1",
+            "V1.-"
+          ],
+          "TIMING": [
+            "C1.1",
+            "R1.2",
+            "U1.6",
+            "U1.7"
+          ],
+          "TRIGGER_N": [
+            "J1.1",
+            "U1.2"
+          ],
+          "OUTPUT": [
+            "J1.2",
+            "U1.3"
+          ]
+        },
+        "calculations": [
+          {
+            "kind": "nominal_monostable_pulse",
+            "net": "OUTPUT",
+            "pulse_width_s": 0.011000000000000003,
+            "assumptions": "Approximate 1.1 × R × C with nominal components and a valid short trigger."
+          }
+        ],
+        "nets": 5,
+        "geometry": {
+          "net_labels": 5,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3812,
+          "strict_passed": 5,
+          "strict_failures": {},
+          "undotted_crossings": 4
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 GND"
+          ],
+          "U1.2": [
+            "2 TRIG"
+          ],
+          "U1.3": [
+            "3 OUT"
+          ],
+          "U1.4": [
+            "4 RESET"
+          ],
+          "U1.5": [
+            "5 CONT"
+          ],
+          "U1.6": [
+            "6 THRES"
+          ],
+          "U1.7": [
+            "7 DISCH (OC)"
+          ],
+          "U1.8": [
+            "8 VDD"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shift_history_dual_tap",
+      "kind": "functional",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "3.3 V"
+          ],
+          "U1": [
+            "sn74hc164n",
+            ""
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector4",
+            ""
+          ],
+          "J2": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "VCC": [
+            "C1.1",
+            "U1.14",
+            "U1.2",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.4",
+            "J2.3",
+            "U1.7",
+            "V1.-"
+          ],
+          "DATA": [
+            "J1.1",
+            "U1.1"
+          ],
+          "CLOCK": [
+            "J1.2",
+            "U1.8"
+          ],
+          "CLEAR_N": [
+            "J1.3",
+            "U1.9"
+          ],
+          "QA": [
+            "J2.1",
+            "U1.3"
+          ],
+          "QH": [
+            "J2.2",
+            "U1.13"
+          ]
+        },
+        "nets": 7,
+        "geometry": {
+          "net_labels": 7,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3613,
+          "strict_passed": 7,
+          "strict_failures": {},
+          "undotted_crossings": 8
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 A"
+          ],
+          "U1.2": [
+            "2 B"
+          ],
+          "U1.3": [
+            "3 QA"
+          ],
+          "U1.7": [
+            "7 GND"
+          ],
+          "U1.8": [
+            "8 CLK"
+          ],
+          "U1.9": [
+            "9 CLR"
+          ],
+          "U1.13": [
+            "13 QH"
+          ],
+          "U1.14": [
+            "14 VCC"
+          ]
+        }
+      }
+    },
+    {
+      "id": "isolated_lm35_analog_port",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "7 V"
+          ],
+          "U1": [
+            "lm35dt",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "4.7 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "POWER": [
+            "U1.1",
+            "V1.+"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.2",
+            "U1.2",
+            "V1.-"
+          ],
+          "RAW": [
+            "R1.1",
+            "U1.3"
+          ],
+          "PROBE": [
+            "C1.1",
+            "J1.1",
+            "R1.2"
+          ]
+        },
+        "nets": 4,
+        "geometry": {
+          "net_labels": 4,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 4168,
+          "strict_passed": 4,
+          "strict_failures": {},
+          "undotted_crossings": 2
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.1": [
+            "1 VS"
+          ],
+          "U1.2": [
+            "2 GND"
+          ],
+          "U1.3": [
+            "3 VOUT"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fused_lc_rail_monitor",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "F1": [
+            "fuse",
+            "250 mA"
+          ],
+          "L1": [
+            "inductor",
+            "10 mH"
+          ],
+          "C1": [
+            "capacitor",
+            "100 nF"
+          ],
+          "J1": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SOURCE": [
+            "F1.1",
+            "V1.+"
+          ],
+          "FUSED": [
+            "F1.2",
+            "J1.1",
+            "L1.1"
+          ],
+          "FILTERED": [
+            "C1.1",
+            "J1.2",
+            "L1.2"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.3",
+            "V1.-"
+          ]
+        },
+        "nets": 4,
+        "geometry": {
+          "net_labels": 4,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 4166,
+          "strict_passed": 4,
+          "strict_failures": {},
+          "undotted_crossings": 3
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "F1.1": [
+            "1"
+          ],
+          "F1.2": [
+            "2"
+          ],
+          "L1.1": [
+            "1"
+          ],
+          "L1.2": [
+            "2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wired_equality_readout",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "sn74hc266n",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "10 kohm"
+          ],
+          "J1": [
+            "connector4",
+            ""
+          ],
+          "J2": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "POWER": [
+            "R1.1",
+            "U1.14",
+            "V1.+"
+          ],
+          "RETURN": [
+            "J2.2",
+            "U1.12",
+            "U1.13",
+            "U1.7",
+            "U1.8",
+            "U1.9",
+            "V1.-"
+          ],
+          "A1": [
+            "J1.1",
+            "U1.1"
+          ],
+          "B1": [
+            "J1.2",
+            "U1.2"
+          ],
+          "A2": [
+            "J1.3",
+            "U1.5"
+          ],
+          "B2": [
+            "J1.4",
+            "U1.6"
+          ],
+          "MATCH": [
+            "J2.1",
+            "R1.2",
+            "U1.3",
+            "U1.4"
+          ]
+        },
+        "nets": 7,
+        "geometry": {
+          "net_labels": 7,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 6224,
+          "strict_passed": 7,
+          "strict_failures": {},
+          "undotted_crossings": 22
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.3": [
+            "3 1Y (OD)"
+          ],
+          "U1.4": [
+            "4 2Y (OD)"
+          ],
+          "U1.5": [
+            "5 2A"
+          ],
+          "U1.6": [
+            "6 2B"
+          ],
+          "U1.7": [
+            "7 GND"
+          ],
+          "U1.14": [
+            "14 VCC"
+          ]
+        }
+      }
+    },
+    {
+      "id": "mega_thermal_adc_probe",
+      "kind": "pin prose",
+      "baseline": {
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      "candidate": {
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_mega",
+            ""
+          ],
+          "RT1": [
+            "thermistor",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "22 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "47 nF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "EXCITE": [
+            "RT1.1",
+            "U1.5V"
+          ],
+          "ADC": [
+            "C1.1",
+            "J1.1",
+            "R1.1",
+            "RT1.2",
+            "U1.A3"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.2",
+            "R1.2",
+            "U1.GND"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 6392,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V"
+          ],
+          "U1.A3": [
+            "A3"
+          ],
+          "U1.GND": [
+            "GND"
+          ]
+        }
+      }
+    }
+  ]
+}

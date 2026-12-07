@@ -133,3 +133,25 @@ The six new circuits matched 36 recorded pin labels, four inversion or active-lo
 The grouped ESP32 renderer attempts to share one named terminal for a local group of pins when the entire panel can route without adding crossings. Named terminals preserve cross-panel electrical identity. The browser benchmark verifies that every wire island uses the intended named terminal, every name is visibly printed, and no wire touches an open terminal or another net. The 30-component brief still depends on named terminals for 18 nets.
 
 The two new functional blocks use 12 authored local classifier examples. `python training/train.py` reproduces the weights. Component references include [TI SN74HC165](https://www.ti.com/lit/ds/symlink/sn74hc165.pdf), [TI SN74HC151](https://www.ti.com/lit/ds/symlink/sn74hc151.pdf), [TI LM358](https://www.ti.com/lit/ds/symlink/lm358.pdf), [Aosong AM2302](https://aosong.com/uploadfiles/2025/04/20250417105409216.pdf) and [Microchip's divider reference](https://developerhelp.microchip.com/xwiki/bin/view/products/amplifiers-linear/analog-sensor-conditioning-circuits/voltage-divider/). Panel routing uses explicit terminal positions, drawing on the [port-constrained layout research](https://doi.org/10.1016/j.jvlc.2013.11.005) and KiCad's [junction and label conventions](https://docs.kicad.org/9.0/en/eeschema/eeschema.html). The [GPL-licensed KiCad source](https://github.com/KiCad/kicad-source-mirror) was a reference. Circuit AI uses its own routing implementation. Physical behavior remains outside this verification.
+
+## December 7 five-part Studio batch
+
+The [frozen prompts and expected pin groups](five_part_20261207.json) and [comparison report](five_part_20261207_results.json) contain all six cases. The previous checkpoint requested clarification for each case. The candidate generated all six through Studio's normal Generate button. Chromium checked the parts, physical pin labels, requested open pins, inversion markings, net continuity, crossings, junction dots and unintended contacts.
+
+| Check | Previous checkpoint `ce81ec5` | December 7 candidate |
+| --- | ---: | ---: |
+| Explicit pin prose | 0 / 4 | 4 / 4 |
+| Functional prompts | 0 / 2 | 2 / 2 |
+| Continuous nets in the new batch | 0 / 30 | 30 / 30 |
+| Backend tests | 725 passed | 732 passed |
+| Existing Chromium regressions | 387 / 387 nets | 387 / 387 nets |
+| 199-component LED bank | 101 / 101 nets | 101 / 101 nets |
+| Long ESP32 brief | 97 endpoints, 12 continuous nets and 18 named-terminal nets | 97 endpoints, 12 continuous nets and 18 named-terminal nets |
+| Published v1 functional prompts / explicit nets | 0 / 4 and 15 / 15 | 0 / 4 and 15 / 15 |
+| Published v2 functional prompts / explicit nets | 3 / 3 and 12 / 12 | 3 / 3 and 12 / 12 |
+
+Studio displayed a nominal 11.00 ms pulse for the TLC555CP circuit with 100 kΩ and 100 nF. The calculation is gated by the generated pin groups, supply range and valid timing values. Its final placement reduced undotted crossings from 12 to 4 and wire length from 6,518 to 3,812 SVG units compared with the first working draft. The SN74HC164 circuit exposes QA and QH from a common serial data and clock input. The other four circuits exercise explicit prose, including the Arduino Mega Rev3 alias and an inductor value written in millihenries.
+
+The local classifier adds 12 authored phrases. Local retraining reproduced all three weight files byte for byte. Previously published independent fixtures were held out unchanged. Across the seven recorded daily batches, explicit cases passed 29 / 29 and functional cases passed 14 / 15. The remaining daily miss is the December 3 comparator clarification. The ESP32 case still uses named terminals on 18 nets. These checks cover schematic generation and routing. Physical operation and larger circuit sizes remain unverified.
+
+Component grounding used [TI's TLC555 documentation](https://www.ti.com/lit/ds/symlink/tlc555.pdf), [SN74HC164 documentation](https://www.ti.com/lit/ds/symlink/sn74hc164.pdf), and [SN74HC266 documentation](https://www.ti.com/lit/ds/symlink/sn74hc266.pdf). The placement comparison used crossing count and route length, as in the [port-constrained layout research](https://doi.org/10.1016/j.jvlc.2013.11.005). The [EPL-2.0 Eclipse Layout Kernel](https://github.com/eclipse-elk/elk) was reviewed as an open-source reference. Circuit AI uses its own router.

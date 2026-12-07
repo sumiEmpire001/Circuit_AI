@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-07",
+  "cases": [
+    {
+      "id": "triggered_timer_port",
+      "kind": "functional",
+      "prompt": "Build a monostable timer breakout with a TLC555CP and a 5 V DC source. Use a 100 kohm timing resistor and a 100 nF timing capacitor. Expose active-low trigger, output and ground on a three-pin header. Hold reset inactive and leave the control pin open.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "tlc555cp",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "100 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "VDD": [
+          "V1.+",
+          "U1.8",
+          "U1.4",
+          "R1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.1",
+          "C1.2",
+          "J1.3"
+        ],
+        "TIMING": [
+          "R1.2",
+          "C1.1",
+          "U1.6",
+          "U1.7"
+        ],
+        "TRIGGER_N": [
+          "J1.1",
+          "U1.2"
+        ],
+        "OUTPUT": [
+          "U1.3",
+          "J1.2"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 GND",
+        "U1.2": "2 TRIG",
+        "U1.3": "3 OUT",
+        "U1.4": "4 RESET",
+        "U1.5": "5 CONT",
+        "U1.6": "6 THRES",
+        "U1.7": "7 DISCH (OC)",
+        "U1.8": "8 VDD"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+      "active_low_pins": [
+        "U1.4"
+      ],
+      "open_pins": [
+        "U1.5"
+      ],
+      "calculation": {
+        "kind": "nominal_monostable_pulse",
+        "field": "pulse_width_s",
+        "value": 0.011,
+        "visible": "Pulse width 11.00 ms"
+      }
+    },
+    {
+      "id": "shift_history_dual_tap",
+      "kind": "functional",
+      "prompt": "Design a serial history breakout with an SN74HC164N and a 3.3 V DC supply. Add a 100 nF bypass capacitor across the supply. Bring data, clock, active-low clear and ground to a four-pin input header and QA, QH and ground to a three-pin output header. Feed data into A, hold B high and leave the other outputs open.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "3.3 V"
+        ],
+        "U1": [
+          "sn74hc164n",
+          ""
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector4",
+          ""
+        ],
+        "J2": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "VCC": [
+          "V1.+",
+          "U1.14",
+          "U1.2",
+          "C1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.7",
+          "C1.2",
+          "J1.4",
+          "J2.3"
+        ],
+        "DATA": [
+          "J1.1",
+          "U1.1"
+        ],
+        "CLOCK": [
+          "J1.2",
+          "U1.8"
+        ],
+        "CLEAR_N": [
+          "J1.3",
+          "U1.9"
+        ],
+        "QA": [
+          "U1.3",
+          "J2.1"
+        ],
+        "QH": [
+          "U1.13",
+          "J2.2"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 A",
+        "U1.2": "2 B",
+        "U1.3": "3 QA",
+        "U1.7": "7 GND",
+        "U1.8": "8 CLK",
+        "U1.9": "9 CLR",
+        "U1.13": "13 QH",
+        "U1.14": "14 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc164.pdf",
+      "active_low_pins": [
+        "U1.9"
+      ],
+      "open_pins": [
+        "U1.4",
+        "U1.5",
+        "U1.6",
+        "U1.10",
+        "U1.11",
+        "U1.12"
+      ]
+    },
+    {
+      "id": "isolated_lm35_analog_port",
+      "kind": "pin prose",
+      "prompt": "Fit a 7 V DC source as V1, an LM35DT/NOPB as U1, a 4.7 kohm resistor as R1, a 100 nF capacitor as C1 and a two-pin connector as J1. Connect V1 positive and U1 pin 1 (VS) together on net POWER. Tie V1 negative, U1 pin 2 (GND), C1.2 and J1.2 together on net RETURN. Join U1 pin 3 (VOUT) and R1.1 together on net RAW. Connect R1.2, C1.1 and J1.1 together on net PROBE.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "7 V"
+        ],
+        "U1": [
+          "lm35dt",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "4.7 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "POWER": [
+          "V1.+",
+          "U1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.2",
+          "C1.2",
+          "J1.2"
+        ],
+        "RAW": [
+          "U1.3",
+          "R1.1"
+        ],
+        "PROBE": [
+          "R1.2",
+          "C1.1",
+          "J1.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.1": "1 VS",
+        "U1.2": "2 GND",
+        "U1.3": "3 VOUT"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm35.pdf"
+    },
+    {
+      "id": "fused_lc_rail_monitor",
+      "kind": "pin prose",
+      "prompt": "Fit a 5 V DC source as V1, a 250 milliamp fuse as F1, a 10 millihenry inductor as L1, a 100 nanofarad capacitor as C1 and a three-pin header as J1. Join V1 positive and F1.1 together on net SOURCE. Join F1.2, L1.1 and J1.1 together on net FUSED. Tie L1.2, C1.1 and J1.2 together on net FILTERED. Connect V1 negative, C1.2 and J1.3 together on net RETURN.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "F1": [
+          "fuse",
+          "250 mA"
+        ],
+        "L1": [
+          "inductor",
+          "10 mH"
+        ],
+        "C1": [
+          "capacitor",
+          "100 nF"
+        ],
+        "J1": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "SOURCE": [
+          "V1.+",
+          "F1.1"
+        ],
+        "FUSED": [
+          "F1.2",
+          "L1.1",
+          "J1.1"
+        ],
+        "FILTERED": [
+          "L1.2",
+          "C1.1",
+          "J1.2"
+        ],
+        "RETURN": [
+          "V1.-",
+          "C1.2",
+          "J1.3"
+        ]
+      },
+      "pin_labels": {
+        "F1.1": "1",
+        "F1.2": "2",
+        "L1.1": "1",
+        "L1.2": "2"
+      }
+    },
+    {
+      "id": "wired_equality_readout",
+      "kind": "pin prose",
+      "prompt": "Fit a 5 V DC source as V1, an SN74HC266N as U1, a 10 kohm resistor as R1, a four-pin header as J1 and a two-pin header as J2. Tie V1 positive, U1 VCC and R1.1 together on net POWER. Connect V1 negative, U1 GND, U1 3A, U1 3B, U1 4A, U1 4B and J2.2 together on net RETURN. Wire J1.1 to U1 1A on net A1. Wire J1.2 to U1 1B on net B1. Wire J1.3 to U1 2A on net A2. Wire J1.4 to U1 2B on net B2. Join U1 1Y, U1 2Y, R1.2 and J2.1 together on net MATCH. Leave U1 3Y and U1 4Y open.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "sn74hc266n",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "10 kohm"
+        ],
+        "J1": [
+          "connector4",
+          ""
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "POWER": [
+          "V1.+",
+          "U1.14",
+          "R1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.7",
+          "U1.8",
+          "U1.9",
+          "U1.12",
+          "U1.13",
+          "J2.2"
+        ],
+        "A1": [
+          "J1.1",
+          "U1.1"
+        ],
+        "B1": [
+          "J1.2",
+          "U1.2"
+        ],
+        "A2": [
+          "J1.3",
+          "U1.5"
+        ],
+        "B2": [
+          "J1.4",
+          "U1.6"
+        ],
+        "MATCH": [
+          "U1.3",
+          "U1.4",
+          "R1.2",
+          "J2.1"
+        ]
+      },
+      "pin_labels": {
+        "U1.3": "3 1Y (OD)",
+        "U1.4": "4 2Y (OD)",
+        "U1.5": "5 2A",
+        "U1.6": "6 2B",
+        "U1.7": "7 GND",
+        "U1.14": "14 VCC"
+      },
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74hc266.pdf",
+      "open_pins": [
+        "U1.10",
+        "U1.11"
+      ]
+    },
+    {
+      "id": "mega_thermal_adc_probe",
+      "kind": "pin prose",
+      "prompt": "Fit an Arduino Mega 2560 Rev3 as U1, a thermistor as RT1, a 22 kiloohm resistor as R1, a 47 nF capacitor as C1 and a 2-pin header as J1. Join U1 5V and RT1.1 together on net EXCITE. Tie RT1.2, R1.1, C1.1, U1 A3 and J1.1 together on net ADC. Join U1 GND, R1.2, C1.2 and J1.2 together on net RETURN.",
+      "components": {
+        "U1": [
+          "arduino_mega",
+          ""
+        ],
+        "RT1": [
+          "thermistor",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "22 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "47 nF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "EXCITE": [
+          "U1.5V",
+          "RT1.1"
+        ],
+        "ADC": [
+          "RT1.2",
+          "R1.1",
+          "C1.1",
+          "U1.A3",
+          "J1.1"
+        ],
+        "RETURN": [
+          "U1.GND",
+          "R1.2",
+          "C1.2",
+          "J1.2"
+        ]
+      },
+      "pin_labels": {
+        "U1.5V": "5V",
+        "U1.A3": "A3",
+        "U1.GND": "GND"
+      },
+      "source_url": "https://docs.arduino.cc/hardware/mega-2560/"
+    }
+  ]
+}

@@ -275,3 +275,52 @@ def test_divider_and_parallel_capture_bind_requested_roles(prompt, critical):
 def test_divider_and_capture_request_missing_or_conflicting_constraints(prompt):
     response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
     assert response.status_code == 422,response.text[:500]
+
+
+TIMER = (
+    'Create a monostable timer breakout using a TLC555CP and a 9 V supply. '
+    'Fit a 47 kohm timing resistor and a 220 nF timing capacitor. '
+    'Bring active low trigger, output and ground to a three pin connector. '
+    'Keep reset inactive and leave the control pin unconnected.'
+)
+HISTORY = (
+    'Draw a serial history breakout using an SN74HC164N and a 5 V DC source. '
+    'Fit a 68 nF decoupling capacitor across the supply. '
+    'Expose data, clock, active low clear and ground on a four pin input connector and QA, QH and ground on a three pin output connector. '
+    'Wire data into A, hold B high and leave the other outputs unconnected.'
+)
+
+
+def test_monostable_estimate_depends_on_actual_topology():
+    client = TestClient(app)
+    response = client.post('/v2/draft', json={'prompt':TIMER})
+    assert response.status_code == 200,response.text[:500]
+    data = response.json()
+    assert data['calculations'][0]['pulse_width_s'] == pytest.approx(0.011374)
+    assert not data['validation']['errors']
+    nets = {net['name']:net for net in data['design']['nets']}
+    assert set(nets['TIMING']['pins']) == {'R1.2','C1.1','U1.6','U1.7'}
+    nets['OUTPUT']['pins'] = ['U1.3','J1.1']
+    nets['TRIGGER_N']['pins'] = ['J1.2','U1.2']
+    assert client.post('/v2/render',json={'design':data['design']}).json()['calculations'] == []
+
+
+def test_history_has_b_high_and_first_and_last_output_taps():
+    response = TestClient(app).post('/v2/draft', json={'prompt':HISTORY})
+    assert response.status_code == 200,response.text[:500]
+    data = response.json()
+    nets = {net['name']:set(net['pins']) for net in data['design']['nets']}
+    assert nets['QA'] == {'U1.3','J2.1'} and nets['QH'] == {'U1.13','J2.2'}
+    assert nets['VCC'] == {'U1.14','U1.2','V1.+','C1.1'}
+    assert not data['validation']['errors']
+
+
+@pytest.mark.parametrize('prompt', [
+    TIMER.replace('9 V','3.3 V'),
+    TIMER.replace('220 nF','0 nF'),
+    TIMER.replace('active low trigger','active high trigger'),
+    HISTORY.replace('hold B high','hold B low'),
+])
+def test_new_blocks_reject_unverified_supply_or_polarity(prompt):
+    response = TestClient(app).post('/v2/draft', json={'prompt':prompt})
+    assert response.status_code == 422,response.text[:500]
