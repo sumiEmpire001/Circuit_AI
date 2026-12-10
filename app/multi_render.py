@@ -4,6 +4,7 @@ Only unobstructed facing pins receive direct wires; other nets use explicit labe
 from collections import defaultdict
 from html import escape
 from app.catalog import LCD_LABELS
+from app.module_art import ART, artwork
 from app.parallel_led import bank_placement
 from app.symbol_library import PIN_SIDES, drawing
 from app.symbol_render import svg_pin_marker, svg_symbol
@@ -154,7 +155,8 @@ def layout(design, compact_spacing=False):
             left=['5V','GND']+[f'A{i}' for i in range(6)]
             right=['D12','D11','D5','D4','D3','D2']+[f'D{i}' for i in [0,1,6,7,8,9,10,13]]
         elif c.part=='arduino_nano_classic':
-            visible = [pin for pin in pins if f'{c.ref}.{pin}' in nets_by_pin or pin in spec['required']]
+            visible = [pin for pin in pins
+                       if not design.nets or f'{c.ref}.{pin}' in nets_by_pin or pin in spec['required']]
             left = [pin for pin in visible if not pin.startswith('D')]
             right = [pin for pin in visible if pin.startswith('D')]
         elif c.part=='active_buzzer_5v':
@@ -376,12 +378,16 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                         parts.append(f'<rect x="{x+53+col*14}" y="{y+34+row*22}" width="11" height="17" fill="#8bb8ff" opacity=".23"/>')
                 parts.append(f'<text x="{x+w/2}" y="{y+47}" text-anchor="middle" style="fill:#e5f1ff;font-family:monospace">16 × 2 LCD</text>')
                 parts.append(f'<text x="{x+w/2}" y="{y+69}" text-anchor="middle" style="fill:#e5f1ff;font-family:monospace">HD44780 parallel</text>')
+            elif c.part in ART:
+                parts.append(artwork(c.part,x,y+23,w,1.55))
+                labels = {'arduino_nano_classic':'Arduino Nano classic','lcd1602_i2c_5v':'16×2 I²C LCD backpack',
+                          'sparkfun_bme280_sen13676':'SparkFun BME280 JP2'}
+                text(x+w/2,y+22,labels.get(c.part,spec['name'][:28]),anchor='middle')
             elif kind in {'logic_package', 'analog_package'}:
                 text(x+w/2,y+23,spec['mpn'],anchor='middle')
                 text(x+w/2,y+43,spec.get('logic_function') or spec['function'],anchor='middle')
             else:
-                name = {'arduino_uno':'Arduino Uno R3','arduino_nano_classic':'Arduino Nano classic',
-                        'lcd1602_i2c_5v':'16×2 I²C LCD backpack'}.get(c.part,spec['name'][:28])
+                name = 'Arduino Uno R3' if c.part=='arduino_uno' else spec['name'][:28]
                 text(x+w/2,y+30,name,anchor='middle')
         for pin in spec['pins']:
             if f'{c.ref}.{pin}' not in points:
@@ -414,6 +420,8 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
             if not art:
                 if c.part=='arduino_nano_classic' and spec['pin_labels'][pin]==pin:
                     label=pin
+                if c.part=='arduino_nano_classic':
+                    label += ' / '+spec['header_numbers'][pin]
                 if kind == 'devkit':
                     label = spec['pin_labels'][pin]
                 if pin in spec.get('open_collector', ()):

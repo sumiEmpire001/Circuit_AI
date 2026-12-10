@@ -4,6 +4,7 @@ from html import escape
 
 from app.controller_parts import HEADER_J2, HEADER_J3
 from app.route_search import route_orthogonal
+from app.module_art import artwork
 
 RAIL_NAMES = {'P3V3':'3V3','EXT5V':'+5V EXT','GND':'GND','SERVO_V':'SERVO V+','BUZ_V':'BUZZER V+',
               'I2C_SDA_5V':'SDA 5V','I2C_SCL_5V':'SCL 5V'}
@@ -176,6 +177,7 @@ class Sheet:
             self.passive(c,x,y,pins)
             return
         self.rect(x,y,w,height,'module')
+        self.elements.append(artwork(c.part,x-22,y+4,w,.86))
         if c.value:
             self.text(x+7,y+height-5,c.value,'small')
         for index,pin in enumerate(pins):

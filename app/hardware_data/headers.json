@@ -1,0 +1,51 @@
+{
+  "nano": {
+    "source": "https://github.com/KiCad/kicad-symbols/blob/4e17d7595f9691d45d97aea8ad64572652fb5bed/MCU_Module.lib",
+    "manufacturer_schematic": "https://docs.arduino.cc/resources/schematics/A000005-schematics.pdf",
+    "header": {
+      "D1": "1",
+      "D0": "2",
+      "RESET": "3",
+      "GND": "4",
+      "D2": "5",
+      "D3": "6",
+      "D4": "7",
+      "D5": "8",
+      "D6": "9",
+      "D7": "10",
+      "D8": "11",
+      "D9": "12",
+      "D10": "13",
+      "D11": "14",
+      "D12": "15",
+      "D13": "16",
+      "3V3": "17",
+      "AREF": "18",
+      "A0": "19",
+      "A1": "20",
+      "A2": "21",
+      "A3": "22",
+      "A4": "23",
+      "A5": "24",
+      "A6": "25",
+      "A7": "26",
+      "5V": "27",
+      "RESET2": "28",
+      "GND2": "29",
+      "VIN": "30"
+    }
+  },
+  "sparkfun_bme280": {
+    "source": "https://github.com/sparkfun/SparkFun_BME280_Breakout_Board/blob/91f0c754a30c304afdd3717e64423aaae459d84a/Hardware/SparkFun_BME280_Breakout.sch",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "header": {
+      "1": "!CS",
+      "2": "SDI/SDA",
+      "3": "SDO/ADR",
+      "4": "SCK/SCL",
+      "5": "3.3V",
+      "6": "GND"
+    },
+    "sha256": "7af5da495178987d748538128477fc1e250d6957fccd4c63435be700c9d7dfab"
+  }
+}

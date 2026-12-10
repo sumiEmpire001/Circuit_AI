@@ -173,6 +173,8 @@ def build(source):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path)
+    parser.add_argument('--additions',action='store_true',
+                        help='Import new names while preserving existing symbol IDs and geometry')
     args = parser.parse_args()
     result = build(args.source)
     target = ROOT/'app'/'symbol_data'
@@ -181,6 +183,15 @@ if __name__ == '__main__':
         content = json.dumps(payload,separators=(',',':')).encode()
         (target/f'{name}.json.gz').write_bytes(gzip.compress(content,mtime=0))
 
+    if args.additions:
+        base = json.loads(gzip.decompress((target/'registry.json.gz').read_bytes()))['entries']
+        entries = {key:entry for key,entry in result['entries'].items() if key not in base}
+        drawings = {key:result['drawings'][key] for _,_,_,key in entries.values()}
+        libraries = {entry[0].split(':',1)[0]+'.kicad_sym' for entry in entries.values()}
+        write('additions', {'source':{name:digest for name,digest in result['source'].items() if name in libraries},
+                            'entries':entries,'drawings':drawings})
+        print(f'Imported {len(entries)} new names and {len(drawings)} definitions')
+        raise SystemExit(0)
     write('registry', {'source':result['source'],'entries':result['entries']})
     for i in range(4):
         chunk = {k:v for k,v in result['drawings'].items() if int(k[0],16)%4==i}

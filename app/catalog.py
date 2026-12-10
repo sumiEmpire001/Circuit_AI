@@ -1,6 +1,12 @@
 """Versioned logical pin catalog. Generic symbols do not claim package pinouts."""
+import json
+from pathlib import Path
+
 from app.package_catalog import PACKAGE_CATALOG
 from app.controller_parts import CONTROLLER_PARTS
+
+HARDWARE_DATA = Path(__file__).with_name('hardware_data')
+HARDWARE_HEADERS = json.loads((HARDWARE_DATA/'headers.json').read_text())
 
 def part(name, symbol, pins, required=(), voltage=None, source=None):
     return dict(name=name, symbol=symbol, pins=pins, required=list(required), voltage=voltage, source=source)
@@ -27,11 +33,21 @@ CATALOG = {
  'nmos': part('Generic N-channel MOSFET', 'nmos', {'G':'input','D':'passive','S':'passive'}, ('G','D','S')),
  'connector2': part('Two-pin connector', 'connector', {'1':'passive','2':'passive'}),
  'arduino_nano_classic': dict(part('Arduino Nano classic (USB-powered)', 'controller',
-     {'5V':'power_out','GND':'ground', **{f'D{i}':'bidirectional' for i in range(14)},
+     {'5V':'power_out','GND':'ground','GND2':'ground','VIN':'power_in',
+      '3V3':'power_out','AREF':'input','RESET':'input','RESET2':'input', **{f'D{i}':'bidirectional' for i in range(14)},
       **{f'A{i}':'input' if i in (6,7) else 'bidirectional' for i in range(8)}},
      ('5V','GND'), source='https://docs.arduino.cc/hardware/nano/'),
      pin_labels={**{f'D{i}':f'D{i}' for i in range(14)}, **{f'A{i}':f'A{i}' for i in range(8)},
-                 '5V':'USB 5V rail','GND':'GND','A4':'SDA','A5':'SCL'}, output_voltage=5.0),
+                 '5V':'USB 5V rail','GND':'GND','GND2':'GND','A4':'SDA','A5':'SCL',
+                 'VIN':'VIN','3V3':'3V3','AREF':'AREF','RESET':'RESET','RESET2':'RESET'},
+     header_numbers=HARDWARE_HEADERS['nano']['header'], output_voltages={'5V':5.0,'3V3':3.3},
+     board_schematic=HARDWARE_HEADERS['nano']['manufacturer_schematic']),
+ 'sparkfun_bme280_sen13676': dict(part('SparkFun BME280 SEN-13676 (JP2)', 'custom',
+     {'1':'input','2':'bidirectional','3':'bidirectional','4':'input','5':'power_in','6':'ground'},
+     ('5','6'),3.3,'https://learn.sparkfun.com/tutorials/sparkfun-bme280-breakout-hookup-guide'),
+     pin_labels=HARDWARE_HEADERS['sparkfun_bme280']['header'],
+     board_schematic='/v2/hardware-source/sparkfun_bme280_sen13676',
+     design_source=HARDWARE_HEADERS['sparkfun_bme280']['source']),
  'active_buzzer_5v': part('5 V active buzzer module', 'custom',
      {'VCC':'power_in','GND':'ground','SIG':'input'}, ('VCC','GND','SIG'),5.0),
  'arduino_uno': part('Arduino Uno R3 (logical headers)', 'controller',

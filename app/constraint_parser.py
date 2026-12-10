@@ -44,6 +44,9 @@ PART_NAMES = {
     'light dependent resistor': 'ldr', 'light-dependent resistor': 'ldr',
     'hc-sr04': 'hc_sr04', 'hc-sr04 ultrasonic sensor': 'hc_sr04',
     'hc-sr501': 'hc_sr501', 'hc-sr501 pir sensor': 'hc_sr501',
+    'classic arduino nano': 'arduino_nano_classic',
+    'sparkfun sen-13676': 'sparkfun_bme280_sen13676',
+    'sparkfun bme280 sen-13676': 'sparkfun_bme280_sen13676',
     'bare dht22': 'dht22_bare', 'dht22 bare sensor': 'dht22_bare',
     'sg90': 'sg90_external', 'sg90 servo': 'sg90_external',
     '5 v i2c lcd1602': 'lcd1602_i2c_5v', 'i2c 1602 lcd 5 v': 'lcd1602_i2c_5v',
@@ -204,6 +207,7 @@ def resolve_terminal(token, components):
 
     if part == 'esp32_devkitc_v4':
         pin = pin.replace('.', '_')
+    pin = next((name for name,number in spec.get('header_numbers',{}).items() if number==pin),pin)
     annotation = match[3]
     if annotation:
         if pin not in spec['pins'] or not matches_label(annotation.strip(), pin):

@@ -32,12 +32,18 @@ def load(name):
 
 @lru_cache(maxsize=1)
 def registry():
-    return load('registry')['entries']
+    return load('registry')['entries'] | additions()['entries']
+
+
+@lru_cache(maxsize=1)
+def additions():
+    return load('additions')
 
 
 @lru_cache(maxsize=4)
 def drawings(chunk):
-    return load(f'drawings_{chunk}')
+    extra={key:art for key,art in additions()['drawings'].items() if int(key[0],16)%4==chunk}
+    return load(f'drawings_{chunk}') | extra
 
 
 def drawing(part):

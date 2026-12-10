@@ -1,6 +1,7 @@
 """V2 prompt-to-netlist and editable-render endpoints."""
 import base64
 import binascii
+import gzip
 import json
 import os
 import re
@@ -15,7 +16,7 @@ from fastapi.responses import HTMLResponse, Response
 from pydantic import Field
 from starlette.concurrency import run_in_threadpool
 from app.calculations import calculate
-from app.catalog import CATALOG
+from app.catalog import CATALOG, HARDWARE_DATA
 from app.circuitlm import draft_local
 from app.design import MAX_COMPONENTS, Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
@@ -159,6 +160,15 @@ def catalog():
     return dict(version='0.5.4',parts=CATALOG,symbol_count=len(registry()),limits=dict(components=MAX_COMPONENTS,nets=1000,custom_parts=100,pins_per_custom_part=64),
                 ai_configured=True,
                 notes='Definitions with pin_labels use the cited package pin numbers. Generic symbols use logical terminal names.')
+
+@router.get('/v2/hardware-source/sparkfun_bme280_sen13676', response_class=Response,
+            summary='Download the published SparkFun SEN-13676 EAGLE schematic')
+def sparkfun_bme280_source():
+    filename='SparkFun_BME280_Breakout.sch'
+    content=gzip.decompress((HARDWARE_DATA/(filename+'.gz')).read_bytes())
+    return Response(content,media_type='application/octet-stream',
+                    headers={'Content-Disposition':f'attachment; filename="{filename}"'})
+
 
 @router.get('/v2/symbols')
 def symbols(q: str = '', limit: int = 25):

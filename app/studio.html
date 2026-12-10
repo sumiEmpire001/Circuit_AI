@@ -236,7 +236,11 @@ function renderCatalog(){
     const title=document.createElement('strong');
     title.textContent=p.name;
     const details=[p.library_id,p.manufacturer,p.package,p.logic_levels,p.supply_range ? p.supply_range.join('–')+' V' : null].filter(Boolean);
-    const pins=Object.keys(p.pins).map(pin=>p.pin_labels?.[pin] ? pin+' '+p.pin_labels[pin] : pin);
+    const pins=Object.keys(p.pins).map(pin=>{
+      const label=p.pin_labels?.[pin], number=p.header_numbers?.[pin];
+      const name=label && label!==pin ? pin+' '+label : pin;
+      return number ? name+' (#'+number+')' : name;
+    });
     row.append(title,document.createElement('br'),details.length ? details.join(' · ')+' · ' : '', id,
       document.createElement('br'),'Pins: '+pins.join(', '));
     if(p.source){
@@ -245,12 +249,18 @@ function renderCatalog(){
       source.textContent=p.mpn?'Datasheet':'Reference';
       row.append(' ', source);
     }
-    if(p.library_id){
+    if(p.board_schematic){
+      const schematic=document.createElement('a');
+      schematic.href=p.board_schematic;
+      schematic.textContent='Board schematic';
+      row.append(' ',schematic);
+    }
+    if(p.library_id || p.board_schematic || p.source){
       const button=document.createElement('button');
       button.className='secondary';
       button.textContent='Show symbol';
       button.onclick=()=>run(async()=>{
-        $('prompt').value='Show the schematic symbol for '+p.library_id;
+        $('prompt').value='Show the schematic symbol for '+(p.library_id||id);
         accept(await api('/v2/draft',{prompt:$('prompt').value,parser:'local'}));
       });
       row.append(' ',button);
