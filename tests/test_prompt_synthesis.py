@@ -55,3 +55,27 @@ def test_six_component_button_keeps_the_requested_supply_bypass():
         'BUTTON':{'U1.D2','R1.2','SW1.1','J1.1'},
         'RETURN':{'V1.-','U1.GND','J1.2','SW1.2','C1.2'},
     }
+
+
+def test_inventory_error_identifies_the_unrecognized_entry():
+    with pytest.raises(ValueError,match='Unrecognized component “unmarked sensor board”') as error:
+        draft_local('Parts: 5 V DC source, unmarked sensor board, capacitor 100 nF, 10k resistor, two-pin connector')
+    assert 'for Part' not in str(error.value)
+
+
+def test_inventory_asks_for_the_board_variant():
+    with pytest.raises(ValueError,match='“ESP32”.*exact board name'):
+        draft_local('Parts: ESP32, 5 V DC source, 10k resistor, 100 nF capacitor, two-pin connector')
+
+
+def test_common_parts_and_value_order_reach_the_normal_generator():
+    draft = draft_local(
+        'Goal: Arduino Uno active low D2 button and a supply bypass capacitor\n'
+        'Parts: DC power supply 5 volts, Arduino Uno, resistor 12k, momentary pushbutton, '
+        'two-pin connector, capacitor 120 nF'
+    )
+    assert {part.part:part.value for part in draft.components} == {
+        'dc_source':'5 V','arduino_uno':'','resistor':'12 kohm',
+        'pushbutton':'','connector2':'','capacitor':'120 nF',
+    }
+    assert {'U1.D2','R1.2','SW1.1','J1.1'} == set(next(net.pins for net in draft.nets if net.name=='BUTTON'))

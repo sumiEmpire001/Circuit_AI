@@ -216,3 +216,9 @@ def test_fit_declaration_and_together_preserve_units_and_named_terminals():
     assert {n['name']:set(n['pins']) for n in design['nets']} == {
         'POS':{'V1.+','L1.1'}, 'RETURN':{'V1.-','L1.2'},
     }
+
+
+def test_typographic_part_name_resolves_to_the_existing_catalog_entry():
+    from app.constraint_parser import parse_component
+    part = parse_component('HC‑SR04 ultrasonic sensor named U2')
+    assert part == {'ref':'U2','part':'hc_sr04','value':''}

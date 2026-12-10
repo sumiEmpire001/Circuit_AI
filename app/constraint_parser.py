@@ -39,6 +39,14 @@ PART_NAMES = {
     'npn transistor': 'npn', 'pnp transistor': 'pnp',
     'arduino uno': 'arduino_uno', 'arduino uno r3': 'arduino_uno', 'arduino mega 2560 rev3': 'arduino_mega', 'photoresistor': 'ldr',
     'esp32 devkitc v4': 'esp32_devkitc_v4',
+    'dc power supply': 'dc_source', 'dc supply': 'dc_source',
+    'electrolytic capacitor': 'capacitor_polarized',
+    'light dependent resistor': 'ldr', 'light-dependent resistor': 'ldr',
+    'hc-sr04': 'hc_sr04', 'hc-sr04 ultrasonic sensor': 'hc_sr04',
+    'hc-sr501': 'hc_sr501', 'hc-sr501 pir sensor': 'hc_sr501',
+    'bare dht22': 'dht22_bare', 'dht22 bare sensor': 'dht22_bare',
+    'sg90': 'sg90_external', 'sg90 servo': 'sg90_external',
+    '5 v i2c lcd1602': 'lcd1602_i2c_5v', 'i2c 1602 lcd 5 v': 'lcd1602_i2c_5v',
 }
 PIN_ALIASES = {
     'dc_source': {'POSITIVE': '+', 'NEGATIVE': '-'},
@@ -71,6 +79,19 @@ NAMES = {
     **PART_NAMES,
 }
 ORDERED_NAMES = sorted(NAMES, key=len, reverse=True)
+DASHES = str.maketrans({'‐':'-','‑':'-','–':'-','−':'-'})
+PART_HINTS = {
+    'esp32': 'Give the exact board name, such as ESP32 DevKitC V4.',
+    'lcd': 'Give the display model and say whether it uses parallel pins or an I2C backpack.',
+    'i2c lcd': 'Give the display size and backpack voltage, such as 5 V I2C LCD1602.',
+    'dht22': 'Specify the bare four-pin sensor or give the module model and pin labels.',
+    'relay': 'Give the relay or module model, supply voltage and input rating.',
+    'battery': 'Give the battery voltage and type, or the exact battery model.',
+}
+VALUE_EXAMPLES = {
+    'resistor':'330 ohm', 'potentiometer':'10 kohm', 'capacitor':'100 nF',
+    'capacitor_polarized':'10 uF', 'dc_source':'5 V', 'inductor':'1 mH', 'fuse':'100 mA',
+}
 
 
 def matches_constraint_prompt(prompt):
@@ -80,11 +101,17 @@ def matches_constraint_prompt(prompt):
     ))
 
 
-def parse_component(description):
+def parse_component(description, *, allow_unnamed=False):
     match = DECLARATION.fullmatch(description)
-    if not match:
-        raise ValueError('Declare parts as “Use a 330 ohm resistor named R1.”')
-    declaration = ' '.join(match['part_value'].split())
+    if match:
+        declaration = match['part_value']
+        ref = match['ref'].upper()
+    elif allow_unnamed:
+        declaration, ref = re.sub(r'^an?\s+', '',description,flags=re.I), None
+    else:
+        raise ValueError(f'Could not read the component entry “{description}”. Use a part name and reference, such as “330 ohm resistor named R1”.')
+    declaration = ' '.join(declaration.split()).translate(DASHES)
+    entry = f'“{declaration}”'+(f' ({ref})' if ref else '')
     package = re.fullmatch(r'(.+?)\s*\(([A-Z0-9-]+)\)', declaration, re.I)
     if package and package[1].lower() in NAMES:
         model = NAMES[package[1].lower()]
@@ -92,18 +119,33 @@ def parse_component(description):
         if package[2].casefold() != expected.casefold():
             raise ValueError(f'Package {package[2]} does not match the catalog entry for {package[1]}.')
         declaration = package[1]
-    lowered = declaration.lower()
-    name = next((name for name in ORDERED_NAMES
-                 if lowered==name or lowered.endswith(' '+name)), None)
-    part = NAMES[name] if name==lowered else lookup(declaration)
+    lowered = declaration.casefold()
+    part = NAMES.get(lowered)
+    value = ''
     if part is None:
-        if name is None:
-            raise ValueError(f'Unknown part in declaration for {match["ref"]}.')
-        part = NAMES[name]
-    value = '' if part.startswith('ks_') else declaration[:-len(name)].strip()
+        try:
+            part = lookup(declaration)
+        except ValueError as exc:
+            raise ValueError(f'Component {entry} is ambiguous. {exc}') from exc
+    if part is None:
+        for name in ORDERED_NAMES:
+            if lowered.endswith(' '+name):
+                part, value = NAMES[name], declaration[:-len(name)].strip()
+                break
+            if NAMES[name] in UNIT_FAMILIES and lowered.startswith(name+' '):
+                part, value = NAMES[name], declaration[len(name):].strip()
+                break
+    if part is None:
+        hint = PART_HINTS.get(lowered,'Use the exact part number or search the Studio component library.')
+        raise ValueError(f'Unrecognized component {entry}. {hint}')
     family = UNIT_FAMILIES.get(part)
     if family:
         value = value.replace('µ','u').replace('μ','u').replace('Ω','ohm').replace('ω','ohm')
+        if part in {'resistor','potentiometer'}:
+            shorthand = re.fullmatch(rf'({NUMBER})\s*([kKMRr])',value)
+            if shorthand:
+                suffix = {'k':'kohm','K':'kohm','M':'Mohm','R':'ohm','r':'ohm'}[shorthand[2]]
+                value = f'{shorthand[1]} {suffix}'
         parsed = VALUE.fullmatch(value)
         unit = None
         if parsed:
@@ -112,15 +154,15 @@ def parse_component(description):
                 unit = family.get(spelling)
             else:
                 unit = family.get(spelling.lower())
-        if not unit or not isfinite(float(parsed[1])) or not float(parsed[1]) > 0:
-            raise ValueError(f'Provide a positive value in a supported unit for {match["ref"]}.')
+        if not unit or not isfinite(float(parsed[1])) or not float(parsed[1])>0:
+            raise ValueError(f'Provide a positive value in a supported unit for {entry}, such as {VALUE_EXAMPLES[part]}.')
         number = '0' + parsed[1] if parsed[1].startswith('.') else parsed[1]
         value = f'{number} {unit}'
-    elif part == 'led' and value.lower() in {'red','green','blue','amber','yellow','white'}:
+    elif part=='led' and value.lower() in {'red','green','blue','amber','yellow','white'}:
         value = value.capitalize()
     elif value:
-        raise ValueError(f'Unrecognized value or constraint for {match["ref"]}.')
-    return dict(ref=match['ref'].upper(), part=part, value=value)
+        raise ValueError(f'Unrecognized value or constraint “{value}” for component {entry}.')
+    return dict(ref=ref, part=part, value=value)
 
 
 def pin_label_spellings(part, label):

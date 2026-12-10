@@ -139,14 +139,11 @@ def read_inventory(text):
             prefix = re.fullmatch(r'([A-Za-z][A-Za-z0-9_+-]{0,31})\s*[:=]\s*(.+)',entry)
             if prefix:
                 entry = f'{prefix[2]} named {prefix[1]}'
-            explicit = re.search(r'\s(?:named|as)\s+\S+$',entry,re.I)
-            component = parse_component(entry if explicit else f'{entry} named Part')
-            if explicit:
+            component = parse_component(entry,allow_unnamed=True)
+            if component['ref']:
                 if component['ref'] in refs:
                     raise ValueError(f'Duplicate component {component["ref"]}.')
                 refs.add(component['ref'])
-            else:
-                component['ref'] = None
             parts.append(component)
     for part in parts:
         if part['ref'] is None:
