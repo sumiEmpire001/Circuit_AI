@@ -18,3 +18,5 @@ Open `/studio` or `/docs`. Configure `CIRCUIT_API_KEY` in the server environment
 POST `/v2/draft` with `{"prompt":"Arduino Uno with a 16x2 LCD","parser":"local"}`. Local mode accepts reviewed aliases for Uno LCD, four-channel LED bank and two-stage RC filter. Unsupported or additional constraints are rejected. Built-in mode accepts explicit component/net lines and existing examples. `/v2/render` and `/v2/validate` accept editable designs. `/v1/generate` retains explicit named SI parameters for LED, divider and RC circuits. Remote parser values are rejected. Conversational revisions are not supported.
 
 Outputs are draft schematics, not physically validated designs. No simulation or universal synthesis. Runtime OpenAPI at `/openapi.json` is authoritative; the checked-in snapshot is historical until regenerated. Existing examples and validation limits remain unchanged. This branch is not deployed.
+
+[Train and evaluate CircuitLM schematic symbol recognition](training/vision/README.md).

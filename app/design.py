@@ -122,6 +122,10 @@ def check_design(design):
         if c.part in ('servo_generic','relay_spdt','dc_motor','lcd1602_i2c_5v','ssd1306_i2c_3v3','capacitor_polarized','pnp','pmos','fuse'):
             issue(c.ref,'rating_review','Verify exact module pinout, voltage, current, polarity and interface requirements against its datasheet')
         if c.part in design.custom_parts: issue(c.ref,'custom_unverified','Custom symbol: verify pinout and voltage limits against the datasheet')
+        if c.part=='ac_source':
+            issue(c.ref,'ac_source_review','Specify an isolated source, RMS voltage and frequency before simulation or hardware use.')
+        if c.part=='transformer':
+            issue(c.ref,'transformer_review','Verify winding identification, ratings, isolation and turns ratio.')
         if not c.value and c.part in ('resistor','capacitor','capacitor_polarized','inductor','potentiometer','dc_source','fuse'): issue(c.ref,'missing_value','Specify the component value',True)
         connected=[pin_net[f'{c.ref}.{p}'] for p in spec['pins'] if f'{c.ref}.{p}' in pin_net]
         if len(spec['pins'])==2 and len(connected)==2 and len(set(connected))==1: issue(c.ref,'shorted_component','Both terminals are on the same net',True)

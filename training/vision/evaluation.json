@@ -1,0 +1,873 @@
+{
+  "training": {
+    "synthetic": 4000,
+    "reference_crops": 12,
+    "augmented": 576,
+    "reference_sha256": {
+      "7b016e9c25892ec4b28871011eefdb0d.jpg": "255009938a02b46513e86c5f08ed07a1da1a109a423bb4e98ff8bbb7d6ecd979",
+      "d994edac0d7378a5359116f66f689479.jpg": "9e758fcb704caa6ee661d198a8a6ede40cd50c05cbc444ef49926dc941b88f7f",
+      "images (1).jpeg": "230d4bf1d9da056be92c75ede75ede09940b6cf49a8e982052c29866e577aa8c"
+    }
+  },
+  "weights_sha256": "f2cc4fa433f8adf2fe30563aa1595519cb9bc38819a46bd4824c64150ab6fdb2",
+  "baseline": {
+    "synthetic": {
+      "total": 480,
+      "correct": 434,
+      "by_class": {
+        "ac_source": [
+          48,
+          48
+        ],
+        "capacitor": [
+          40,
+          48
+        ],
+        "crossing": [
+          29,
+          48
+        ],
+        "diode": [
+          47,
+          48
+        ],
+        "ground": [
+          44,
+          48
+        ],
+        "junction": [
+          43,
+          48
+        ],
+        "led": [
+          48,
+          48
+        ],
+        "other": [
+          41,
+          48
+        ],
+        "resistor": [
+          47,
+          48
+        ],
+        "transformer": [
+          47,
+          48
+        ]
+      },
+      "mistakes": [
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.7086
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.61
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.5368
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.8077
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.7247
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.8043
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.8112
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.261
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.4981
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.6549
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.5484
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7232
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.6441
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.681
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7394
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.741
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7276
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7819
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.6429
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.813
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.773
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.6244
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.8085
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.5717
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.6618
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.5095
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.8055
+        },
+        {
+          "source": "synthetic",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7747
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.7194
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.6571
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.7125
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.5367
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.8056
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.7889
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.666
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.721
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.5278
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ground",
+          "score": 0.8257
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ac_source",
+          "score": 0.8859
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ac_source",
+          "score": 0.8433
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ac_source",
+          "score": 0.8327
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ground",
+          "score": 0.877
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ac_source",
+          "score": 0.8937
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "ac_source",
+          "score": 0.8732
+        },
+        {
+          "source": "synthetic",
+          "expected": "resistor",
+          "actual": "other",
+          "score": 0.7834
+        },
+        {
+          "source": "synthetic",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.529
+        }
+      ],
+      "false_junctions": 0
+    },
+    "images": {
+      "total": 20,
+      "correct": 8,
+      "by_class": {
+        "ac_source": [
+          0,
+          2
+        ],
+        "capacitor": [
+          1,
+          2
+        ],
+        "crossing": [
+          1,
+          2
+        ],
+        "diode": [
+          0,
+          3
+        ],
+        "ground": [
+          1,
+          2
+        ],
+        "junction": [
+          2,
+          2
+        ],
+        "led": [
+          0,
+          1
+        ],
+        "other": [
+          2,
+          2
+        ],
+        "resistor": [
+          1,
+          2
+        ],
+        "transformer": [
+          0,
+          2
+        ]
+      },
+      "mistakes": [
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7282
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "led",
+          "actual": "other",
+          "score": 0.3452
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "ac_source",
+          "actual": "other",
+          "score": 0.9941
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.5359
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "resistor",
+          "actual": "other",
+          "score": 0.7454
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.2943
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "diode",
+          "actual": "capacitor",
+          "score": 0.8269
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7339
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "ac_source",
+          "actual": "other",
+          "score": 0.4603
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.61
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.4124
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.3602
+        }
+      ],
+      "false_junctions": 0
+    }
+  },
+  "candidate": {
+    "synthetic": {
+      "total": 480,
+      "correct": 440,
+      "by_class": {
+        "ac_source": [
+          48,
+          48
+        ],
+        "capacitor": [
+          42,
+          48
+        ],
+        "crossing": [
+          44,
+          48
+        ],
+        "diode": [
+          45,
+          48
+        ],
+        "ground": [
+          44,
+          48
+        ],
+        "junction": [
+          43,
+          48
+        ],
+        "led": [
+          48,
+          48
+        ],
+        "other": [
+          33,
+          48
+        ],
+        "resistor": [
+          47,
+          48
+        ],
+        "transformer": [
+          46,
+          48
+        ]
+      },
+      "mistakes": [
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.6798
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.4841
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.6168
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.788
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.8724
+        },
+        {
+          "source": "synthetic",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.491
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.778
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7607
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7682
+        },
+        {
+          "source": "synthetic",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.7244
+        },
+        {
+          "source": "synthetic",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7748
+        },
+        {
+          "source": "synthetic",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7758
+        },
+        {
+          "source": "synthetic",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7868
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.7441
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.6528
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.7477
+        },
+        {
+          "source": "synthetic",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.5087
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.7564
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.6656
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.443
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.6963
+        },
+        {
+          "source": "synthetic",
+          "expected": "junction",
+          "actual": "other",
+          "score": 0.4103
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "junction",
+          "score": 0.8886
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9687
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9863
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9963
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9783
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9583
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9664
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.974
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9836
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.8473
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9646
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.8962
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.9805
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "junction",
+          "score": 0.9973
+        },
+        {
+          "source": "synthetic",
+          "expected": "other",
+          "actual": "led",
+          "score": 0.982
+        },
+        {
+          "source": "synthetic",
+          "expected": "resistor",
+          "actual": "other",
+          "score": 0.6408
+        },
+        {
+          "source": "synthetic",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.788
+        },
+        {
+          "source": "synthetic",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.7361
+        }
+      ],
+      "false_junctions": 0
+    },
+    "images": {
+      "total": 20,
+      "correct": 8,
+      "by_class": {
+        "ac_source": [
+          0,
+          2
+        ],
+        "capacitor": [
+          1,
+          2
+        ],
+        "crossing": [
+          1,
+          2
+        ],
+        "diode": [
+          0,
+          3
+        ],
+        "ground": [
+          1,
+          2
+        ],
+        "junction": [
+          2,
+          2
+        ],
+        "led": [
+          0,
+          1
+        ],
+        "other": [
+          2,
+          2
+        ],
+        "resistor": [
+          1,
+          2
+        ],
+        "transformer": [
+          0,
+          2
+        ]
+      },
+      "mistakes": [
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.653
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "led",
+          "actual": "other",
+          "score": 0.2432
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "ac_source",
+          "actual": "other",
+          "score": 0.9968
+        },
+        {
+          "source": "d994edac0d7378a5359116f66f689479.jpg",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.3148
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "resistor",
+          "actual": "other",
+          "score": 0.7238
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "capacitor",
+          "actual": "other",
+          "score": 0.4059
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "diode",
+          "actual": "capacitor",
+          "score": 0.8798
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "diode",
+          "actual": "other",
+          "score": 0.7911
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "ac_source",
+          "actual": "other",
+          "score": 0.541
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "crossing",
+          "actual": "other",
+          "score": 0.8124
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "ground",
+          "actual": "other",
+          "score": 0.7634
+        },
+        {
+          "source": "images (1).jpeg",
+          "expected": "transformer",
+          "actual": "other",
+          "score": 0.5152
+        }
+      ],
+      "false_junctions": 0
+    }
+  }
+}

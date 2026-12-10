@@ -31,7 +31,7 @@ def classify(prompt):
 def draft_local(prompt, previous_design=None):
     from app.constraint_parser import matches_constraint_prompt, parse_constraints
     from app.design_examples import EXAMPLES
-    from app.image_reference import ADC_PROMPT, LCD_PROMPTS
+    from app.image_reference import ADC_PROMPT, LCD_PROMPTS, POWER_SUPPLY_PROMPT
     from app.passive_intents import parse_passive_intent
     from app.switched_loads import parse_switched_loads
     from app.wiring_brief import parse_wiring_brief
@@ -55,6 +55,8 @@ def draft_local(prompt, previous_design=None):
                 component['value'] = value
                 return Design.model_validate(data)
         raise ValueError('Unknown component reference.')
+    if tokens(prompt) == tokens(POWER_SUPPLY_PROMPT):
+        return EXAMPLES['reference_7805_supply']()
     if request := SYMBOL_REQUEST.fullmatch(prompt.strip().removesuffix('.').strip()):
         name = request[1].strip()
         from app.catalog import CATALOG

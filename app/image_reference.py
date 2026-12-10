@@ -82,3 +82,43 @@ def at89c51_adc():
                       'VREF/2 is left open to use the ADC internal divider. Verify conversion span and calibration. Add local supply bypassing and validate grounding with the actual hardware.',
                       'Firmware must sequence WR, monitor INTR and read Port 2 with RD. Motor control, display and simulated readings are outside this subsystem.',
                   ])
+
+
+POWER_SUPPLY_PROMPT = 'Redraw the reference 7805 bridge power supply schematic'
+
+
+def reference_7805_supply():
+    """Transcribe the visible connectivity without supplying unreadable electrical ratings."""
+    components = [
+        ('V1', 'ac_source', 'VSINE', 170, 350),
+        ('TR1', 'transformer', 'Two windings', 550, 370),
+        ('D1', 'diode', '', 955, 185),
+        ('D2', 'diode', '', 1340, 185),
+        ('D3', 'diode', '', 955, 555),
+        ('D4', 'diode', '', 1340, 555),
+        ('C1', 'capacitor', '470 uF', 1720, 440),
+        ('U1', 'lm7805_to220', '7805', 2080, 185),
+        ('R1', 'resistor', '220 ohm', 2460, 185),
+        ('D5', 'led', 'LED indicator', 2490, 445),
+    ]
+    nets = {
+        'PRIMARY_1': ['V1.1', 'TR1.P1'],
+        'PRIMARY_2': ['V1.2', 'TR1.P2'],
+        'SECONDARY_1': ['TR1.S1', 'D1.K', 'D2.A'],
+        'SECONDARY_2': ['TR1.S2', 'D3.K', 'D4.A'],
+        'RECTIFIED_POS': ['D2.K', 'D4.K', 'C1.1', 'U1.1'],
+        'SECONDARY_RETURN': ['D1.A', 'D3.A', 'C1.2', 'U1.2', 'D5.K'],
+        'REGULATED_OUT': ['U1.3', 'R1.1'],
+        'INDICATOR': ['R1.2', 'D5.A'],
+    }
+    return Design(
+        title='7805 bridge power supply · reference draft',
+        components=[dict(ref=ref,part=part,value=value,position=dict(x=x,y=y))
+                    for ref,part,value,x,y in components],
+        nets=[dict(name=name,pins=pins) for name,pins in nets.items()],
+        notes=[
+            'AC amplitude, frequency, transformer ratio and diode models are unspecified in the image. Primary and secondary terminal names are logical. The primary circuit stays isolated from the secondary return.',
+            'The 7805 symbol uses TI TO-220 pin numbering. The partly cropped LED uses the assigned reference D5. C1 has no visible polarity marking. If a polarized capacitor is selected, verify ratings and connect its positive terminal to RECTIFIED_POS.',
+            'Reference transcription only. Before implementation, check regulator headroom, bypassing, dissipation and all component ratings. This circuit has not been simulated.',
+        ],
+    )

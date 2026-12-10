@@ -1,5 +1,6 @@
 """V2 prompt-to-netlist and editable-render endpoints."""
 import base64
+import binascii
 import json
 import os
 import re
@@ -7,6 +8,7 @@ import secrets
 from pathlib import Path
 from typing import Literal
 from xml.etree import ElementTree as ET
+from PIL import Image, UnidentifiedImageError
 import resvg_py
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import HTMLResponse, Response
@@ -18,6 +20,7 @@ from app.circuitlm import draft_local
 from app.design import MAX_COMPONENTS, Design, Strict, check_design
 from app.design_examples import EXAMPLES, led_bank
 from app.edif_export import export_edif
+from app.schematic_vision import decode_crops, inspect_symbol
 from app.route_repair import render_repaired, route_names
 from app.wiring_audit import verify_wiring
 from app.wiring_render import connection_table, render_wiring
@@ -38,6 +41,18 @@ class DraftRequest(Strict):
     prompt: str=Field(min_length=3,max_length=12000)
     parser: Literal['auto','builtin','local']='auto'
     previous_design: Design | None=None
+
+class Crop(Strict):
+    x: int=Field(ge=0)
+    y: int=Field(ge=0)
+    width: int=Field(ge=8,le=1024)
+    height: int=Field(ge=8,le=1024)
+
+
+class SymbolInspection(Strict):
+    image_base64: str=Field(min_length=1,max_length=2_000_000)
+    crops: list[Crop]=Field(min_length=1,max_length=12)
+
 
 class ModelProposal(Strict):
     design: Design | None
@@ -161,6 +176,21 @@ def symbols(q: str = '', limit: int = 25):
 
 @router.get('/v2/examples')
 def examples(): return {k:f().model_dump(exclude_none=True) for k,f in EXAMPLES.items()}
+
+@router.post('/v2/vision/symbols', dependencies=[Depends(authenticate)],
+             summary='Suggest symbol classes for selected image regions')
+def vision_symbols(req: SymbolInspection):
+    try:
+        data=base64.b64decode(req.image_base64,validate=True)
+        boxes=[(crop.x,crop.y,crop.width,crop.height) for crop in req.crops]
+        results=[inspect_symbol(image) for image in decode_crops(data,boxes)]
+    except (binascii.Error, UnidentifiedImageError, Image.DecompressionBombError, OSError) as exc:
+        raise HTTPException(422,'Supply a valid still PNG, JPEG or WebP image.') from exc
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
+    return dict(model='circuitlm-symbol-crops-v1',regions=results,
+                note='Review each suggestion. Symbol crops do not establish pin numbers, values or net connections.')
+
 
 @router.post('/v2/render',dependencies=[Depends(authenticate)])
 async def render(req:RenderRequest): return await run_in_threadpool(result_for,req.design,req.image_format)

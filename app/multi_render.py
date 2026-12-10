@@ -288,9 +288,13 @@ def render_design(design,validation,route_order=None):
             elif kind in ('led','diode'):
                 line(f'M {x+70} {cy} H {x+95} M {x+95} {cy-16} V {cy+16} L {x+128} {cy} Z M {x+130} {cy-16} V {cy+16} M {x+130} {cy} H {x+160}')
                 if kind=='led': line(f'M {x+115} {cy-25} l 16 -16 m -7 0 h 7 v 7 M {x+136} {cy-25} l 16 -16 m -7 0 h 7 v 7')
-            elif kind=='source':
+            elif kind in ('source','ac_source'):
                 parts.append(f'<circle class="symbol" cx="{x+115}" cy="{cy}" r="25"/>')
-                line(f'M {x+70} {cy} H {x+90} M {x+140} {cy} H {x+160} M {x+98} {cy} h 10 m -5 -5 v 10 M {x+123} {cy} h 10')
+                line(f'M {x+70} {cy} H {x+90} M {x+140} {cy} H {x+160}')
+                if kind=='ac_source':
+                    line(f'M {x+99} {cy} q 8 -16 16 0 t 16 0')
+                else:
+                    line(f'M {x+98} {cy} h 10 m -5 -5 v 10 M {x+123} {cy} h 10')
             elif kind=='switch': line(f'M {x+70} {cy} H {x+90} L {x+140} {cy-25} M {x+140} {cy} H {x+160}')
             elif kind=='lamp':
                 parts.append(f'<circle class="symbol" cx="{x+115}" cy="{cy}" r="24"/>')
@@ -305,8 +309,12 @@ def render_design(design,validation,route_order=None):
                 parts.append('</g>')
             if kind=='motor':
                 text(x+115,cy+4,'FAN' if c.part=='dc_fan' else 'M',anchor='middle')
-            elif kind not in {'resistor','ldr','thermistor','capacitor','led','diode','source','switch','inductor','crystal','lamp','fuse'}:
+            elif kind not in {'resistor','ldr','thermistor','capacitor','led','diode','source','ac_source','switch','inductor','crystal','lamp','fuse'}:
                 text(x+115,cy+4,spec['name'][:12],anchor='middle')
+        elif kind=='transformer':
+            for side, edge, offset in ((1,x,x+88),(-1,x+w,x+w-88)):
+                line(f'M {edge} {cy} H {offset} '+f'a 7 5.5 0 0 {int(side<0)} 0 11 '*2+f'H {edge}')
+            line(f'M {x+109} {cy-7} v 36 M {x+121} {cy-7} v 36')
         elif kind=='pot':
             line(f'M {x} {cy} H {x+70} M {x+160} {cy} H {x+w}','wire')
             parts.append(f'<rect class="symbol" x="{x+70}" y="{cy-10}" width="90" height="20"/>')
