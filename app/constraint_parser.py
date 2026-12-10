@@ -22,7 +22,7 @@ TERMINAL = re.compile(
     r'(/?[A-Za-z0-9_+\-−\u0305]+(?:[.\/ \t]+[A-Za-z0-9_+\-−\u0305]+){0,3})'
     r'(?:\s*\(([^()]{1,48})\))?', re.I
 )
-LIST_SEPARATOR = re.compile(r'\s*,\s*(?:and\s+)?|\s+(?:and|to)\s+', re.I)
+LIST_SEPARATOR = re.compile(r'\s*,\s*(?:and\s+)?|\s+(?:and|to|together with)\s+', re.I)
 NUMBER = r'(?:\d+(?:\.\d+)?|\.\d+)'
 
 PART_NAMES = {
@@ -32,10 +32,12 @@ PART_NAMES = {
     **{f'{count}{separator}pin {name}': f'connector{pins}'
        for word, pins in (('two', 2), ('three', 3), ('four', 4))
        for count in (word, str(pins)) for separator in ('-', ' ') for name in ('connector', 'header')},
+    'dc motor': 'dc_motor', 'brushed dc motor': 'dc_motor',
+    'momentary pushbutton': 'pushbutton', 'normally open switch': 'switch',
     'led': 'led', 'ne555p': 'ne555p', 'lm324n': 'lm324n',
     'n-channel mosfet': 'nmos', 'p-channel mosfet': 'pmos',
     'npn transistor': 'npn', 'pnp transistor': 'pnp',
-    'arduino uno r3': 'arduino_uno', 'arduino mega 2560 rev3': 'arduino_mega', 'photoresistor': 'ldr',
+    'arduino uno': 'arduino_uno', 'arduino uno r3': 'arduino_uno', 'arduino mega 2560 rev3': 'arduino_mega', 'photoresistor': 'ldr',
     'esp32 devkitc v4': 'esp32_devkitc_v4',
 }
 PIN_ALIASES = {

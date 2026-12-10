@@ -45,6 +45,15 @@ def audit_routes(svg):
     for node in root.iter():
         if node.get('data-pin') and node.get('data-net'):
             terminals[node.get('data-net')].append((node.get('data-pin'),float(node.get('cx')),float(node.get('cy'))))
+    pin_points = [(name,ref,x,y) for name,pins in terminals.items() for ref,x,y in pins]
+    pin_points.extend((None,node.get('data-open-pin'),float(node.get('data-x')),float(node.get('data-y')))
+                      for node in root.iter() if node.get('data-open-pin') and node.get('data-x') is not None)
+    foreign_contacts = {
+        (net,ref) for net,x,y,u,v in segments for target,ref,px,py in pin_points
+        if net!=target and min(x,u)<=px<=max(x,u) and min(y,v)<=py<=max(y,v)
+    }
+    conflicts.extend(dict(nets=[net],reason='route touches a foreign terminal',pin=ref)
+                     for net,ref in sorted(foreign_contacts))
     def touches(a,b):
         x,y,u,v=a; p,q,r,s=b
         return max(min(x,u),min(p,r))<=min(max(x,u),max(p,r)) and max(min(y,v),min(q,s))<=min(max(y,v),max(q,s))
@@ -61,5 +70,6 @@ def audit_routes(svg):
         missing=[ref for ref,x,y in pins if not any(touches(lines[i],(x,y,x,y)) for i in seen)]
         if missing or len(seen)!=len(lines): interrupted.append({'net':name,'unreached_pins':missing,'disconnected_segments':len(lines)-len(seen)})
         else: continuous.append(name)
-    return {'segments':len(segments),'undotted_crossings':len(crossings),'conflicts':conflicts,'passed':not conflicts,
+    wire_length=sum(abs(u-x)+abs(v-y) for _,x,y,u,v in segments)
+    return {'segments':len(segments),'wire_length_svg_units':wire_length,'undotted_crossings':len(crossings),'conflicts':conflicts,'passed':not conflicts,
             'continuous_nets':sorted(continuous),'interrupted_nets':interrupted,'label_only_nets':sorted(label_only)}

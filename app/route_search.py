@@ -99,11 +99,11 @@ def route_parallel_led(design, validation):
     return svg, boxes, size
 
 
-def route_grid(design,validation,allow_crossings=False, rails_first=False):
-    boxes,points=layout(design)
+def route_grid(design,validation,allow_crossings=False, rails_first=False, compact_spacing=False):
+    boxes,points=layout(design,compact_spacing)
     if len(points)>100 or sum(len(n.pins) for n in design.nets)>56:
         return None
-    svg,boxes,size=render_design(design,validation,route_order=[])
+    svg,boxes,size=render_design(design,validation,route_order=[],compact_spacing=compact_spacing)
     width,height=size
     vertical_refs = {pin.split('.')[0] for pin, (_,_,side) in points.items() if side in {'top','bottom'}}
     rects=[]

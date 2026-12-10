@@ -1,0 +1,1013 @@
+{
+  "baseline_commit": "53139e76c23fc2a6ce3174fee97f52a5b7cfd416",
+  "fixture_sha256": "bc8949775e8b8a4fdea0b6eae2999006a8f38de8fe4c3c26254ae7cff77a6406",
+  "training_reproduction": {
+    "exact_labeled_training_records": 1000,
+    "byte_identical_weights": true
+  },
+  "baseline": {
+    "date": "2026-12-10",
+    "fixture_sha256": "bc8949775e8b8a4fdea0b6eae2999006a8f38de8fe4c3c26254ae7cff77a6406",
+    "passed": 0,
+    "total": 10,
+    "scores": {
+      "functional": {
+        "passed": 0,
+        "total": 8
+      },
+      "pin prose": {
+        "passed": 0,
+        "total": 2
+      }
+    },
+    "results": [
+      {
+        "id": "bench_ac_coupling",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "bench_rc_cut_noise",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "bench_inductive_filter",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "bench_damped_output",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "uno_btn_low",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "uno_btn_high",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "uno_knob",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "machine_dc_motor",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "fused_room_indicator",
+        "kind": "pin prose",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "filter_probe_explicit",
+        "kind": "pin prose",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      }
+    ]
+  },
+  "candidate": {
+    "date": "2026-12-10",
+    "fixture_sha256": "bc8949775e8b8a4fdea0b6eae2999006a8f38de8fe4c3c26254ae7cff77a6406",
+    "passed": 10,
+    "total": 10,
+    "scores": {
+      "functional": {
+        "passed": 8,
+        "total": 8
+      },
+      "pin prose": {
+        "passed": 2,
+        "total": 2
+      }
+    },
+    "results": [
+      {
+        "id": "bench_ac_coupling",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "2.5 V"
+          ],
+          "R1": [
+            "resistor",
+            "9.1 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "180 nF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ],
+          "J2": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "INPUT": [
+            "C1.1",
+            "J1.1",
+            "V1.+"
+          ],
+          "OUTPUT": [
+            "C1.2",
+            "J2.1",
+            "R1.1"
+          ],
+          "RETURN": [
+            "J1.2",
+            "J2.2",
+            "R1.2",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2220,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 1
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "bench_rc_cut_noise",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "8.5 V"
+          ],
+          "R1": [
+            "resistor",
+            "820 ohm"
+          ],
+          "C1": [
+            "capacitor",
+            "220 nF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ],
+          "J2": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "INPUT": [
+            "J1.1",
+            "R1.1",
+            "V1.+"
+          ],
+          "OUTPUT": [
+            "C1.1",
+            "J2.1",
+            "R1.2"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.2",
+            "J2.2",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2220,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 1
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "bench_inductive_filter",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "4 V"
+          ],
+          "R1": [
+            "resistor",
+            "750 ohm"
+          ],
+          "L1": [
+            "inductor",
+            "2.4 mH"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ],
+          "J2": [
+            "connector3",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "INPUT": [
+            "J1.1",
+            "R1.1",
+            "V1.+"
+          ],
+          "OUTPUT": [
+            "J2.1",
+            "L1.1",
+            "R1.2"
+          ],
+          "RETURN": [
+            "J1.2",
+            "J2.2",
+            "L1.2",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2220,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 1
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "bench_damped_output",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "SUP": [
+            "dc_source",
+            "7 V"
+          ],
+          "RA": [
+            "resistor",
+            "820 ohm"
+          ],
+          "COIL": [
+            "inductor",
+            "3.8 mH"
+          ],
+          "BYP": [
+            "capacitor",
+            "120 nF"
+          ],
+          "OUTLET": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "INPUT": [
+            "RA.1",
+            "SUP.+"
+          ],
+          "SERIES": [
+            "COIL.1",
+            "RA.2"
+          ],
+          "OUTPUT": [
+            "BYP.1",
+            "COIL.2",
+            "OUTLET.1"
+          ],
+          "RETURN": [
+            "BYP.2",
+            "OUTLET.2",
+            "SUP.-"
+          ]
+        },
+        "nets": 4,
+        "geometry": {
+          "net_labels": 4,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2527,
+          "strict_passed": 4,
+          "strict_failures": {},
+          "undotted_crossings": 1
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "uno_btn_low",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "P": [
+            "dc_source",
+            "5 V"
+          ],
+          "MCU": [
+            "arduino_uno",
+            ""
+          ],
+          "BIAS": [
+            "resistor",
+            "12 kohm"
+          ],
+          "PRESS": [
+            "pushbutton",
+            ""
+          ],
+          "PROBE": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SUPPLY": [
+            "BIAS.1",
+            "MCU.5V",
+            "P.+"
+          ],
+          "BUTTON": [
+            "BIAS.2",
+            "MCU.D2",
+            "PRESS.1",
+            "PROBE.1"
+          ],
+          "RETURN": [
+            "MCU.GND",
+            "P.-",
+            "PRESS.2",
+            "PROBE.2"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 4582,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 2
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "uno_btn_high",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "arduino_uno",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "18 kohm"
+          ],
+          "SW1": [
+            "pushbutton",
+            ""
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SUPPLY": [
+            "SW1.1",
+            "U1.5V",
+            "V1.+"
+          ],
+          "BUTTON": [
+            "J1.1",
+            "R1.1",
+            "SW1.2",
+            "U1.D2"
+          ],
+          "RETURN": [
+            "J1.2",
+            "R1.2",
+            "U1.GND",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 3093,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "uno_knob",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "5 V"
+          ],
+          "U1": [
+            "arduino_uno",
+            ""
+          ],
+          "RV1": [
+            "potentiometer",
+            "20 kohm"
+          ],
+          "C1": [
+            "capacitor",
+            "150 nF"
+          ],
+          "J1": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SUPPLY": [
+            "RV1.1",
+            "U1.5V",
+            "V1.+"
+          ],
+          "ANALOG": [
+            "C1.1",
+            "J1.1",
+            "RV1.W",
+            "U1.A0"
+          ],
+          "RETURN": [
+            "C1.2",
+            "J1.2",
+            "RV1.2",
+            "U1.GND",
+            "V1.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 4110,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "machine_dc_motor",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "V1": [
+            "dc_source",
+            "10 V"
+          ],
+          "F1": [
+            "fuse",
+            "450 mA"
+          ],
+          "SW1": [
+            "switch",
+            ""
+          ],
+          "M1": [
+            "dc_motor",
+            ""
+          ],
+          "D1": [
+            "diode",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "SUPPLY": [
+            "F1.1",
+            "V1.+"
+          ],
+          "FUSED": [
+            "F1.2",
+            "SW1.1"
+          ],
+          "SWITCHED": [
+            "D1.K",
+            "M1.+",
+            "SW1.2"
+          ],
+          "RETURN": [
+            "D1.A",
+            "M1.-",
+            "V1.-"
+          ]
+        },
+        "nets": 4,
+        "geometry": {
+          "net_labels": 4,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2502,
+          "strict_passed": 4,
+          "strict_failures": {},
+          "undotted_crossings": 1
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "fused_room_indicator",
+        "kind": "pin prose",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "BATT": [
+            "dc_source",
+            "4 V"
+          ],
+          "CUT": [
+            "fuse",
+            "80 mA"
+          ],
+          "KEY": [
+            "switch",
+            ""
+          ],
+          "LIMIT": [
+            "resistor",
+            "560 ohm"
+          ],
+          "LAMP": [
+            "led",
+            "Green"
+          ]
+        },
+        "actual_nets": {
+          "BAT": [
+            "BATT.+",
+            "CUT.1"
+          ],
+          "PROTECTED": [
+            "CUT.2",
+            "KEY.1"
+          ],
+          "SWITCHED": [
+            "KEY.2",
+            "LIMIT.1"
+          ],
+          "LIGHT": [
+            "LAMP.A",
+            "LIMIT.2"
+          ],
+          "RETURN": [
+            "BATT.-",
+            "LAMP.K"
+          ]
+        },
+        "nets": 5,
+        "geometry": {
+          "net_labels": 5,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2054,
+          "strict_passed": 5,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      },
+      {
+        "id": "filter_probe_explicit",
+        "kind": "pin prose",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "VIN": [
+            "dc_source",
+            "2.8 V"
+          ],
+          "L8": [
+            "inductor",
+            "4.3 mH"
+          ],
+          "CAP": [
+            "capacitor",
+            "330 nF"
+          ],
+          "LOAD": [
+            "resistor",
+            "680 ohm"
+          ],
+          "JACK": [
+            "connector2",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "RAW": [
+            "L8.1",
+            "VIN.+"
+          ],
+          "FILTERED": [
+            "CAP.1",
+            "JACK.1",
+            "L8.2",
+            "LOAD.1"
+          ],
+          "RETURN": [
+            "CAP.2",
+            "JACK.2",
+            "LOAD.2",
+            "VIN.-"
+          ]
+        },
+        "nets": 3,
+        "geometry": {
+          "net_labels": 3,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 2150,
+          "strict_passed": 3,
+          "strict_failures": {},
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {}
+      }
+    ]
+  },
+  "same_design_layout": {
+    "cases": [
+      {
+        "case": "bench_ac_coupling",
+        "baseline": {
+          "width": 1260.0,
+          "height": 997.0,
+          "area": 1256220.0,
+          "wire_length": 7492.0,
+          "crossings": 9,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1360.0,
+          "height": 550.0,
+          "area": 748000.0,
+          "wire_length": 2220.0,
+          "crossings": 1,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "bench_rc_cut_noise",
+        "baseline": {
+          "width": 1260.0,
+          "height": 997.0,
+          "area": 1256220.0,
+          "wire_length": 7158.0,
+          "crossings": 7,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1360.0,
+          "height": 550.0,
+          "area": 748000.0,
+          "wire_length": 2220.0,
+          "crossings": 1,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "bench_inductive_filter",
+        "baseline": {
+          "width": 1260.0,
+          "height": 997.0,
+          "area": 1256220.0,
+          "wire_length": 7158.0,
+          "crossings": 7,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1360.0,
+          "height": 550.0,
+          "area": 748000.0,
+          "wire_length": 2220.0,
+          "crossings": 1,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "bench_damped_output",
+        "baseline": {
+          "width": 1260.0,
+          "height": 840.0,
+          "area": 1058400.0,
+          "wire_length": 3752.0,
+          "crossings": 1,
+          "continuous": 4
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 750.0,
+          "area": 757500.0,
+          "wire_length": 2527.0,
+          "crossings": 1,
+          "continuous": 4
+        }
+      },
+      {
+        "case": "uno_btn_low",
+        "baseline": {
+          "width": 1260.0,
+          "height": 1108.0,
+          "area": 1396080.0,
+          "wire_length": 4582.0,
+          "crossings": 2,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1260.0,
+          "height": 1108.0,
+          "area": 1396080.0,
+          "wire_length": 4582.0,
+          "crossings": 2,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "uno_btn_high",
+        "baseline": {
+          "width": 1260.0,
+          "height": 1108.0,
+          "area": 1396080.0,
+          "wire_length": 4068.0,
+          "crossings": 0,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 1018.0,
+          "area": 1028180.0,
+          "wire_length": 3093.0,
+          "crossings": 0,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "uno_knob",
+        "baseline": {
+          "width": 1260.0,
+          "height": 1112.0,
+          "area": 1401120.0,
+          "wire_length": 5380.0,
+          "crossings": 0,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 1022.0,
+          "area": 1032220.0,
+          "wire_length": 4110.0,
+          "crossings": 0,
+          "continuous": 3
+        }
+      },
+      {
+        "case": "machine_dc_motor",
+        "baseline": {
+          "width": 1260.0,
+          "height": 840.0,
+          "area": 1058400.0,
+          "wire_length": 3682.0,
+          "crossings": 1,
+          "continuous": 4
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 750.0,
+          "area": 757500.0,
+          "wire_length": 2502.0,
+          "crossings": 1,
+          "continuous": 4
+        }
+      },
+      {
+        "case": "fused_room_indicator",
+        "baseline": {
+          "width": 1260.0,
+          "height": 840.0,
+          "area": 1058400.0,
+          "wire_length": 3234.0,
+          "crossings": 0,
+          "continuous": 5
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 750.0,
+          "area": 757500.0,
+          "wire_length": 2054.0,
+          "crossings": 0,
+          "continuous": 5
+        }
+      },
+      {
+        "case": "filter_probe_explicit",
+        "baseline": {
+          "width": 1260.0,
+          "height": 840.0,
+          "area": 1058400.0,
+          "wire_length": 3170.0,
+          "crossings": 0,
+          "continuous": 3
+        },
+        "candidate": {
+          "width": 1010.0,
+          "height": 750.0,
+          "area": 757500.0,
+          "wire_length": 2150.0,
+          "crossings": 0,
+          "continuous": 3
+        }
+      }
+    ],
+    "median": {
+      "baseline": {
+        "width": 1260.0,
+        "height": 997.0,
+        "area": 1256220.0,
+        "wire_length": 4325.0,
+        "crossings": 1.0
+      },
+      "candidate": {
+        "width": 1010.0,
+        "height": 750.0,
+        "area": 757500.0,
+        "wire_length": 2361.0,
+        "crossings": 1.0
+      }
+    }
+  },
+  "regressions": {
+    "frontend_passed": 395,
+    "frontend_total": 395,
+    "december_7_daily": {
+      "functional": {
+        "passed": 2,
+        "total": 2
+      },
+      "pin prose": {
+        "passed": 4,
+        "total": 4
+      }
+    },
+    "esp32": {
+      "components": 30,
+      "nets": 30,
+      "physical_pin_endpoints": 97,
+      "continuous_nets": 12,
+      "named_terminal_nets": 18,
+      "printed_named_terminals": 64,
+      "undotted_crossings": 1,
+      "pin_navigation": {
+        "ground_pins_available": 21,
+        "offscreen_pin_reached": "DS1.GND"
+      }
+    },
+    "199_component_bank": {
+      "case": "ledbank_99",
+      "components": 199,
+      "nets": 101,
+      "routed": 101,
+      "label_only": 0,
+      "contacts": 0,
+      "continuous": 101,
+      "interrupted": 0,
+      "net_labels": 101,
+      "overlapping_net_label_pairs": 0,
+      "wire_length_svg_units": 67226,
+      "strict_passed": 101,
+      "strict_failures": {},
+      "undotted_crossings": 0
+    },
+    "published_v1": {
+      "fixture_sha256": "82501de8655f287ae7cada2131c51cf423525acc94f5093f5ba0de985e23b4b7",
+      "prompts_exact": 0,
+      "prompts_total": 4,
+      "routing_nets_passed": 15,
+      "routing_nets_total": 15
+    },
+    "published_v2": {
+      "fixture_sha256": "cce8ff7c423934ffd6b86abebede690e5cfefbae8acb9659d284af37852468c6",
+      "prompts_exact": 3,
+      "prompts_total": 3,
+      "routing_nets_passed": 12,
+      "routing_nets_total": 12
+    }
+  }
+}

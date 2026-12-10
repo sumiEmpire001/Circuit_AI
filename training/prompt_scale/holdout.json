@@ -1,0 +1,468 @@
+{
+  "version": "prompt-scale-v1",
+  "cases": [
+    {
+      "id": "bench_ac_coupling",
+      "kind": "functional",
+      "prompt": "Please build a passive RC circuit that blocks DC, using 2.5 V DC source, 9.1 kohm resistor, 180 nF capacitor, two-pin connector, and three-pin connector.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "2.5 V"
+        ],
+        "R1": [
+          "resistor",
+          "9.1 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "180 nF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ],
+        "J2": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "INPUT": [
+          "V1.+",
+          "J1.1",
+          "C1.1"
+        ],
+        "OUTPUT": [
+          "C1.2",
+          "R1.1",
+          "J2.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "J1.2",
+          "J2.2",
+          "R1.2"
+        ]
+      }
+    },
+    {
+      "id": "bench_rc_cut_noise",
+      "kind": "functional",
+      "prompt": "Components:\n- 8.5 V DC source\n- 820 ohm resistor\n- 220 nF capacitor\n- two-pin connector\n- three-pin connector\nPurpose: Bench RC filter that suppresses high frequencies",
+      "components": {
+        "V1": [
+          "dc_source",
+          "8.5 V"
+        ],
+        "R1": [
+          "resistor",
+          "820 ohm"
+        ],
+        "C1": [
+          "capacitor",
+          "220 nF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ],
+        "J2": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "INPUT": [
+          "V1.+",
+          "J1.1",
+          "R1.1"
+        ],
+        "OUTPUT": [
+          "R1.2",
+          "C1.1",
+          "J2.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "J1.2",
+          "J2.2",
+          "C1.2"
+        ]
+      }
+    },
+    {
+      "id": "bench_inductive_filter",
+      "kind": "functional",
+      "prompt": "I would like an RL filter that rejects low frequencies, using 4 V DC source, 750 ohm resistor, 2.4 mH inductor, two-pin connector, three-pin connector.",
+      "components": {
+        "V1": [
+          "dc_source",
+          "4 V"
+        ],
+        "R1": [
+          "resistor",
+          "750 ohm"
+        ],
+        "L1": [
+          "inductor",
+          "2.4 mH"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ],
+        "J2": [
+          "connector3",
+          ""
+        ]
+      },
+      "nets": {
+        "INPUT": [
+          "V1.+",
+          "J1.1",
+          "R1.1"
+        ],
+        "OUTPUT": [
+          "R1.2",
+          "L1.1",
+          "J2.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "J1.2",
+          "J2.2",
+          "L1.2"
+        ]
+      }
+    },
+    {
+      "id": "bench_damped_output",
+      "kind": "functional",
+      "prompt": "Goal: A damped RLC low-pass output filter for a bench test\nParts:\nSUP: 7 V DC source\nRA: 820 ohm resistor\nCOIL: 3.8 mH inductor\nBYP: 120 nF capacitor\nOUTLET: two-pin connector",
+      "components": {
+        "SUP": [
+          "dc_source",
+          "7 V"
+        ],
+        "RA": [
+          "resistor",
+          "820 ohm"
+        ],
+        "COIL": [
+          "inductor",
+          "3.8 mH"
+        ],
+        "BYP": [
+          "capacitor",
+          "120 nF"
+        ],
+        "OUTLET": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "INPUT": [
+          "SUP.+",
+          "RA.1"
+        ],
+        "SERIES": [
+          "RA.2",
+          "COIL.1"
+        ],
+        "OUTPUT": [
+          "COIL.2",
+          "BYP.1",
+          "OUTLET.1"
+        ],
+        "RETURN": [
+          "SUP.-",
+          "BYP.2",
+          "OUTLET.2"
+        ]
+      }
+    },
+    {
+      "id": "uno_btn_low",
+      "kind": "functional",
+      "prompt": "Make the D2 button go low when pressed, using 5 V DC source named P, Arduino Uno R3 named MCU, 12 kohm resistor named BIAS, momentary pushbutton named PRESS, two-pin header named PROBE.",
+      "components": {
+        "P": [
+          "dc_source",
+          "5 V"
+        ],
+        "MCU": [
+          "arduino_uno",
+          ""
+        ],
+        "BIAS": [
+          "resistor",
+          "12 kohm"
+        ],
+        "PRESS": [
+          "pushbutton",
+          ""
+        ],
+        "PROBE": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "SUPPLY": [
+          "P.+",
+          "MCU.5V",
+          "BIAS.1"
+        ],
+        "BUTTON": [
+          "MCU.D2",
+          "BIAS.2",
+          "PRESS.1",
+          "PROBE.1"
+        ],
+        "RETURN": [
+          "P.-",
+          "MCU.GND",
+          "PROBE.2",
+          "PRESS.2"
+        ]
+      }
+    },
+    {
+      "id": "uno_btn_high",
+      "kind": "functional",
+      "prompt": "Parts: 5 V DC source, Arduino Uno R3, 18 kohm resistor, pushbutton, two-pin connector\nGoal: D2 Arduino board input goes high when the button is pressed",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "arduino_uno",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "18 kohm"
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "SUPPLY": [
+          "V1.+",
+          "U1.5V",
+          "SW1.1"
+        ],
+        "BUTTON": [
+          "U1.D2",
+          "R1.1",
+          "SW1.2",
+          "J1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.GND",
+          "J1.2",
+          "R1.2"
+        ]
+      }
+    },
+    {
+      "id": "uno_knob",
+      "kind": "functional",
+      "prompt": "Build an Arduino Uno A0 read circuit with a filtered wiper\nBOM: 5 V DC source, Arduino Uno R3, 20 kohm potentiometer, 150 nF capacitor, two-pin connector",
+      "components": {
+        "V1": [
+          "dc_source",
+          "5 V"
+        ],
+        "U1": [
+          "arduino_uno",
+          ""
+        ],
+        "RV1": [
+          "potentiometer",
+          "20 kohm"
+        ],
+        "C1": [
+          "capacitor",
+          "150 nF"
+        ],
+        "J1": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "SUPPLY": [
+          "V1.+",
+          "U1.5V",
+          "RV1.1"
+        ],
+        "ANALOG": [
+          "U1.A0",
+          "RV1.W",
+          "C1.1",
+          "J1.1"
+        ],
+        "RETURN": [
+          "V1.-",
+          "U1.GND",
+          "RV1.2",
+          "C1.2",
+          "J1.2"
+        ]
+      }
+    },
+    {
+      "id": "machine_dc_motor",
+      "kind": "functional",
+      "prompt": "I want a motor circuit with a fuse, manual switch and flyback diode\nParts: 10 V DC source, 450 mA fuse, normally open switch, brushed DC motor, diode",
+      "components": {
+        "V1": [
+          "dc_source",
+          "10 V"
+        ],
+        "F1": [
+          "fuse",
+          "450 mA"
+        ],
+        "SW1": [
+          "switch",
+          ""
+        ],
+        "M1": [
+          "dc_motor",
+          ""
+        ],
+        "D1": [
+          "diode",
+          ""
+        ]
+      },
+      "nets": {
+        "SUPPLY": [
+          "V1.+",
+          "F1.1"
+        ],
+        "FUSED": [
+          "F1.2",
+          "SW1.1"
+        ],
+        "SWITCHED": [
+          "SW1.2",
+          "M1.+",
+          "D1.K"
+        ],
+        "RETURN": [
+          "V1.-",
+          "M1.-",
+          "D1.A"
+        ]
+      }
+    },
+    {
+      "id": "fused_room_indicator",
+      "kind": "pin prose",
+      "prompt": "Components:\nBATT: 4 V DC source\nCUT: 80 mA fuse\nKEY: normally open switch\nLIMIT: 560 ohm resistor\nLAMP: green LED\nConnections:\nJoin BATT positive to CUT.1 on net BAT.\nTie CUT.2 together with KEY.1 on net PROTECTED.\nWire KEY.2 to LIMIT.1 on net SWITCHED.\nJoin LIMIT.2 to LAMP anode on net LIGHT.\nConnect LAMP cathode to BATT negative on net RETURN.",
+      "components": {
+        "BATT": [
+          "dc_source",
+          "4 V"
+        ],
+        "CUT": [
+          "fuse",
+          "80 mA"
+        ],
+        "KEY": [
+          "switch",
+          ""
+        ],
+        "LIMIT": [
+          "resistor",
+          "560 ohm"
+        ],
+        "LAMP": [
+          "led",
+          "Green"
+        ]
+      },
+      "nets": {
+        "BAT": [
+          "BATT.+",
+          "CUT.1"
+        ],
+        "PROTECTED": [
+          "CUT.2",
+          "KEY.1"
+        ],
+        "SWITCHED": [
+          "KEY.2",
+          "LIMIT.1"
+        ],
+        "LIGHT": [
+          "LIMIT.2",
+          "LAMP.A"
+        ],
+        "RETURN": [
+          "BATT.-",
+          "LAMP.K"
+        ]
+      }
+    },
+    {
+      "id": "filter_probe_explicit",
+      "kind": "pin prose",
+      "prompt": "Parts: 2.8 V DC source named VIN, 4.3 mH inductor named L8, 330 nF capacitor named CAP, 680 ohm resistor named LOAD, two-pin connector named JACK\nWiring:\nJoin VIN positive and L8 pin 1 on net RAW.\nConnect L8 pin 2, CAP pin 1, LOAD pin 1 and JACK pin 1 on net FILTERED.\nTie VIN negative, CAP pin 2, LOAD pin 2 and JACK pin 2 on net RETURN.",
+      "components": {
+        "VIN": [
+          "dc_source",
+          "2.8 V"
+        ],
+        "L8": [
+          "inductor",
+          "4.3 mH"
+        ],
+        "CAP": [
+          "capacitor",
+          "330 nF"
+        ],
+        "LOAD": [
+          "resistor",
+          "680 ohm"
+        ],
+        "JACK": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "RAW": [
+          "VIN.+",
+          "L8.1"
+        ],
+        "FILTERED": [
+          "L8.2",
+          "CAP.1",
+          "LOAD.1",
+          "JACK.1"
+        ],
+        "RETURN": [
+          "VIN.-",
+          "CAP.2",
+          "LOAD.2",
+          "JACK.2"
+        ]
+      }
+    }
+  ],
+  "date": "2026-12-10"
+}

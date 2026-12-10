@@ -33,6 +33,7 @@ def draft_local(prompt, previous_design=None):
     from app.design_examples import EXAMPLES
     from app.image_reference import ADC_PROMPT, LCD_PROMPTS, POWER_SUPPLY_PROMPT
     from app.passive_intents import parse_passive_intent
+    from app.prompt_synthesis import parse_inventory_prompt
     from app.switched_loads import parse_switched_loads
     from app.wiring_brief import parse_wiring_brief
     from app.topology_blocks import parse_topology_block
@@ -76,6 +77,8 @@ def draft_local(prompt, previous_design=None):
                       components=[dict(ref=ref, part=part)],
                       notes=['Symbol reference drawing. No circuit connections were requested.'])
     if design := parse_wiring_brief(prompt):
+        return design
+    if design := parse_inventory_prompt(prompt):
         return design
     if design := parse_passive_intent(prompt):
         return design

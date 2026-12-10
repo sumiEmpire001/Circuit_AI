@@ -8,3 +8,5 @@ The Studio's local parser classifies prompts and checks them against reviewed re
 
 
 Local mode also accepts two parameterized passive requests through `app/passive_intents.py`: a voltage divider with upper/lower resistors and a first-order RC low-pass with series/shunt roles. This grammar maps explicit values into reviewed topology rules and leaves the classifier weights unchanged.
+
+[Documented five-component-and-up prompt training and benchmarks](prompt_scale/README.md).

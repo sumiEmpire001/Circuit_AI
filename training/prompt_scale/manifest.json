@@ -1,0 +1,24 @@
+{
+  "prompts": 1000,
+  "family_counts": {
+    "rc_low": 100,
+    "rc_high": 100,
+    "rl_low": 100,
+    "rl_high": 100,
+    "rlc_low": 100,
+    "button_low": 100,
+    "button_high": 100,
+    "pot_read": 100,
+    "fused_led": 100,
+    "fused_motor": 100
+  },
+  "configurations_per_family": 10,
+  "explicit_wiring_prompts": 200,
+  "min_components": 5,
+  "component_counts": {
+    "5": 900,
+    "6": 100
+  },
+  "corpus_sha256": "611de0d0f5e967213ffa7b2f6bd8c4ccf50dcb3ced99e93a61a293122d750f52",
+  "weights_sha256": "dc92fa48b824c9edea4c9e88f09793365148882a834cf243c02cd5164e78ec75"
+}

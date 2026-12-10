@@ -83,17 +83,49 @@ def signal_placement(design, catalog):
     return positions
 
 
-def layout(design):
+def filter_port_placement(design, nets_by_pin):
+    """Put input and output across the top and their return path below."""
+    if len(design.components)!=5 or len(design.nets)!=3 or any(c.position for c in design.components):
+        return {}
+    parts = {c.part:c.ref for c in design.components}
+    passive = parts.keys()-{'dc_source','connector2','connector3'}
+    if passive not in ({'resistor','capacitor'},{'resistor','inductor'}):
+        return {}
+    if not {'dc_source','connector2','connector3'}<=parts.keys():
+        return {}
+    source, input_port, output_port = (parts[part] for part in ('dc_source','connector2','connector3'))
+    raw, output, ground = (nets_by_pin.get(pin) for pin in (f'{source}.+',f'{output_port}.1',f'{source}.-'))
+    if any(net is None for net in (raw,output,ground)):
+        return {}
+    raw,output,ground = (set(net.pins) for net in (raw,output,ground))
+    series,shunt = (next((parts[p] for p in passive if test(parts[p])),None) for test in (
+        lambda ref: f'{ref}.1' in raw and f'{ref}.2' in output,
+        lambda ref: f'{ref}.1' in output and f'{ref}.2' in ground))
+    if not series or not shunt or {
+        frozenset(raw),frozenset(output),frozenset(ground)
+    } != {
+        frozenset((f'{source}.+',f'{input_port}.1',f'{series}.1')),
+        frozenset((f'{output_port}.1',f'{series}.2',f'{shunt}.1')),
+        frozenset((f'{source}.-',f'{input_port}.2',f'{output_port}.2',f'{shunt}.2')),
+    }:
+        return {}
+    return {input_port:(190,135),series:(560,135),output_port:(930,135),
+            shunt:(190,340),source:(560,340)}
+
+
+def layout(design, compact_spacing=False):
     catalog=design.catalog(); boxes={}; points={}
     cols=min(2 if len(design.components)<=12 else 3,len(design.components))
     row_tops={0:130}
+    column_pitch, row_gap = (370, 95) if compact_spacing else (620, 140)
     nets_by_pin={pin:net for net in design.nets for pin in net.pins}
     adc_interrupts={f'{c.ref}.5' for c in design.components if c.part=='adc0804lcn'}
     adc_ports={pin for terminal in adc_interrupts if terminal in nets_by_pin
                for pin in nets_by_pin[terminal].pins}
     has_imports = any(catalog[c.part]['symbol']=='kicad' for c in design.components)
     compact = {} if has_imports else (
-        bank_placement(design) or passive_loop_placement(design,nets_by_pin) or signal_placement(design,catalog)
+        (filter_port_placement(design,nets_by_pin) if compact_spacing else {})
+        or bank_placement(design) or passive_loop_placement(design,nets_by_pin) or signal_placement(design,catalog)
     )
     # Recognize the actual series-loop topology rather than the prompt title.
     bypart={c.part:c.ref for c in design.components}
@@ -105,14 +137,14 @@ def layout(design):
     for index,c in enumerate(design.components):
         spec=catalog[c.part]; pins=list(spec['pins'])
         # Stable placement, serialized in the returned design for subsequent edits.
-        x=c.position.x if c.position else compact.get(c.ref,(210+(index%cols)*620,0))[0]
+        x=c.position.x if c.position else compact.get(c.ref,(210+(index%cols)*column_pitch,0))[0]
         row=index//cols
         y=c.position.y if c.position else compact.get(c.ref,(0,row_tops.get(row,130)))[1]
         if spec['symbol']=='kicad':
             art = drawing(c.part)
             w,h = art['size']
             boxes[c.ref]=(x,y,w,h)
-            row_tops[row+1]=max(row_tops.get(row+1,0),y+h+140)
+            row_tops[row+1]=max(row_tops.get(row+1,0),y+h+row_gap)
             for pin, (px, py, _, angle, *_) in art['terminals'].items():
                 px = x-28 if angle==0 else x+w+28 if angle==180 else x+px
                 py = y-28 if angle==270 else y+h+28 if angle==90 else y+py
@@ -156,7 +188,7 @@ def layout(design):
         h=max(110,70+max(len(left),len(right))*22);w=230
         if spec['symbol']=='lcd': w=340; h+=48
         boxes[c.ref]=(x,y,w,h)
-        row_tops[row+1]=max(row_tops.get(row+1,0),y+h+140)
+        row_tops[row+1]=max(row_tops.get(row+1,0),y+h+row_gap)
         for side,ps in [('left',left),('right',right)]:
             for i,pin in enumerate(ps):
                 points[f'{c.ref}.{pin}']=(x-28 if side=='left' else x+w+28,y+(118 if spec['symbol']=='lcd' else 70)+i*22,side)
@@ -190,8 +222,8 @@ def layout(design):
             points[first],points[second]=points[second],points[first]
     return boxes,points
 
-def render_design(design,validation,route_order=None):
-    cat=design.catalog();boxes,points=layout(design)
+def render_design(design,validation,route_order=None,compact_spacing=False):
+    cat=design.catalog();boxes,points=layout(design,compact_spacing)
     width=max(x+w+200 for x,y,w,h in boxes.values());height=max(y+h+100 for x,y,w,h in boxes.values())
     width=max(width,900);height=max(height,450)
     parts=[f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title" data-crossing-style="junction-dot">
