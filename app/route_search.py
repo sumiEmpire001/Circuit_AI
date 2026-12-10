@@ -117,7 +117,8 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False, compa
         return any(parts[ref]['pins'][pin] in {'power_out','power_in','ground'}
                    for ref,pin in (terminal.split('.') for terminal in net.pins))
 
-    routes = route_orthogonal(points,design.nets,rects,(10,70,width-10,height-10),
+    nets = [net for net in design.nets if not net.label_only]
+    routes = route_orthogonal(points,nets,rects,(10,70,width-10,height-10),
                               is_supply,allow_crossings,rails_first)
     if routes is None:
         return None

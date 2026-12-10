@@ -1,0 +1,24 @@
+Generate a clear schematic for an Arduino Nano water detection alarm. Use exactly these eight components:
+
+1. Classic 5 V Arduino Nano
+2. Three-pin analog water sensor module with S, +, and − pins
+3. 16×2 I²C LCD module with SDA, SCL, VCC, and GND pins
+4. Red LED
+5. Green LED
+6. 220 Ω resistor for the red LED
+7. 220 Ω resistor for the green LED
+8. Three-pin 5 V active buzzer module with a built-in driver and an active-HIGH signal input
+
+Wire the components as follows:
+
+- Water sensor: S to Nano A0, + to 5V, and − to GND.
+- LCD: SDA to Nano A4, SCL to Nano A5, VCC to 5V, and GND to GND.
+- Red LED: Nano D6 → 220 Ω resistor → LED anode. Connect the cathode to GND.
+- Green LED: Nano D7 → 220 Ω resistor → LED anode. Connect the cathode to GND.
+- Buzzer module: SIG to Nano D8, VCC to 5V, and GND to GND.
+
+The Nano is powered by USB. All modules share the Nano’s ground.
+
+When water is detected, the LCD should display "Rain is falling", the red LED should turn on, the green LED should turn off, and the buzzer should sound. When the sensor is dry, the LCD should display "Sun is out", the green LED should turn on, and the red LED and buzzer should turn off.
+
+Label every connected pin, both resistor values, and each LED’s polarity. Use 5V and GND net labels to reduce wire crossings. Show junction dots only where wires are electrically connected. Draw the sensor, LCD, and buzzer as complete modules and keep the schematic to exactly eight components.

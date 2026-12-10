@@ -62,13 +62,13 @@ def route_score(svg,size,audit,removed=0,initial=0):
 
 
 def render_repaired(design,validation):
-    nets=list(design.nets)
+    nets=[net for net in design.nets if not net.label_only]
     orders=[nets,list(reversed(nets)),sorted(nets,key=lambda n:(-len(n.pins),n.name)),sorted(nets,key=lambda n:(len(n.pins),n.name))]
     if sum(len(n.pins) for n in nets)>150: orders=orders[:1]
     best=None
     seen=set()
     attempts=0
-    repeated=route_parallel_led(design,validation)
+    repeated=route_parallel_led(design,validation) if len(nets)==len(design.nets) else None
     if repeated is not None:
         svg,boxes,size=repeated
         audit=audit_routes(svg)

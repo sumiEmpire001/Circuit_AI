@@ -2,6 +2,7 @@
 Requires playwright and Chromium; BROWSER_EXECUTABLE can override the path.
 """
 import os
+from pathlib import Path
 def main():
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -16,6 +17,23 @@ def main():
         page.wait_for_function("document.getElementById('status').textContent.includes('3 continuous nets')")
         assert page.locator('#components tr').count()==5
         assert '0 visible cross-net contacts' in page.locator('#status').inner_text()
+        page.locator('#example').select_option('parts_list_button')
+        with page.expect_response(lambda r:r.url.endswith('/v2/draft') and r.request.method=='POST') as draft:
+            page.get_by_role('button',name='Load example',exact=True).click()
+        assert draft.value.ok,draft.value.text()
+        page.wait_for_function("document.querySelectorAll('#components tr').length === 6")
+        assert 'resistor 12k' in page.locator('#prompt').input_value()
+        assert len(draft.value.json()['routing_audit']['continuous_nets'])==3
+        prompt = (Path(__file__).resolve().parents[1]/'tests/fixtures/nano_water_alarm.txt').read_text()
+        page.locator('#prompt').fill(prompt)
+        with page.expect_response(lambda r:r.url.endswith('/v2/draft') and r.request.method=='POST') as nano:
+            page.get_by_role('button',name='Generate diagram',exact=True).click()
+        assert nano.value.ok,nano.value.text()
+        page.wait_for_function("document.querySelectorAll('#components tr').length === 8")
+        audit = nano.value.json()['routing_audit']
+        assert len(audit['continuous_nets'])==8 and set(audit['label_only_nets'])=={'5V','GND'}
+        assert 'Rain is falling' in page.locator('#validation').inner_text()
+        assert 'Sun is out' in page.locator('#validation').inner_text()
         page.locator('#example').select_option('led_single')
         page.get_by_role('button',name='Load example',exact=True).click()
         page.wait_for_function("document.querySelectorAll('#components tr').length === 3")

@@ -153,6 +153,12 @@ def layout(design, compact_spacing=False):
         if c.part=='arduino_uno':
             left=['5V','GND']+[f'A{i}' for i in range(6)]
             right=['D12','D11','D5','D4','D3','D2']+[f'D{i}' for i in [0,1,6,7,8,9,10,13]]
+        elif c.part=='arduino_nano_classic':
+            visible = [pin for pin in pins if f'{c.ref}.{pin}' in nets_by_pin or pin in spec['required']]
+            left = [pin for pin in visible if not pin.startswith('D')]
+            right = [pin for pin in visible if pin.startswith('D')]
+        elif c.part=='active_buzzer_5v':
+            left=['SIG']; right=['VCC','GND']
         elif c.part=='at89c51_pdip40' and f'{c.ref}.12' in adc_ports:
             right=[*map(str,range(21,29)),'17','16','12',*map(str,range(1,9))]
             left=[p for p in ['40','19','18','9','31','20',*pins] if p not in right]
@@ -246,7 +252,7 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
     horizontal=[]
     vertical=[]
     pin_positions={(p[0],p[1]) for p in points.values()}
-    for index,net in enumerate(design.nets if route_order is None else route_order):
+    for index,net in enumerate([net for net in design.nets if not net.label_only] if route_order is None else route_order):
         bus=height+40+index*24
         branches=[]
         for pin in net.pins:
@@ -373,8 +379,13 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
             elif kind in {'logic_package', 'analog_package'}:
                 text(x+w/2,y+23,spec['mpn'],anchor='middle')
                 text(x+w/2,y+43,spec.get('logic_function') or spec['function'],anchor='middle')
-            else: text(x+w/2,y+30,('Arduino Uno R3' if c.part=='arduino_uno' else spec['name'][:28]),anchor='middle')
+            else:
+                name = {'arduino_uno':'Arduino Uno R3','arduino_nano_classic':'Arduino Nano classic',
+                        'lcd1602_i2c_5v':'16×2 I²C LCD backpack'}.get(c.part,spec['name'][:28])
+                text(x+w/2,y+30,name,anchor='middle')
         for pin in spec['pins']:
+            if f'{c.ref}.{pin}' not in points:
+                continue
             px,py,side=points[f'{c.ref}.{pin}'];left=side=='left';edge=x if left else x+w
             net=pin_net.get(f'{c.ref}.{pin}')
             if art:
@@ -401,6 +412,8 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                 line(f'M {px} {py} H {edge}','wire')
             label=pin+(' '+LCD_LABELS[pin] if c.part=='lcd1602' else ' '+spec['pin_labels'][pin] if pin in spec.get('pin_labels', {}) else '')
             if not art:
+                if c.part=='arduino_nano_classic' and spec['pin_labels'][pin]==pin:
+                    label=pin
                 if kind == 'devkit':
                     label = spec['pin_labels'][pin]
                 if pin in spec.get('open_collector', ()):

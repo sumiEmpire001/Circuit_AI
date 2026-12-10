@@ -30,7 +30,8 @@ class Component(Strict):
     position: Position | None = None
     section: str | None = Field(default=None, min_length=1, max_length=80)
 class Net(Strict):
-    name: str = Field(pattern=ID)
+    name: str = Field(pattern=r'^(?:5V|[A-Za-z_][A-Za-z0-9_+-]{0,31})$')
+    label_only: Literal[True] | None = None
     pins: list[str] = Field(min_length=2,max_length=400)
 class Design(Strict):
     title: str = Field(default='Circuit draft',min_length=1,max_length=120)
@@ -173,7 +174,8 @@ def check_design(design):
         if sinks and (driven or 'power_out' in roles):
             issue(n.name, 'open_collector_conflict', 'Open-collector or open-drain output shares a net with a driven output or direct supply', True)
         if roles.count('power_out')>1: issue(n.name,'multiple_supplies','Multiple supply outputs share this net; isolation is not modeled',True)
-        sources=[voltage(refs[r].value) for r,p,role,s in info if refs[r].part=='dc_source' and p=='+']
+        sources=[voltage(refs[r].value) if refs[r].part=='dc_source' else s['output_voltage']
+                 for r,p,role,s in info if role=='power_out' and (refs[r].part=='dc_source' or 'output_voltage' in s)]
         for r,p,role,s in info:
             if s.get('input_family') == 'CMOS' and role == 'output' and (r, p) not in sinks and {'power_out', 'ground'}.intersection(roles):
                 issue(n.name, 'logic_output_on_rail', f'{r}.{p}: push-pull output is tied directly to a supply or ground', True)
@@ -207,7 +209,7 @@ def check_design(design):
             group.add(node); todo.extend(graph[node]-group)
         seen.update(group); groups.append(sorted(group))
     if len(groups)>1: issue('design','disconnected_groups',f'{len(groups)} disconnected circuit groups')
-    if not any(c.part=='dc_source' for c in design.components): issue('design','no_supply','No explicit DC source; power delivery has not been checked')
+    if not any(c.part=='dc_source' or 'output_voltage' in catalog[c.part] for c in design.components): issue('design','no_supply','No explicit DC source; power delivery has not been checked')
     return dict(status='draft_with_errors' if errors else 'draft_checks_passed',errors=errors,warnings=warnings,
                 connectivity_groups=groups,simulation='not_run',hardware_verified=False,
                 scope='Pin existence, net uniqueness, required pins, basic shorts, direct supply voltage and fixed output conflicts only')
