@@ -43,7 +43,7 @@ CONTROLLER_PARTS = {
         (BOARD_PIN['GND'],),ESPRESSIF,pin_labels=BOARD_LABELS,
         no_connect=[BOARD_PIN['5V']]),
     'water_level_analog': powered('Analog water level sensor',{'S':'output'},pin_power='+',pin_ground='-',
-                                   source='https://docs.keyestudio.com/projects/KS0048/en/latest/docs/KS0048.html'),
+                                   source='https://docs.sunfounder.com/projects/vincent-kit/en/latest/components/component_water_module.html'),
     'hc_sr501': powered('HC-SR501 PIR',{'OUT':'output'}),
     'hc_sr04': powered('HC-SR04 ultrasonic',{'TRIG':'input','ECHO':'output'},source=HCSR04),
     'mq6_module': powered('MQ-6 LPG sensor module',{'AO':'output','DO':'output'},unused=('DO',)),
@@ -80,3 +80,26 @@ for part_id, description in KIT_ANALOG.items():
         source='https://docs.keyestudio.com/projects/KS0349/en/latest/KS0349.html',
     )
     CONTROLLER_PARTS[part_id]['voltage'] = 5.0
+
+# Header labels for the USB-powered Uno R3 board, distinct from the
+# externally supplied logical Uno used in other topology templates.
+CONTROLLER_PARTS['uno_r3_usb'] = module(
+    'Arduino Uno R3 (USB)', 'controller',
+    {'5V':'power_out','GND':'ground',**{f'D{i}':'bidirectional' for i in range(14)},
+     **{f'A{i}':'bidirectional' for i in range(6)}},
+    ('5V','GND'),'https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf',
+    output_voltages={'5V':5.0},pin_labels={'A4':'SDA','A5':'SCL'},
+    board_schematic='https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf',
+)
+uno = CONTROLLER_PARTS['uno_r3_usb']
+uno['pin_labels'] = {pin:uno['pin_labels'].get(pin,pin) for pin in uno['pins']}
+CONTROLLER_PARTS['ks0061'] = powered(
+    'KS0061 · I2C LCD1602',{'SDA':'bidirectional','SCL':'bidirectional'},
+    source='https://docs.keyestudio.com/_/downloads/KS0061/en/latest/pdf/')
+CONTROLLER_PARTS['ks0349_buzzer'] = powered(
+    'KS0349 · active buzzer',{'S':'input'},pin_power='+',pin_ground='-',
+    source='https://docs.keyestudio.com/projects/KS0349/en/latest/KS0349.html')
+for part_id in ('ks0061','ks0349_buzzer','hc_sr04'):
+    CONTROLLER_PARTS[part_id]['voltage'] = 5.0
+CONTROLLER_PARTS['water_level_analog']['reference_5v']='https://docs.keyestudio.com/projects/KS0048/en/latest/docs/KS0048.html'
+CONTROLLER_PARTS['hc_sr04']['connector_positions'] = {'VCC':1,'TRIG':2,'ECHO':3,'GND':4}

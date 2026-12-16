@@ -238,6 +238,8 @@ def parse_wiring_brief(prompt):
     cuts.extend(match.start() for match, *_ in headers)
     for match,part,prefix,section in headers:
         end = min((position for position in cuts if position>=match.end()),default=len(prompt))
+        if part=='water_level_analog':
+            wiring.notes.append('Use a water module rated for 3.3 V with the marked S/+/- interface. The 5 V KS0048 reference does not confirm 3.3 V operation.')
         body = re.sub(r'\s+',' ',prompt[match.end():end]).strip()
         section = (match[1].strip() if part in {'hc_sr04','mq6_module','dht22_bare'} else section)
         ref = wiring.component(part,prefix,section,match[1].strip() if part=='hc_sr04' else '')

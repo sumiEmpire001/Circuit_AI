@@ -20,3 +20,9 @@ POST `/v2/draft` with `{"prompt":"Arduino Uno with a 16x2 LCD","parser":"local"}
 Outputs are draft schematics, not physically validated designs. No simulation or universal synthesis. Runtime OpenAPI at `/openapi.json` is authoritative; the checked-in snapshot is historical until regenerated. Existing examples and validation limits remain unchanged. This branch is not deployed.
 
 [Train and evaluate CircuitLM schematic symbol recognition](training/vision/README.md).
+
+### Studio and private integrations
+
+The Studio and simple circuit forms do not collect or embed API keys. The local model has no credential to extract. For a private integration, configure a server-issued secret on a private backend and send the existing X-API-Key header from your calling server only. Enabling CIRCUIT_API_KEY on the public app also protects Studio's POST endpoints. Without a separate authenticated service boundary, users of that app would receive HTTP 401. Keep secrets out of client JavaScript and version control.
+
+See [controller pin checks and the 30-case browser benchmark](training/STATION_CHECKS.md).

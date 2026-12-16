@@ -147,6 +147,20 @@ def check_design(design):
             if sig is not None and sig in (pin_net.get(f'{c.ref}.VCC'),pin_net.get(f'{c.ref}.GND')):
                 issue(c.ref,'servo_signal_rail','Servo signal is tied directly to its power or ground rail',True)
     raw_outputs = {'hc_sr04':'ECHO','mq6_module':'AO'}
+    avr_boards = {'uno_r3_usb','arduino_nano_classic'}
+    displays = {'ks0061','lcd1602_i2c_5v'}
+    # Recheck user edits and imported netlists independently of the prompt compiler.
+    # Check direct connections only. Intervening drivers and level shifters
+    # require their own component-specific rules.
+    for component in design.components:
+        spec = catalog[component.part]
+        if component.part in displays | {'water_level_analog','hc_sr04','active_buzzer_5v'} or component.part.startswith('ks0349_'):
+            power = next(p for p,role in spec['pins'].items() if role=='power_in')
+            ground = next(p for p,role in spec['pins'].items() if role=='ground')
+            plus = pin_net.get(component.ref+'.'+power)
+            minus = pin_net.get(component.ref+'.'+ground)
+            if plus and (plus==minus or (minus,plus) in source_pairs):
+                issue(component.ref,'module_polarity','Shorted or reversed module supply and ground.',True)
     for n in design.nets:
         info=[]
         for p in n.pins:
@@ -159,11 +173,32 @@ def check_design(design):
                  if p in spec.get('open_collector', ()) or p in spec.get('open_drain', ())}
         driven = roles.count('output')-len(sinks)
         if 'power_out' in roles and 'ground' in roles: issue(n.name,'power_short','Supply output and ground are directly connected',True)
+        avr = [(r,p) for r,p,_,_ in info if refs[r].part in avr_boards and re.fullmatch('[AD][0-9]+',p)]
+        for board,gpio in avr:
+            if {'power_out','ground'}.intersection(roles):
+                issue(n.name,'gpio_rail',f'{board}.{gpio} is tied directly to a power rail. Check pin mode and protection.')
+            for ref,pin,role,spec in info:
+                part = refs[ref].part
+                if part in displays and pin in {'SDA','SCL'}:
+                    expected = 'A4' if pin=='SDA' else 'A5'
+                    if gpio!=expected:
+                        issue(n.name,'hardware_i2c',f'{ref}.{pin} must use {board}.{expected} for hardware I2C.',True)
+                if part=='led':
+                    issue(n.name,'direct_led',f'Check the series resistor on the other side of {ref} before driving it.')
+                if gpio in {'A6','A7'} and role=='input' and ref!=board:
+                    issue(n.name,'analog_only',f'{board}.{gpio} is analog input only and cannot drive {ref}.{pin}.',True)
+        if any(refs[r].part in avr_boards for r in members):
+            if 'ground' in roles and any(role=='power_in' and refs[r].part not in avr_boards for r,_,role,_ in info):
+                issue(n.name,'module_ground_supply','A module supply pin is tied to ground.',True)
+            if {'power_out','ground'}.intersection(roles) and any(
+                role=='output' and (refs[r].part in {'hc_sr04','water_level_analog','lm35dt','lm35dz'}
+                                    or refs[r].part.startswith('ks0349_')) for r,_,role,_ in info):
+                issue(n.name,'sensor_output_rail','Sensor output is tied directly to a power rail.',True)
         controller_signals = [(r,p) for r,p,role,s in info
                               if refs[r].part=='esp32_devkitc_v4' and 'GPIO' in s['pin_labels'][p]]
         if controller_signals:
             unsafe = any(raw_outputs.get(refs[r].part)==p or (refs[r].part=='i2c_shifter_2ch' and p in {'HV1','HV2'})
-                         or (refs[r].part=='lcd1602_i2c_5v' and p in {'SDA','SCL'})
+                         or (refs[r].part in displays and p in {'SDA','SCL'})
                          or (refs[r].part=='dc_source' and p=='+' and (voltage(refs[r].value) or 0)>3.3)
                          for r,p,_,_ in info)
             if unsafe:

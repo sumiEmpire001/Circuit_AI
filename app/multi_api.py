@@ -35,6 +35,7 @@ def authenticate(x_api_key: str | None=Header(default=None)):
     if key and not secrets.compare_digest(x_api_key or '',key): raise HTTPException(401,'Invalid API key')
 
 class RenderRequest(Strict):
+    illustrations: bool=True
     design: Design
     image_format: Literal['svg','png']='svg'
 
@@ -103,7 +104,7 @@ def automatic_design(prompt):
     except ValueError:
         return draft_local(prompt)
 
-def result_for(design,image_format='svg'):
+def result_for(design,image_format='svg',illustrations=True):
     validation=check_design(design)
     if design.presentation=='wiring':
         svg,boxes,size=render_wiring(design)
@@ -123,6 +124,14 @@ def result_for(design,image_format='svg'):
     if design.presentation!='wiring':
         for c in data['components']:
             x,y,_,_=boxes[c['ref']];c['position']={'x':x,'y':y}
+    if not illustrations and 'data-hardware-art' in svg:
+        root=ET.fromstring(svg)
+        for parent in list(root.iter()):
+            for child in list(parent):
+                if child.get('data-hardware-art') is not None:
+                    parent.remove(child)
+        ET.register_namespace('', 'http://www.w3.org/2000/svg')
+        svg=ET.tostring(root,encoding='unicode')
     image={'mime_type':'image/svg+xml','svg':svg}
     if image_format=='png':
         zoom=min(2,4096/max(size))
@@ -203,7 +212,7 @@ def vision_symbols(req: SymbolInspection):
 
 
 @router.post('/v2/render',dependencies=[Depends(authenticate)])
-async def render(req:RenderRequest): return await run_in_threadpool(result_for,req.design,req.image_format)
+async def render(req:RenderRequest): return await run_in_threadpool(result_for,req.design,req.image_format,req.illustrations)
 
 @router.post('/v2/validate',dependencies=[Depends(authenticate)])
 def validate(design:Design): return check_design(design)

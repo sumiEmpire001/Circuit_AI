@@ -45,6 +45,7 @@ PART_NAMES = {
     'hc-sr04': 'hc_sr04', 'hc-sr04 ultrasonic sensor': 'hc_sr04',
     'hc-sr501': 'hc_sr501', 'hc-sr501 pir sensor': 'hc_sr501',
     'classic arduino nano': 'arduino_nano_classic', 'arduino nano classic':'arduino_nano_classic',
+    'ks0061':'ks0061', 'ks0349 active buzzer':'ks0349_buzzer',
     'ks0048':'water_level_analog', 'analog water level sensor':'water_level_analog',
     **{spec['name'].lower():part for part,spec in CATALOG.items() if part.startswith('ks0349_')},
     'sparkfun sen-13676': 'sparkfun_bme280_sen13676',

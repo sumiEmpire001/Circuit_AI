@@ -154,13 +154,35 @@ def layout(design, compact_spacing=False):
         if c.part=='arduino_uno':
             left=['5V','GND']+[f'A{i}' for i in range(6)]
             right=['D12','D11','D5','D4','D3','D2']+[f'D{i}' for i in [0,1,6,7,8,9,10,13]]
-        elif c.part=='arduino_nano_classic':
+        elif c.part in {'arduino_nano_classic','uno_r3_usb'}:
             visible = [pin for pin in pins
                        if not design.nets or f'{c.ref}.{pin}' in nets_by_pin or pin in spec['required']]
             left = [pin for pin in visible if not pin.startswith('D')]
             right = [pin for pin in visible if pin.startswith('D')]
-        elif c.part=='hc_sr04' and 'arduino_nano_classic' in bypart:
-            left=['TRIG','ECHO']; right=['VCC','GND']
+            # Group pins beside their peripheral when buses interleave.
+            # This is a logical schematic. Header labels retain the hardware map.
+            if design.nets and all(item.position for item in design.components):
+                rows = {item.ref:item.position.y for item in design.components}
+                def destination(pin):
+                    net = nets_by_pin[f'{c.ref}.{pin}']
+                    return min((rows[p.split('.')[0]] for p in net.pins
+                                if not p.startswith(c.ref+'.')),default=float('inf'))
+                right.sort(key=destination)
+        elif c.part=='hc_sr04' and {'arduino_nano_classic','uno_r3_usb'} & bypart.keys():
+            # Logical symbol order can follow the GPIO rows. Physical
+            # position numbers remain tied to their signal names.
+            def gpio_row(pin):
+                connection = nets_by_pin.get(f'{c.ref}.{pin}')
+                if connection:
+                    for p in connection.pins:
+                        ref,number = p.split('.')
+                        if ref in (bypart.get('arduino_nano_classic'),bypart.get('uno_r3_usb')) and number.startswith('D'):
+                            return int(number[1:])
+                return 99
+            left=sorted(['TRIG','ECHO'],key=gpio_row)
+            right=['VCC','GND']
+        elif c.part=='ks0349_buzzer':
+            left=['S']; right=['+','-']
         elif c.part=='active_buzzer_5v':
             left=['SIG']; right=['VCC','GND']
         elif c.part=='at89c51_pdip40' and f'{c.ref}.12' in adc_ports:
@@ -240,7 +262,7 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
 <title id="title">{escape(design.title)}</title>
 <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#c4c8ad" stroke-width="0.5"/></pattern></defs>
 <rect width="100%" height="100%" fill="#eeeedb"/><rect width="100%" height="100%" fill="url(#grid)"/>
-<style>text{{font-family:DejaVu Sans,sans-serif;fill:#303d2b;font-size:12px}}.wire{{fill:none;stroke:#285b36;stroke-width:1.7}}.symbol{{fill:none;stroke:#874d3d;stroke-width:2}}.label{{font-size:11px;fill:#285b36}}.pin{{font-size:10px;fill:#874d3d}}.component{{cursor:move}}</style>
+<style>text{{font-family:DejaVu Sans,sans-serif;fill:#303d2b;font-size:12px}}.wire{{fill:none;stroke:#285b36;stroke-width:1.7}}.symbol{{fill:none;stroke:#874d3d;stroke-width:2}}.label{{font-size:11px;fill:#285b36}}.pin{{font-size:11px;fill:#874d3d}}.reference{{font-size:15px;font-weight:bold}}.component{{cursor:move}}</style>
 <text x="30" y="30" style="font-size:20px">{escape(design.title)}</text>
 <text x="30" y="54">DRAFT • {len(validation['errors'])} ERC errors • Not simulated • Matching net labels are connected; crossings without junction dots are not connected</text>''']
     def line(d,cls='symbol',attrs=''):
@@ -301,8 +323,11 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
     for c in design.components:
         x,y,w,h=boxes[c.ref]; spec=cat[c.part]; kind=spec['symbol'];cy=y+70
         parts.append(f'<g class="component" data-ref="{c.ref}" data-x="{x}" data-y="{y}" data-width="{w}" data-height="{h}">')
-        display_part = {'lamp_bulb': 'Lamp bulb', 'dc_fan': 'DC fan'}.get(c.part, c.part)
-        text(x,y-25,c.ref+' · '+(spec['name'] if kind=='kicad' else display_part))
+        display_part = {'lamp_bulb':'Lamp bulb','dc_fan':'DC fan'}.get(c.part,c.part)
+        if c.part in ART or c.part=='uno_r3_usb':
+            text(x,y-25 if c.value else y-9,c.ref,'reference')
+        else:
+            text(x,y-25,c.ref+' · '+(spec['name'] if kind=='kicad' else display_part))
         text(x,y-7,c.value[:40])
         two=len(spec['pins'])==2
         art = drawing(c.part) if kind=='kicad' else None
@@ -420,10 +445,12 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                 line(f'M {px} {py} H {edge}','wire')
             label=pin+(' '+LCD_LABELS[pin] if c.part=='lcd1602' else ' '+spec['pin_labels'][pin] if pin in spec.get('pin_labels', {}) else '')
             if not art:
-                if c.part=='arduino_nano_classic' and (pin=='5V' or spec['pin_labels'][pin]==pin):
+                if c.part in {'arduino_nano_classic','uno_r3_usb'} and (pin=='5V' or spec['pin_labels'][pin]==pin):
                     label=pin
                 if c.part=='arduino_nano_classic':
                     label += ' / '+spec['header_numbers'][pin]
+                if c.part=='hc_sr04':
+                    label=f"{pin} / {spec['connector_positions'][pin]}"
                 if kind == 'devkit':
                     label = spec['pin_labels'][pin]
                 if pin in spec.get('open_collector', ()):
@@ -438,7 +465,7 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                 else:
                     label_x,label_y,anchor=px+(-5 if left else 5),py-5,'end' if left else 'start'
                 text(label_x,label_y,net,'label',anchor,f'data-label-net="{escape(net)}"')
-                parts.append(f'<circle cx="{px}" cy="{py}" r="2.7" fill="#285b36" data-pin="{c.ref}.{pin}" data-net="{net}"/>')
+                parts.append(f'<circle cx="{px}" cy="{py}" r="2.7" fill="none" data-pin="{c.ref}.{pin}" data-net="{net}"/>')
             else:
                 line(f'M {px-3} {py-3} l 6 6 M {px-3} {py+3} l 6 -6',
                      attrs=f'data-open-pin="{c.ref}.{pin}" data-x="{px}" data-y="{py}"')

@@ -92,6 +92,8 @@ ART = {
     'ks0349_photocell': lambda: analog_board('<circle cx="53" cy="26" r="11" fill="#dfa060"/><path d="M48 20 v12 h3 V20 h4 v12 h3 V20" fill="none" stroke="#913a2d"/>'),
     'ks0349_sound': lambda: analog_board('<circle cx="53" cy="26" r="10" fill="#cdcac3"/><circle cx="53" cy="26" r="6" fill="#292828"/>'),
     'arduino_nano_classic': nano,
+    'ks0061': display,
+    'ks0349_buzzer': buzzer,
     'water_level_analog': water,
     'lcd1602_i2c_5v': display,
     'ssd1306_i2c_3v3': lambda: display(oled=True),

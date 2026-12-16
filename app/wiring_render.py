@@ -19,6 +19,8 @@ def terminal_label(component, spec, pin):
     if component.part=='arduino_nano_classic':
         function = f' {label}' if label and label!=pin else ''
         return f"{pin}{function} (header {spec['header_numbers'][pin]})"
+    if component.part=='uno_r3_usb':
+        return pin+(' '+label if label and label!=pin else '')
     if component.part=='led':
         return {'A':'A (anode)','K':'K (cathode)'}[pin]
     if component.part=='esp32_devkitc_v4':
@@ -40,7 +42,9 @@ def connection_table(design):
             ref,pin = terminal.split('.')
             c = parts[ref]
             spec = catalog[c.part]
-            if not design.presentation and c.part in {'lamp_bulb','sg90_external'}:
+            if not design.presentation and c.part=='hc_sr04':
+                endpoints.append(f"{ref} {pin} (position {spec['connector_positions'][pin]})")
+            elif not design.presentation and c.part in {'lamp_bulb','sg90_external'}:
                 endpoints.append(f'{ref} {pin}')
             else:
                 endpoints.append(f'{ref} {terminal_label(c,spec,pin)}')
@@ -82,7 +86,7 @@ class Sheet:
         terminal = f'{c.ref}.{pin}'
         self.points[terminal]=(x,y,side)
         if net:
-            self.elements.append(f'<circle cx="{x}" cy="{y}" r="1.8" fill="#136451" data-pin="{terminal}" data-net="{net}"/>')
+            self.elements.append(f'<circle cx="{x}" cy="{y}" r="1.8" fill="none" data-pin="{terminal}" data-net="{net}"/>')
         else:
             self.path(f'M {x-4} {y-4} l 8 8 m -8 0 l 8 -8','open')
             self.elements.append(f'<circle cx="{x}" cy="{y}" r="2" fill="none" data-no-connect="{terminal}"/>')

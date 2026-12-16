@@ -1,5 +1,6 @@
 """Score prompt ground truth and named rails without changing the strict wire metric."""
 from collections import Counter
+import argparse
 import hashlib
 import json
 import os
@@ -14,6 +15,9 @@ NANO = {'GND':'GND / 4','5V':'5V / 27',
         **{f'D{i}':f'D{i} / {i+3}' for i in range(2,13)},
         **{f'A{i}':f'A{i} / {i+19}' for i in range(8)},
         'A4':'A4 SDA / 23','A5':'A5 SCL / 24'}
+UNO = {'A4':'A4 SDA','A5':'A5 SCL'}
+TO220 = {'1':'1 VS','2':'2 GND','3':'3 VOUT'}
+SR04 = {'VCC':'VCC / 1','TRIG':'TRIG / 2','ECHO':'ECHO / 3','GND':'GND / 4'}
 TO92 = {'1':'1 VS','2':'2 VOUT','3':'3 GND'}
 
 
@@ -23,8 +27,8 @@ def run_case(page,case):
         for pin in group:
             ref,number = pin.split('.')
             model = case['components'][ref][0]
-            labels[pin] = (NANO[number] if ref=='U1' else
-                           TO92[number] if model=='lm35dz' else number)
+            labels[pin] = {'arduino_nano_classic':NANO,'uno_r3_usb':UNO,'lm35dz':TO92,
+                           'lm35dt':TO220,'hc_sr04':SR04}.get(model,{}).get(number,number)
     result = check(page,dict(case,pin_labels=labels))
     if 'geometry' not in result:
         return result
@@ -51,7 +55,10 @@ def run_case(page,case):
 
 
 def main():
-    cases = json.loads(FIXTURE.read_bytes())['cases']
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--fixture',type=Path,default=FIXTURE)
+    fixture = parser.parse_args().fixture
+    cases = json.loads(fixture.read_bytes())['cases']
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE'))
         page = browser.new_page()
@@ -59,7 +66,7 @@ def main():
         page.get_by_text('Input options',exact=True).click()
         results = [run_case(page,c) for c in cases]
         browser.close()
-    print(json.dumps(dict(fixture_sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+    print(json.dumps(dict(fixture_sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(),
                           passed=sum(r['passed'] for r in results),results=results),indent=2))
     return int(not all(r['passed'] for r in results))
 

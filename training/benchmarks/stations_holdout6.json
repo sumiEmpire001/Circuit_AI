@@ -1,0 +1,365 @@
+{
+ "cases": [
+  {
+   "id": "station_01",
+   "kind": "functional",
+   "prompt": "Build a noise alarm with Arduino Uno R3, KS0349 analog sound, KS0349 active buzzer, KS0349 analog rotation and KS0061.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "S1": [
+     "ks0349_sound",
+     ""
+    ],
+    "BZ1": [
+     "ks0349_buzzer",
+     ""
+    ],
+    "S2": [
+     "ks0349_rotation",
+     ""
+    ],
+    "LCD1": [
+     "ks0061",
+     ""
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.+",
+     "BZ1.+",
+     "S2.+",
+     "LCD1.VCC"
+    ],
+    "GND": [
+     "U1.GND",
+     "S1.-",
+     "BZ1.-",
+     "S2.-",
+     "LCD1.GND"
+    ],
+    "A0": [
+     "U1.A0",
+     "S1.S"
+    ],
+    "D2": [
+     "U1.D2",
+     "BZ1.S"
+    ],
+    "A1": [
+     "U1.A1",
+     "S2.S"
+    ],
+    "A4": [
+     "U1.A4",
+     "LCD1.SDA"
+    ],
+    "A5": [
+     "U1.A5",
+     "LCD1.SCL"
+    ]
+   }
+  },
+  {
+   "id": "station_02",
+   "kind": "functional",
+   "prompt": "Display soil moisture and temperature using LM35DT, KS0349 soil moisture sensor, I2C 16x2 LCD, pushbutton and classic Nano.",
+   "components": {
+    "U1": [
+     "arduino_nano_classic",
+     "USB powered"
+    ],
+    "S1": [
+     "lm35dt",
+     ""
+    ],
+    "S2": [
+     "ks0349_soil",
+     ""
+    ],
+    "LCD1": [
+     "lcd1602_i2c_5v",
+     ""
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.1",
+     "S2.+",
+     "LCD1.VCC"
+    ],
+    "GND": [
+     "U1.GND",
+     "S1.2",
+     "S2.-",
+     "LCD1.GND",
+     "SW1.2"
+    ],
+    "A0": [
+     "U1.A0",
+     "S1.3"
+    ],
+    "A1": [
+     "U1.A1",
+     "S2.S"
+    ],
+    "A4": [
+     "U1.A4",
+     "LCD1.SDA"
+    ],
+    "A5": [
+     "U1.A5",
+     "LCD1.SCL"
+    ],
+    "D2": [
+     "U1.D2",
+     "SW1.1"
+    ]
+   }
+  },
+  {
+   "id": "station_03",
+   "kind": "functional",
+   "prompt": "Monitor distance with an Arduino Uno R3 plus HC-SR04, KS0349 photocell and red LED with a 680 ohm resistor.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "S1": [
+     "hc_sr04",
+     ""
+    ],
+    "S2": [
+     "ks0349_photocell",
+     ""
+    ],
+    "D1": [
+     "led",
+     "Red"
+    ],
+    "R1": [
+     "resistor",
+     "680 ohm"
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.VCC",
+     "S2.+"
+    ],
+    "GND": [
+     "U1.GND",
+     "S1.GND",
+     "S2.-",
+     "D1.K"
+    ],
+    "D2": [
+     "U1.D2",
+     "S1.TRIG"
+    ],
+    "D3": [
+     "U1.D3",
+     "S1.ECHO"
+    ],
+    "A0": [
+     "U1.A0",
+     "S2.S"
+    ],
+    "D4": [
+     "U1.D4",
+     "R1.1"
+    ],
+    "anode": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "station_04",
+   "kind": "explicit",
+   "prompt": "Arduino Nano with D4 reads button, A3 reads KS0349 photocell, A7 reads KS0349 analog sound and D12 drives KS0349 active buzzer.",
+   "components": {
+    "U1": [
+     "arduino_nano_classic",
+     "USB powered"
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ],
+    "S1": [
+     "ks0349_photocell",
+     ""
+    ],
+    "S2": [
+     "ks0349_sound",
+     ""
+    ],
+    "BZ1": [
+     "ks0349_buzzer",
+     ""
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.+",
+     "S2.+",
+     "BZ1.+"
+    ],
+    "GND": [
+     "U1.GND",
+     "SW1.2",
+     "S1.-",
+     "S2.-",
+     "BZ1.-"
+    ],
+    "D4": [
+     "U1.D4",
+     "SW1.1"
+    ],
+    "A3": [
+     "U1.A3",
+     "S1.S"
+    ],
+    "A7": [
+     "U1.A7",
+     "S2.S"
+    ],
+    "D12": [
+     "U1.D12",
+     "BZ1.S"
+    ]
+   }
+  },
+  {
+   "id": "station_05",
+   "kind": "explicit",
+   "prompt": "Uno R3 on USB. LM35DZ VOUT to A1, HC-SR04 TRIG D10 ECHO D5, KS0349 soil moisture on A3 and pushbutton on D8.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "S1": [
+     "lm35dz",
+     ""
+    ],
+    "S2": [
+     "hc_sr04",
+     ""
+    ],
+    "S3": [
+     "ks0349_soil",
+     ""
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.1",
+     "S2.VCC",
+     "S3.+"
+    ],
+    "GND": [
+     "U1.GND",
+     "S1.3",
+     "S2.GND",
+     "S3.-",
+     "SW1.2"
+    ],
+    "A1": [
+     "U1.A1",
+     "S1.2"
+    ],
+    "D10": [
+     "U1.D10",
+     "S2.TRIG"
+    ],
+    "D5": [
+     "U1.D5",
+     "S2.ECHO"
+    ],
+    "A3": [
+     "U1.A3",
+     "S3.S"
+    ],
+    "D8": [
+     "U1.D8",
+     "SW1.1"
+    ]
+   }
+  },
+  {
+   "id": "station_06",
+   "kind": "explicit",
+   "prompt": "Classic Arduino Nano with a KS0349 analog rotation sensor on A6, KS0048 on A2 and a green LED on D4 via 680 Ω resistor.",
+   "components": {
+    "U1": [
+     "arduino_nano_classic",
+     "USB powered"
+    ],
+    "S1": [
+     "ks0349_rotation",
+     ""
+    ],
+    "S2": [
+     "water_level_analog",
+     ""
+    ],
+    "D1": [
+     "led",
+     "Green"
+    ],
+    "R1": [
+     "resistor",
+     "680 ohm"
+    ]
+   },
+   "nets": {
+    "5V": [
+     "U1.5V",
+     "S1.+",
+     "S2.+"
+    ],
+    "GND": [
+     "U1.GND",
+     "S1.-",
+     "S2.-",
+     "D1.K"
+    ],
+    "A6": [
+     "U1.A6",
+     "S1.S"
+    ],
+    "A2": [
+     "U1.A2",
+     "S2.S"
+    ],
+    "D4": [
+     "U1.D4",
+     "R1.1"
+    ],
+    "anode": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  }
+ ]
+}
