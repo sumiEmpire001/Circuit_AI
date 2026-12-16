@@ -16,13 +16,18 @@ def net_label(name):
 
 def terminal_label(component, spec, pin):
     label = spec.get('pin_labels',{}).get(pin)
+    if component.part=='arduino_nano_classic':
+        function = f' {label}' if label and label!=pin else ''
+        return f"{pin}{function} (header {spec['header_numbers'][pin]})"
+    if component.part=='led':
+        return {'A':'A (anode)','K':'K (cathode)'}[pin]
     if component.part=='esp32_devkitc_v4':
         return label
     if component.part=='sg90_external':
         return {'SIG':'SIG / orange','VCC':'V+ / red','GND':'GND / brown-black'}[pin]
     if component.part=='lamp_bulb':
         return {'1':'+','2':'−'}[pin]
-    return f'{label} ({pin})' if label else pin
+    return f'{label} ({pin})' if label and label!=pin else pin
 
 
 def connection_table(design):
@@ -35,8 +40,11 @@ def connection_table(design):
             ref,pin = terminal.split('.')
             c = parts[ref]
             spec = catalog[c.part]
-            endpoints.append(f'{ref} {terminal_label(c,spec,pin)}')
-        rows.append(dict(net=net_label(net.name),terminals=endpoints))
+            if not design.presentation and c.part in {'lamp_bulb','sg90_external'}:
+                endpoints.append(f'{ref} {pin}')
+            else:
+                endpoints.append(f'{ref} {terminal_label(c,spec,pin)}')
+        rows.append(dict(net=net_label(net.name) if design.presentation=='wiring' else net.name,terminals=endpoints))
     return rows
 
 

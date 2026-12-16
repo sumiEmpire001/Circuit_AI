@@ -1,0 +1,68 @@
+"""Score prompt ground truth and named rails without changing the strict wire metric."""
+from collections import Counter
+import hashlib
+import json
+import os
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+from daily_schematic_checks import check
+
+FIXTURE = Path(__file__).resolve().parents[1]/'training/benchmarks/five_part_20261216.json'
+NANO = {'GND':'GND / 4','5V':'5V / 27',
+        **{f'D{i}':f'D{i} / {i+3}' for i in range(2,13)},
+        **{f'A{i}':f'A{i} / {i+19}' for i in range(8)},
+        'A4':'A4 SDA / 23','A5':'A5 SCL / 24'}
+TO92 = {'1':'1 VS','2':'2 VOUT','3':'3 GND'}
+
+
+def run_case(page,case):
+    labels = {}
+    for group in case['nets'].values():
+        for pin in group:
+            ref,number = pin.split('.')
+            model = case['components'][ref][0]
+            labels[pin] = (NANO[number] if ref=='U1' else
+                           TO92[number] if model=='lm35dz' else number)
+    result = check(page,dict(case,pin_labels=labels))
+    if 'geometry' not in result:
+        return result
+    svg = page.locator('#canvas svg')
+    # Require one adjacent visible power label for every single rail endpoint.
+    printed = svg.evaluate("""svg => [...svg.querySelectorAll('[data-pin]')].filter(
+        p=>['GND','5V'].includes(p.dataset.net)).map(p=>{
+        const label=p.previousElementSibling;
+        return [p.dataset.pin,label.dataset.labelNet,label.textContent,
+                Math.abs(+label.getAttribute('x')-+p.getAttribute('cx')),
+                Math.abs(+label.getAttribute('y')-+p.getAttribute('cy')),label.getBBox().width>0];
+    })""")
+    expected = Counter((pin,name,name,5,5,True) for name in ['5V','GND']
+                       for pin in result['actual_nets'].get(name,[]))
+    geometry = result['geometry']
+    complete = (Counter(map(tuple,printed))==expected and
+                geometry['strict_failures']=={'5V':['label only'],'GND':['label only']} and
+                geometry['strict_passed']==len(case['nets'])-2 and
+                not geometry['overlapping_net_label_pairs'] and not geometry['undotted_crossings'] and
+                not any(result[k] for k in ['contacts','electrical_errors','pin_label_failures',
+                                            'open_pin_contacts','missing_open_pins','missing_active_low_pins']))
+    return result | {'strict_all_wires':result['passed'],'passed':complete,
+                     'visible_power_labels':len(printed)}
+
+
+def main():
+    cases = json.loads(FIXTURE.read_bytes())['cases']
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE'))
+        page = browser.new_page()
+        page.goto(os.getenv('STUDIO_TEST_URL','http://127.0.0.1:8765/studio'))
+        page.get_by_text('Input options',exact=True).click()
+        results = [run_case(page,c) for c in cases]
+        browser.close()
+    print(json.dumps(dict(fixture_sha256=hashlib.sha256(FIXTURE.read_bytes()).hexdigest(),
+                          passed=sum(r['passed'] for r in results),results=results),indent=2))
+    return int(not all(r['passed'] for r in results))
+
+
+if __name__=='__main__':
+    raise SystemExit(main())

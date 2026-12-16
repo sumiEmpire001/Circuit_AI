@@ -233,3 +233,56 @@ def route_orthogonal(points,nets,rects,bounds,is_supply=lambda net: False,
                 if len(adjacent)>=3:
                     output.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="#285b36" data-junction-net="{name}"/>')
     return routes
+
+
+def route_channels(design, validation):
+    """Route disjoint columns of facing, ordered two-terminal signals.
+
+    Use separate tracks for overlapping vertical spans. Limit this fast path to
+    sheets with explicit power labels and unobstructed horizontal channels.
+    """
+    if not any(n.label_only for n in design.nets) or not all(c.position for c in design.components):
+        return None
+    boxes, points = layout(design)
+    channels = defaultdict(list)
+    for net in design.nets:
+        if net.label_only:
+            continue
+        if len(net.pins)!=2:
+            return None
+        (x,y,side),(u,v,other) = sorted(points[p] for p in net.pins)
+        if side!='right' or other!='left' or u-x<46:
+            return None
+        if any(bx-27<u and bx+w+27>x and by-35<max(y,v) and by+h+5>min(y,v)
+               for bx,by,w,h in boxes.values()):
+            return None
+        channels[x,u].append((y,v,net.name))
+    output = []
+    for (x,u),wires in channels.items():
+        wires.sort()
+        if any(a[1]>=b[1] for a,b in zip(wires,wires[1:])):
+            return None
+        for upward in (False,True):
+            group = [w for w in wires if (w[0]>w[1])==upward]
+            if not upward:
+                group.reverse()
+            tracks = []
+            for y,v,name in group:
+                low,high = sorted([y,v])
+                # Intervals in the same direction can reuse a lane only
+                # after all overlapping predecessors have turned away.
+                lane = 1+max((i for i,(a,b) in enumerate(tracks) if low<=b+6 and high>=a-6),default=-1)
+                if lane==len(tracks):
+                    tracks.append((low,high))
+                else:
+                    tracks[lane] = (low,high)
+                turn = x+15+lane*11
+                if turn>u-15:
+                    return None
+                path = f'M {x} {y} H {u}' if y==v else f'M {x} {y} H {turn} V {v} H {u}'
+                output.append(f'<path d="{path}" class="wire" data-route-net="{escape(name)}"/>')
+    if not output:
+        return None
+    svg,boxes,size = render_design(design,validation,route_order=[])
+    svg = svg.replace('<g class="component"', '\n'.join(output)+'\n<g class="component"',1)
+    return svg,boxes,size

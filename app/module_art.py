@@ -74,7 +74,23 @@ def gas():
             '<circle cx="50" cy="27" r="7" fill="none" stroke="#6d817c" stroke-dasharray="1 1"/>')
 
 
+def analog_board(element):
+    return ('<rect x="32" y="10" width="36" height="34" rx="3" fill="#34483c"/>'
+            '<path d="M 37 17 v 4 m 0 4 v 4 m 0 4 v 4" stroke="#dfc57c" stroke-width="3"/>'+element)
+
+
+def to92():
+    return ('<path d="M 43 27 v 17 M 50 27 v 17 M 57 27 v 17" stroke="#73787c" stroke-width="2"/>'
+            '<path d="M 38 29 V 13 Q 50 5 62 13 V 29 Z" fill="#343e44"/>')
+
+
 ART = {
+    'lm35dz': to92,
+    'ks0349_soil': lambda: '<path d="M 40 9 h20 v35 l-6 5 V24 h-8 v25 l-6 -5 Z" fill="#7a6936" stroke="#d5b95b"/>',
+    'ks0349_rotation': lambda: analog_board('<circle cx="53" cy="26" r="11" fill="#a5aaa5"/><path d="M53 26 l6 -7" stroke="#253c42" stroke-width="3"/>'),
+    'ks0349_temperature': lambda: analog_board('<path d="M49 34 V24 H57 V34" fill="none" stroke="#b8babb"/><circle cx="53" cy="21" r="6" fill="#639acf"/>'),
+    'ks0349_photocell': lambda: analog_board('<circle cx="53" cy="26" r="11" fill="#dfa060"/><path d="M48 20 v12 h3 V20 h4 v12 h3 V20" fill="none" stroke="#913a2d"/>'),
+    'ks0349_sound': lambda: analog_board('<circle cx="53" cy="26" r="10" fill="#cdcac3"/><circle cx="53" cy="26" r="6" fill="#292828"/>'),
     'arduino_nano_classic': nano,
     'water_level_analog': water,
     'lcd1602_i2c_5v': display,

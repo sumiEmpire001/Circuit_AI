@@ -1,0 +1,767 @@
+{
+  "baseline": {
+    "date": "2026-12-16",
+    "fixture_sha256": "dd3cc4fc656a59920aaa7654634ec98017cd53bf4223dc98b7d12f378529e083",
+    "passed": 0,
+    "total": 5,
+    "scores": {
+      "functional": {
+        "passed": 0,
+        "total": 2
+      },
+      "explicit": {
+        "passed": 0,
+        "total": 3
+      }
+    },
+    "results": [
+      {
+        "id": "tank",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "heat",
+        "kind": "functional",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "parking",
+        "kind": "explicit",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "leak",
+        "kind": "explicit",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      },
+      {
+        "id": "reset",
+        "kind": "explicit",
+        "status": 422,
+        "passed": false,
+        "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+      }
+    ]
+  },
+  "revised": {
+    "fixture_sha256": "dd3cc4fc656a59920aaa7654634ec98017cd53bf4223dc98b7d12f378529e083",
+    "passed": 5,
+    "results": [
+      {
+        "id": "tank",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_nano_classic",
+            "USB powered"
+          ],
+          "S1": [
+            "water_level_analog",
+            ""
+          ],
+          "S2": [
+            "hc_sr04",
+            ""
+          ],
+          "LCD1": [
+            "lcd1602_i2c_5v",
+            ""
+          ],
+          "BZ1": [
+            "active_buzzer_5v",
+            "Active HIGH"
+          ]
+        },
+        "actual_nets": {
+          "5V": [
+            "BZ1.VCC",
+            "LCD1.VCC",
+            "S1.+",
+            "S2.VCC",
+            "U1.5V"
+          ],
+          "GND": [
+            "BZ1.GND",
+            "LCD1.GND",
+            "S1.-",
+            "S2.GND",
+            "U1.GND"
+          ],
+          "A0_S": [
+            "S1.S",
+            "U1.A0"
+          ],
+          "D2_TRIG": [
+            "S2.TRIG",
+            "U1.D2"
+          ],
+          "D3_ECHO": [
+            "S2.ECHO",
+            "U1.D3"
+          ],
+          "A4_SDA": [
+            "LCD1.SDA",
+            "U1.A4"
+          ],
+          "A5_SCL": [
+            "LCD1.SCL",
+            "U1.A5"
+          ],
+          "D4_SIG": [
+            "BZ1.SIG",
+            "U1.D4"
+          ]
+        },
+        "nets": 8,
+        "geometry": {
+          "net_labels": 16,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 1167,
+          "strict_passed": 6,
+          "strict_failures": {
+            "5V": [
+              "label only"
+            ],
+            "GND": [
+              "label only"
+            ]
+          },
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V / 27"
+          ],
+          "S1.+": [
+            "+"
+          ],
+          "S2.VCC": [
+            "VCC"
+          ],
+          "LCD1.VCC": [
+            "VCC"
+          ],
+          "BZ1.VCC": [
+            "VCC"
+          ],
+          "U1.GND": [
+            "GND / 4"
+          ],
+          "S1.-": [
+            "-"
+          ],
+          "S2.GND": [
+            "GND"
+          ],
+          "LCD1.GND": [
+            "GND"
+          ],
+          "BZ1.GND": [
+            "GND"
+          ],
+          "U1.A0": [
+            "A0 / 19"
+          ],
+          "S1.S": [
+            "S"
+          ],
+          "U1.D2": [
+            "D2 / 5"
+          ],
+          "S2.TRIG": [
+            "TRIG"
+          ],
+          "U1.D3": [
+            "D3 / 6"
+          ],
+          "S2.ECHO": [
+            "ECHO"
+          ],
+          "U1.A4": [
+            "A4 SDA / 23"
+          ],
+          "LCD1.SDA": [
+            "SDA"
+          ],
+          "U1.A5": [
+            "A5 SCL / 24"
+          ],
+          "LCD1.SCL": [
+            "SCL"
+          ],
+          "U1.D4": [
+            "D4 / 7"
+          ],
+          "BZ1.SIG": [
+            "SIG"
+          ]
+        },
+        "strict_all_wires": false,
+        "visible_power_labels": 10
+      },
+      {
+        "id": "heat",
+        "kind": "functional",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_nano_classic",
+            "USB powered"
+          ],
+          "S1": [
+            "lm35dz",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "330 ohm"
+          ],
+          "D1": [
+            "led",
+            "Red"
+          ],
+          "LCD1": [
+            "lcd1602_i2c_5v",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "5V": [
+            "LCD1.VCC",
+            "S1.1",
+            "U1.5V"
+          ],
+          "GND": [
+            "D1.K",
+            "LCD1.GND",
+            "S1.3",
+            "U1.GND"
+          ],
+          "A0_TEMP": [
+            "S1.2",
+            "U1.A0"
+          ],
+          "D1_A": [
+            "D1.A",
+            "R1.2"
+          ],
+          "D2_LED": [
+            "R1.1",
+            "U1.D2"
+          ],
+          "A4_SDA": [
+            "LCD1.SDA",
+            "U1.A4"
+          ],
+          "A5_SCL": [
+            "LCD1.SCL",
+            "U1.A5"
+          ]
+        },
+        "nets": 7,
+        "geometry": {
+          "net_labels": 12,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 785,
+          "strict_passed": 5,
+          "strict_failures": {
+            "5V": [
+              "label only"
+            ],
+            "GND": [
+              "label only"
+            ]
+          },
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V / 27"
+          ],
+          "S1.1": [
+            "1 VS"
+          ],
+          "LCD1.VCC": [
+            "VCC"
+          ],
+          "U1.GND": [
+            "GND / 4"
+          ],
+          "S1.3": [
+            "3 GND"
+          ],
+          "D1.K": [
+            "K"
+          ],
+          "LCD1.GND": [
+            "GND"
+          ],
+          "U1.A0": [
+            "A0 / 19"
+          ],
+          "S1.2": [
+            "2 VOUT"
+          ],
+          "U1.D2": [
+            "D2 / 5"
+          ],
+          "R1.1": [
+            "1"
+          ],
+          "R1.2": [
+            "2"
+          ],
+          "D1.A": [
+            "A"
+          ],
+          "U1.A4": [
+            "A4 SDA / 23"
+          ],
+          "LCD1.SDA": [
+            "SDA"
+          ],
+          "U1.A5": [
+            "A5 SCL / 24"
+          ],
+          "LCD1.SCL": [
+            "SCL"
+          ]
+        },
+        "strict_all_wires": false,
+        "visible_power_labels": 7
+      },
+      {
+        "id": "parking",
+        "kind": "explicit",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_nano_classic",
+            "USB powered"
+          ],
+          "S1": [
+            "hc_sr04",
+            ""
+          ],
+          "SW1": [
+            "pushbutton",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "470 ohm"
+          ],
+          "D1": [
+            "led",
+            "Green"
+          ]
+        },
+        "actual_nets": {
+          "5V": [
+            "S1.VCC",
+            "U1.5V"
+          ],
+          "GND": [
+            "D1.K",
+            "S1.GND",
+            "SW1.2",
+            "U1.GND"
+          ],
+          "D9_TRIG": [
+            "S1.TRIG",
+            "U1.D9"
+          ],
+          "D10_ECHO": [
+            "S1.ECHO",
+            "U1.D10"
+          ],
+          "D2_BTN": [
+            "SW1.1",
+            "U1.D2"
+          ],
+          "D1_A": [
+            "D1.A",
+            "R1.2"
+          ],
+          "D6_LED": [
+            "R1.1",
+            "U1.D6"
+          ]
+        },
+        "nets": 7,
+        "geometry": {
+          "net_labels": 11,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 1062,
+          "strict_passed": 5,
+          "strict_failures": {
+            "5V": [
+              "label only"
+            ],
+            "GND": [
+              "label only"
+            ]
+          },
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V / 27"
+          ],
+          "S1.VCC": [
+            "VCC"
+          ],
+          "U1.GND": [
+            "GND / 4"
+          ],
+          "S1.GND": [
+            "GND"
+          ],
+          "SW1.2": [
+            "2"
+          ],
+          "D1.K": [
+            "K"
+          ],
+          "U1.D9": [
+            "D9 / 12"
+          ],
+          "S1.TRIG": [
+            "TRIG"
+          ],
+          "U1.D10": [
+            "D10 / 13"
+          ],
+          "S1.ECHO": [
+            "ECHO"
+          ],
+          "U1.D2": [
+            "D2 / 5"
+          ],
+          "SW1.1": [
+            "1"
+          ],
+          "U1.D6": [
+            "D6 / 9"
+          ],
+          "R1.1": [
+            "1"
+          ],
+          "R1.2": [
+            "2"
+          ],
+          "D1.A": [
+            "A"
+          ]
+        },
+        "strict_all_wires": false,
+        "visible_power_labels": 6
+      },
+      {
+        "id": "leak",
+        "kind": "explicit",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_nano_classic",
+            "USB powered"
+          ],
+          "S1": [
+            "water_level_analog",
+            ""
+          ],
+          "S2": [
+            "lm35dz",
+            ""
+          ],
+          "BZ1": [
+            "active_buzzer_5v",
+            "Active HIGH"
+          ],
+          "LCD1": [
+            "lcd1602_i2c_5v",
+            ""
+          ]
+        },
+        "actual_nets": {
+          "5V": [
+            "BZ1.VCC",
+            "LCD1.VCC",
+            "S1.+",
+            "S2.1",
+            "U1.5V"
+          ],
+          "GND": [
+            "BZ1.GND",
+            "LCD1.GND",
+            "S1.-",
+            "S2.3",
+            "U1.GND"
+          ],
+          "A7_S": [
+            "S1.S",
+            "U1.A7"
+          ],
+          "A1_TEMP": [
+            "S2.2",
+            "U1.A1"
+          ],
+          "D5_SIG": [
+            "BZ1.SIG",
+            "U1.D5"
+          ],
+          "A4_SDA": [
+            "LCD1.SDA",
+            "U1.A4"
+          ],
+          "A5_SCL": [
+            "LCD1.SCL",
+            "U1.A5"
+          ]
+        },
+        "nets": 7,
+        "geometry": {
+          "net_labels": 15,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 1024,
+          "strict_passed": 5,
+          "strict_failures": {
+            "5V": [
+              "label only"
+            ],
+            "GND": [
+              "label only"
+            ]
+          },
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V / 27"
+          ],
+          "S1.+": [
+            "+"
+          ],
+          "S2.1": [
+            "1 VS"
+          ],
+          "BZ1.VCC": [
+            "VCC"
+          ],
+          "LCD1.VCC": [
+            "VCC"
+          ],
+          "U1.GND": [
+            "GND / 4"
+          ],
+          "S1.-": [
+            "-"
+          ],
+          "S2.3": [
+            "3 GND"
+          ],
+          "BZ1.GND": [
+            "GND"
+          ],
+          "LCD1.GND": [
+            "GND"
+          ],
+          "U1.A7": [
+            "A7 / 26"
+          ],
+          "S1.S": [
+            "S"
+          ],
+          "U1.A1": [
+            "A1 / 20"
+          ],
+          "S2.2": [
+            "2 VOUT"
+          ],
+          "U1.D5": [
+            "D5 / 8"
+          ],
+          "BZ1.SIG": [
+            "SIG"
+          ],
+          "U1.A4": [
+            "A4 SDA / 23"
+          ],
+          "LCD1.SDA": [
+            "SDA"
+          ],
+          "U1.A5": [
+            "A5 SCL / 24"
+          ],
+          "LCD1.SCL": [
+            "SCL"
+          ]
+        },
+        "strict_all_wires": false,
+        "visible_power_labels": 10
+      },
+      {
+        "id": "reset",
+        "kind": "explicit",
+        "status": 200,
+        "passed": true,
+        "parts": {
+          "U1": [
+            "arduino_nano_classic",
+            "USB powered"
+          ],
+          "S1": [
+            "water_level_analog",
+            ""
+          ],
+          "SW1": [
+            "pushbutton",
+            ""
+          ],
+          "R1": [
+            "resistor",
+            "1000 ohm"
+          ],
+          "D1": [
+            "led",
+            "Blue"
+          ]
+        },
+        "actual_nets": {
+          "5V": [
+            "S1.+",
+            "U1.5V"
+          ],
+          "GND": [
+            "D1.K",
+            "S1.-",
+            "SW1.2",
+            "U1.GND"
+          ],
+          "A2_S": [
+            "S1.S",
+            "U1.A2"
+          ],
+          "D7_BTN": [
+            "SW1.1",
+            "U1.D7"
+          ],
+          "D1_A": [
+            "D1.A",
+            "R1.2"
+          ],
+          "D11_LED": [
+            "R1.1",
+            "U1.D11"
+          ]
+        },
+        "nets": 6,
+        "geometry": {
+          "net_labels": 10,
+          "overlapping_net_label_pairs": 0,
+          "wire_length_svg_units": 618,
+          "strict_passed": 4,
+          "strict_failures": {
+            "5V": [
+              "label only"
+            ],
+            "GND": [
+              "label only"
+            ]
+          },
+          "undotted_crossings": 0
+        },
+        "electrical_errors": [],
+        "contacts": [],
+        "pin_label_failures": {},
+        "missing_open_pins": [],
+        "open_pin_contacts": [],
+        "missing_active_low_pins": [],
+        "visible_pin_labels": {
+          "U1.5V": [
+            "5V / 27"
+          ],
+          "S1.+": [
+            "+"
+          ],
+          "U1.GND": [
+            "GND / 4"
+          ],
+          "S1.-": [
+            "-"
+          ],
+          "SW1.2": [
+            "2"
+          ],
+          "D1.K": [
+            "K"
+          ],
+          "U1.A2": [
+            "A2 / 21"
+          ],
+          "S1.S": [
+            "S"
+          ],
+          "U1.D7": [
+            "D7 / 10"
+          ],
+          "SW1.1": [
+            "1"
+          ],
+          "U1.D11": [
+            "D11 / 14"
+          ],
+          "R1.1": [
+            "1"
+          ],
+          "R1.2": [
+            "2"
+          ],
+          "D1.A": [
+            "A"
+          ]
+        },
+        "strict_all_wires": false,
+        "visible_power_labels": 6
+      }
+    ]
+  }
+}

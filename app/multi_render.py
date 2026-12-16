@@ -159,6 +159,8 @@ def layout(design, compact_spacing=False):
                        if not design.nets or f'{c.ref}.{pin}' in nets_by_pin or pin in spec['required']]
             left = [pin for pin in visible if not pin.startswith('D')]
             right = [pin for pin in visible if pin.startswith('D')]
+        elif c.part=='hc_sr04' and 'arduino_nano_classic' in bypart:
+            left=['TRIG','ECHO']; right=['VCC','GND']
         elif c.part=='active_buzzer_5v':
             left=['SIG']; right=['VCC','GND']
         elif c.part=='at89c51_pdip40' and f'{c.ref}.12' in adc_ports:
@@ -380,7 +382,7 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                 parts.append(f'<text x="{x+w/2}" y="{y+69}" text-anchor="middle" style="fill:#e5f1ff;font-family:monospace">HD44780 parallel</text>')
             elif c.part in ART:
                 parts.append(artwork(c.part,x,y+23,w,1.55))
-                labels = {'arduino_nano_classic':'Arduino Nano classic','lcd1602_i2c_5v':'16×2 I²C LCD backpack',
+                labels = {'lm35dz':'LM35DZ · TO-92','arduino_nano_classic':'Arduino Nano classic','lcd1602_i2c_5v':'16×2 I²C LCD backpack',
                           'sparkfun_bme280_sen13676':'SparkFun BME280 JP2'}
                 text(x+w/2,y+22,labels.get(c.part,spec['name'][:28]),anchor='middle')
             elif kind in {'logic_package', 'analog_package'}:
@@ -418,7 +420,7 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
                 line(f'M {px} {py} H {edge}','wire')
             label=pin+(' '+LCD_LABELS[pin] if c.part=='lcd1602' else ' '+spec['pin_labels'][pin] if pin in spec.get('pin_labels', {}) else '')
             if not art:
-                if c.part=='arduino_nano_classic' and spec['pin_labels'][pin]==pin:
+                if c.part=='arduino_nano_classic' and (pin=='5V' or spec['pin_labels'][pin]==pin):
                     label=pin
                 if c.part=='arduino_nano_classic':
                     label += ' / '+spec['header_numbers'][pin]

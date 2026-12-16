@@ -4,7 +4,7 @@ import re
 from collections import Counter
 from app.multi_render import filter_port_placement, layout, render_design
 from app.route_guard import audit_routes
-from app.route_search import route_grid, route_parallel_led
+from app.route_search import route_grid, route_parallel_led, route_channels
 
 def route_names(svg):
     return {unescape(n) for n in re.findall(r'data-route-net="([^"]+)"',svg)}
@@ -16,7 +16,7 @@ NET_LABEL = re.compile(r'<text\b[^>]*data-label-net="([^"]+)"[^>]*>[^<]*</text>'
 LABEL_POSITION = re.compile(r'\bx="(-?[0-9.]+)" y="(-?[0-9.]+)"[^>]*text-anchor="(start|middle|end)"')
 
 
-def compact_net_labels(svg, continuous):
+def compact_net_labels(svg, continuous, prefer_end=False):
     """Keep one label per continuous net and prefer readable terminal positions."""
     complete=set(continuous)
     candidates={}
@@ -43,6 +43,10 @@ def compact_net_labels(svg, continuous):
                 return 0
             left,top,right,bottom=bounds
             return sum(left<r and right>l and top<b and bottom>t for l,t,r,b in used)
+        # Channel routes turn near the left endpoint. Prefer the longer
+        # straight approach from the right for their single signal label.
+        if prefer_end:
+            choices.sort(key=lambda c: 'text-anchor="end"' not in svg[c[0]:svg.find('>',c[0])])
         offset,box=min(choices,key=collisions)
         selected.add(offset)
         if box is not None:
@@ -68,14 +72,15 @@ def render_repaired(design,validation):
     best=None
     seen=set()
     attempts=0
-    repeated=route_parallel_led(design,validation) if len(nets)==len(design.nets) else None
+    channels = len(nets)!=len(design.nets)
+    repeated = route_channels(design,validation) if channels else route_parallel_led(design,validation)
     if repeated is not None:
         svg,boxes,size=repeated
         audit=audit_routes(svg)
         attempts+=1
-        if audit['passed'] and len(audit['continuous_nets'])==len(nets):
+        if audit['passed'] and not audit['undotted_crossings'] and len(audit['continuous_nets'])==len(nets):
             audit.update(attempts=attempts,removed_routes=[],initial_conflicts=0,scope=AUDIT_SCOPE)
-            return compact_net_labels(svg,audit['continuous_nets']),boxes,size,audit
+            return compact_net_labels(svg,audit['continuous_nets'],prefer_end=channels),boxes,size,audit
     net_by_pin={pin:net for net in nets for pin in net.pins}
     compact_filter=bool(filter_port_placement(design,net_by_pin))
     if compact_filter:

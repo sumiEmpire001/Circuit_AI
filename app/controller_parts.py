@@ -64,3 +64,19 @@ CONTROLLER_PARTS = {
     'rated_supply': module('External rated DC supply','source',{'+':'power_out','-':'ground'},('+','-')),
     'isolated_battery': module('Low-voltage battery','source',{'+':'passive','-':'passive'},('+','-')),
 }
+
+# Keyestudio KS0349 projects 19–22 and 24 use the marked S/+/- interface.
+# Map by terminal marking, never infer header orientation from an illustration.
+KIT_ANALOG = {
+    'ks0349_temperature':'analog temperature',
+    'ks0349_rotation':'analog rotation',
+    'ks0349_photocell':'photocell',
+    'ks0349_sound':'analog sound',
+    'ks0349_soil':'soil moisture',
+}
+for part_id, description in KIT_ANALOG.items():
+    CONTROLLER_PARTS[part_id] = powered(
+        'KS0349 '+description, {'S':'output'}, pin_power='+', pin_ground='-',
+        source='https://docs.keyestudio.com/projects/KS0349/en/latest/KS0349.html',
+    )
+    CONTROLLER_PARTS[part_id]['voltage'] = 5.0

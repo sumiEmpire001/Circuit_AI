@@ -32,6 +32,7 @@ def draft_local(prompt, previous_design=None):
     from app.constraint_parser import matches_constraint_prompt, parse_constraints
     from app.design_examples import EXAMPLES
     from app.image_reference import ADC_PROMPT, LCD_PROMPTS, POWER_SUPPLY_PROMPT
+    from app.nano_modules import parse_nano_modules
     from app.nano_alarm import parse_nano_water_alarm
     from app.passive_intents import parse_passive_intent
     from app.prompt_synthesis import parse_inventory_prompt
@@ -77,6 +78,8 @@ def draft_local(prompt, previous_design=None):
         return Design(title=f"{spec['name'][:96]} schematic symbol",
                       components=[dict(ref=ref, part=part)],
                       notes=['Symbol reference drawing. No circuit connections were requested.'])
+    if not matches_constraint_prompt(prompt) and 'wire the components as follows:' not in prompt.lower() and (design := parse_nano_modules(prompt)):
+        return design
     if design := parse_nano_water_alarm(prompt):
         return design
     if design := parse_wiring_brief(prompt):

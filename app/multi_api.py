@@ -131,7 +131,7 @@ def result_for(design,image_format='svg'):
     symbol_parts = {c.part:specification(c.part) for c in design.components if c.part in registry()}
     return dict(schema_version='2.0',design=data,validation=validation,image=image,symbol_parts=symbol_parts,
                 routing='Continuous wire routes where feasible; matching labels connect unrouted nets. Interior wire crossings connect only at junction dots.',
-                routing_audit=routing_audit, connection_table=connection_table(design) if design.presentation=='wiring' else [],
+                routing_audit=routing_audit, connection_table=connection_table(design),
                 calculations=calculate(design,validation),
                 routed_nets=routing_audit['continuous_nets'] if design.presentation=='wiring' else sorted(route_names(svg)),
                 unrouted_nets=routing_audit['terminal_connected_nets'] if design.presentation=='wiring' else sorted(set(n.name for n in design.nets)-route_names(svg)),

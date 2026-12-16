@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-16",
+  "cases": [
+    {
+      "id": "tank",
+      "kind": "functional",
+      "prompt": "Build a tank monitor using a USB powered classic Arduino Nano, analog water level sensor, HC-SR04, 16x2 I2C LCD and a 5V active-high buzzer module with driver. Show water level and distance and beep when full.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "water_level_analog",
+          ""
+        ],
+        "S2": [
+          "hc_sr04",
+          ""
+        ],
+        "LCD1": [
+          "lcd1602_i2c_5v",
+          ""
+        ],
+        "BZ1": [
+          "active_buzzer_5v",
+          "Active HIGH"
+        ]
+      },
+      "nets": {
+        "0": [
+          "U1.5V",
+          "S1.+",
+          "S2.VCC",
+          "LCD1.VCC",
+          "BZ1.VCC"
+        ],
+        "1": [
+          "U1.GND",
+          "S1.-",
+          "S2.GND",
+          "LCD1.GND",
+          "BZ1.GND"
+        ],
+        "2": [
+          "U1.A0",
+          "S1.S"
+        ],
+        "3": [
+          "U1.D2",
+          "S2.TRIG"
+        ],
+        "4": [
+          "U1.D3",
+          "S2.ECHO"
+        ],
+        "5": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "6": [
+          "U1.A5",
+          "LCD1.SCL"
+        ],
+        "7": [
+          "U1.D4",
+          "BZ1.SIG"
+        ]
+      }
+    },
+    {
+      "id": "heat",
+      "kind": "functional",
+      "prompt": "Use a classic 5V Nano with LM35DZ, red LED with a 330 ohm resistor and a 16×2 I²C LCD. Display temperature and light the LED when hot.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "lm35dz",
+          ""
+        ],
+        "D1": [
+          "led",
+          "Red"
+        ],
+        "R1": [
+          "resistor",
+          "330 ohm"
+        ],
+        "LCD1": [
+          "lcd1602_i2c_5v",
+          ""
+        ]
+      },
+      "nets": {
+        "0": [
+          "U1.5V",
+          "S1.1",
+          "LCD1.VCC"
+        ],
+        "1": [
+          "U1.GND",
+          "S1.3",
+          "D1.K",
+          "LCD1.GND"
+        ],
+        "2": [
+          "U1.A0",
+          "S1.2"
+        ],
+        "3": [
+          "U1.D2",
+          "R1.1"
+        ],
+        "4": [
+          "R1.2",
+          "D1.A"
+        ],
+        "5": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "6": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "parking",
+      "kind": "explicit",
+      "prompt": "Classic Arduino Nano via USB. Connect HC-SR04 TRIG to D9 and ECHO to D10, pushbutton on D2 to ground with internal pull-up, and D6 through 470 Ω to green LED anode, cathode to GND. Use 5V and common ground.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "hc_sr04",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ],
+        "R1": [
+          "resistor",
+          "470 ohm"
+        ],
+        "D1": [
+          "led",
+          "Green"
+        ]
+      },
+      "nets": {
+        "0": [
+          "U1.5V",
+          "S1.VCC"
+        ],
+        "1": [
+          "U1.GND",
+          "S1.GND",
+          "SW1.2",
+          "D1.K"
+        ],
+        "2": [
+          "U1.D9",
+          "S1.TRIG"
+        ],
+        "3": [
+          "U1.D10",
+          "S1.ECHO"
+        ],
+        "4": [
+          "U1.D2",
+          "SW1.1"
+        ],
+        "5": [
+          "U1.D6",
+          "R1.1"
+        ],
+        "6": [
+          "R1.2",
+          "D1.A"
+        ]
+      }
+    },
+    {
+      "id": "leak",
+      "kind": "explicit",
+      "prompt": "Wire a classic Nano to a KS0048 water sensor S on A7, LM35DZ Vout on A1, 5V active HIGH buzzer module with built-in driver SIG on D5 and 1602 I2C LCD on A4 SDA and A5 SCL. All modules share 5V and GND.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "water_level_analog",
+          ""
+        ],
+        "S2": [
+          "lm35dz",
+          ""
+        ],
+        "BZ1": [
+          "active_buzzer_5v",
+          "Active HIGH"
+        ],
+        "LCD1": [
+          "lcd1602_i2c_5v",
+          ""
+        ]
+      },
+      "nets": {
+        "0": [
+          "U1.5V",
+          "S1.+",
+          "S2.1",
+          "BZ1.VCC",
+          "LCD1.VCC"
+        ],
+        "1": [
+          "U1.GND",
+          "S1.-",
+          "S2.3",
+          "BZ1.GND",
+          "LCD1.GND"
+        ],
+        "2": [
+          "U1.A7",
+          "S1.S"
+        ],
+        "3": [
+          "U1.A1",
+          "S2.2"
+        ],
+        "4": [
+          "U1.D5",
+          "BZ1.SIG"
+        ],
+        "5": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "6": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "reset",
+      "kind": "explicit",
+      "prompt": "Arduino Nano classic, analog water sensor to A2, normally open button between D7 and GND using INPUT_PULLUP, blue LED on D11 via 1k resistor to ground. USB power.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "water_level_analog",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ],
+        "D1": [
+          "led",
+          "Blue"
+        ],
+        "R1": [
+          "resistor",
+          "1000 ohm"
+        ]
+      },
+      "nets": {
+        "0": [
+          "U1.5V",
+          "S1.+"
+        ],
+        "1": [
+          "U1.GND",
+          "S1.-",
+          "SW1.2",
+          "D1.K"
+        ],
+        "2": [
+          "U1.A2",
+          "S1.S"
+        ],
+        "3": [
+          "U1.D7",
+          "SW1.1"
+        ],
+        "4": [
+          "U1.D11",
+          "R1.1"
+        ],
+        "5": [
+          "R1.2",
+          "D1.A"
+        ]
+      }
+    }
+  ]
+}
