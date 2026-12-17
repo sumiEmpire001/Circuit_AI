@@ -1,0 +1,1500 @@
+{
+ "baseline": {
+  "fixture_sha256": "9fba23e020188590cd4e0769cb80dcead5df38194d49dda3eeca358f9539561c",
+  "passed": 2,
+  "results": [
+   {
+    "id": "speech_1",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ccan you show me how warm the room gets using lm35dz ks0061 ks0349\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_2",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ci want to track how damp my garden soil is with a ks0349 soil moi\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_3",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ctell me how loud my office gets i have an ks0349 analog sound lm3\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_4",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ccould you check how far away the wall is with an hc-sr04 ks0061 k\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_5",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ci would like to see how bright the garage is using ks0349 photoce\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_6",
+    "kind": "explicit",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201chelp me detect water in the basement parts ks0048 on a3 button on\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "speech_7",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "lm35dz",
+      ""
+     ],
+     "S2": [
+      "ks0349_soil",
+      ""
+     ],
+     "S3": [
+      "ks0349_rotation",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "S1.1",
+      "S2.+",
+      "S3.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "S1.3",
+      "S2.-",
+      "S3.-",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A2_TEMP": [
+      "S1.2",
+      "U1.A2"
+     ],
+     "A0_S": [
+      "S2.S",
+      "U1.A0"
+     ],
+     "A3_S": [
+      "S3.S",
+      "U1.A3"
+     ],
+     "D11_BTN": [
+      "SW1.1",
+      "U1.D11"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 13,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 887,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.1": [
+      "1 VS"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "S3.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.3": [
+      "3 GND"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "S3.-": [
+      "-"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "U1.A2": [
+      "A2"
+     ],
+     "S1.2": [
+      "2 VOUT"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.A3": [
+      "A3"
+     ],
+     "S3.S": [
+      "S"
+     ],
+     "U1.D11": [
+      "D11"
+     ],
+     "SW1.1": [
+      "1"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_8",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "arduino_nano_classic",
+      "USB powered"
+     ],
+     "S1": [
+      "hc_sr04",
+      ""
+     ],
+     "S2": [
+      "ks0349_sound",
+      ""
+     ],
+     "S3": [
+      "water_level_analog",
+      ""
+     ],
+     "BZ1": [
+      "ks0349_buzzer",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "BZ1.+",
+      "S1.VCC",
+      "S2.+",
+      "S3.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "BZ1.-",
+      "S1.GND",
+      "S2.-",
+      "S3.-",
+      "U1.GND"
+     ],
+     "D4_TRIG": [
+      "S1.TRIG",
+      "U1.D4"
+     ],
+     "D9_ECHO": [
+      "S1.ECHO",
+      "U1.D9"
+     ],
+     "A6_S": [
+      "S2.S",
+      "U1.A6"
+     ],
+     "A2_S": [
+      "S3.S",
+      "U1.A2"
+     ],
+     "D8_S": [
+      "BZ1.S",
+      "U1.D8"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 15,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 996,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V / 27"
+     ],
+     "S1.VCC": [
+      "VCC / 1"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "S3.+": [
+      "+"
+     ],
+     "BZ1.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND / 4"
+     ],
+     "S1.GND": [
+      "GND / 4"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "S3.-": [
+      "-"
+     ],
+     "BZ1.-": [
+      "-"
+     ],
+     "U1.D4": [
+      "D4 / 7"
+     ],
+     "S1.TRIG": [
+      "TRIG / 2"
+     ],
+     "U1.D9": [
+      "D9 / 12"
+     ],
+     "S1.ECHO": [
+      "ECHO / 3"
+     ],
+     "U1.A6": [
+      "A6 / 25"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.A2": [
+      "A2 / 21"
+     ],
+     "S3.S": [
+      "S"
+     ],
+     "U1.D8": [
+      "D8 / 11"
+     ],
+     "BZ1.S": [
+      "S"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 10
+   }
+  ]
+ },
+ "rerun": {
+  "fixture_sha256": "9fba23e020188590cd4e0769cb80dcead5df38194d49dda3eeca358f9539561c",
+  "passed": 8,
+  "results": [
+   {
+    "id": "speech_1",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "lm35dz",
+      ""
+     ],
+     "LCD1": [
+      "ks0061",
+      ""
+     ],
+     "BZ1": [
+      "ks0349_buzzer",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "BZ1.+",
+      "LCD1.VCC",
+      "S1.1",
+      "U1.5V"
+     ],
+     "GND": [
+      "BZ1.-",
+      "LCD1.GND",
+      "S1.3",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A0_TEMP": [
+      "S1.2",
+      "U1.A0"
+     ],
+     "A4_SDA": [
+      "LCD1.SDA",
+      "U1.A4"
+     ],
+     "A5_SCL": [
+      "LCD1.SCL",
+      "U1.A5"
+     ],
+     "D2_S": [
+      "BZ1.S",
+      "U1.D2"
+     ],
+     "D3_BTN": [
+      "SW1.1",
+      "U1.D3"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 14,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 993,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.1": [
+      "1 VS"
+     ],
+     "LCD1.VCC": [
+      "VCC"
+     ],
+     "BZ1.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.3": [
+      "3 GND"
+     ],
+     "LCD1.GND": [
+      "GND"
+     ],
+     "BZ1.-": [
+      "-"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "S1.2": [
+      "2 VOUT"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "BZ1.S": [
+      "S"
+     ],
+     "U1.D3": [
+      "D3"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.A4": [
+      "A4 SDA"
+     ],
+     "LCD1.SDA": [
+      "SDA"
+     ],
+     "U1.A5": [
+      "A5 SCL"
+     ],
+     "LCD1.SCL": [
+      "SCL"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_2",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "arduino_nano_classic",
+      "USB powered"
+     ],
+     "S1": [
+      "ks0349_soil",
+      ""
+     ],
+     "LCD1": [
+      "ks0061",
+      ""
+     ],
+     "S2": [
+      "ks0349_rotation",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "LCD1.VCC",
+      "S1.+",
+      "S2.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "LCD1.GND",
+      "S1.-",
+      "S2.-",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A0_S": [
+      "S1.S",
+      "U1.A0"
+     ],
+     "A4_SDA": [
+      "LCD1.SDA",
+      "U1.A4"
+     ],
+     "A5_SCL": [
+      "LCD1.SCL",
+      "U1.A5"
+     ],
+     "A1_S": [
+      "S2.S",
+      "U1.A1"
+     ],
+     "D2_BTN": [
+      "SW1.1",
+      "U1.D2"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 14,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1139,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V / 27"
+     ],
+     "S1.+": [
+      "+"
+     ],
+     "LCD1.VCC": [
+      "VCC"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND / 4"
+     ],
+     "S1.-": [
+      "-"
+     ],
+     "LCD1.GND": [
+      "GND"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "U1.A0": [
+      "A0 / 19"
+     ],
+     "S1.S": [
+      "S"
+     ],
+     "U1.A1": [
+      "A1 / 20"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.D2": [
+      "D2 / 5"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.A4": [
+      "A4 SDA / 23"
+     ],
+     "LCD1.SDA": [
+      "SDA"
+     ],
+     "U1.A5": [
+      "A5 SCL / 24"
+     ],
+     "LCD1.SCL": [
+      "SCL"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_3",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "ks0349_sound",
+      ""
+     ],
+     "S2": [
+      "lm35dt",
+      ""
+     ],
+     "LCD1": [
+      "ks0061",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "LCD1.VCC",
+      "S1.+",
+      "S2.1",
+      "U1.5V"
+     ],
+     "GND": [
+      "LCD1.GND",
+      "S1.-",
+      "S2.2",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A0_S": [
+      "S1.S",
+      "U1.A0"
+     ],
+     "A1_TEMP": [
+      "S2.3",
+      "U1.A1"
+     ],
+     "A4_SDA": [
+      "LCD1.SDA",
+      "U1.A4"
+     ],
+     "A5_SCL": [
+      "LCD1.SCL",
+      "U1.A5"
+     ],
+     "D2_BTN": [
+      "SW1.1",
+      "U1.D2"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 14,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1139,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.+": [
+      "+"
+     ],
+     "S2.1": [
+      "1 VS"
+     ],
+     "LCD1.VCC": [
+      "VCC"
+     ],
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.-": [
+      "-"
+     ],
+     "S2.2": [
+      "2 GND"
+     ],
+     "LCD1.GND": [
+      "GND"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "S1.S": [
+      "S"
+     ],
+     "U1.A1": [
+      "A1"
+     ],
+     "S2.3": [
+      "3 VOUT"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.A4": [
+      "A4 SDA"
+     ],
+     "LCD1.SDA": [
+      "SDA"
+     ],
+     "U1.A5": [
+      "A5 SCL"
+     ],
+     "LCD1.SCL": [
+      "SCL"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_4",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "arduino_nano_classic",
+      "USB powered"
+     ],
+     "S1": [
+      "hc_sr04",
+      ""
+     ],
+     "LCD1": [
+      "ks0061",
+      ""
+     ],
+     "BZ1": [
+      "ks0349_buzzer",
+      ""
+     ],
+     "S2": [
+      "ks0349_photocell",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "BZ1.+",
+      "LCD1.VCC",
+      "S1.VCC",
+      "S2.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "BZ1.-",
+      "LCD1.GND",
+      "S1.GND",
+      "S2.-",
+      "U1.GND"
+     ],
+     "D2_TRIG": [
+      "S1.TRIG",
+      "U1.D2"
+     ],
+     "D3_ECHO": [
+      "S1.ECHO",
+      "U1.D3"
+     ],
+     "A4_SDA": [
+      "LCD1.SDA",
+      "U1.A4"
+     ],
+     "A5_SCL": [
+      "LCD1.SCL",
+      "U1.A5"
+     ],
+     "D4_S": [
+      "BZ1.S",
+      "U1.D4"
+     ],
+     "A0_S": [
+      "S2.S",
+      "U1.A0"
+     ]
+    },
+    "nets": 8,
+    "geometry": {
+     "net_labels": 16,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1167,
+     "strict_passed": 6,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V / 27"
+     ],
+     "S1.VCC": [
+      "VCC / 1"
+     ],
+     "LCD1.VCC": [
+      "VCC"
+     ],
+     "BZ1.+": [
+      "+"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND / 4"
+     ],
+     "S1.GND": [
+      "GND / 4"
+     ],
+     "LCD1.GND": [
+      "GND"
+     ],
+     "BZ1.-": [
+      "-"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "U1.D2": [
+      "D2 / 5"
+     ],
+     "S1.TRIG": [
+      "TRIG / 2"
+     ],
+     "U1.D3": [
+      "D3 / 6"
+     ],
+     "S1.ECHO": [
+      "ECHO / 3"
+     ],
+     "U1.D4": [
+      "D4 / 7"
+     ],
+     "BZ1.S": [
+      "S"
+     ],
+     "U1.A0": [
+      "A0 / 19"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.A4": [
+      "A4 SDA / 23"
+     ],
+     "LCD1.SDA": [
+      "SDA"
+     ],
+     "U1.A5": [
+      "A5 SCL / 24"
+     ],
+     "LCD1.SCL": [
+      "SCL"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 10
+   },
+   {
+    "id": "speech_5",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "ks0349_photocell",
+      ""
+     ],
+     "LCD1": [
+      "ks0061",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Green"
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "LCD1.VCC",
+      "S1.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "D1.K",
+      "LCD1.GND",
+      "S1.-",
+      "U1.GND"
+     ],
+     "A0_S": [
+      "S1.S",
+      "U1.A0"
+     ],
+     "A4_SDA": [
+      "LCD1.SDA",
+      "U1.A4"
+     ],
+     "A5_SCL": [
+      "LCD1.SCL",
+      "U1.A5"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "D2_LED": [
+      "R1.1",
+      "U1.D2"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 12,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 785,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.+": [
+      "+"
+     ],
+     "LCD1.VCC": [
+      "VCC"
+     ],
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.-": [
+      "-"
+     ],
+     "LCD1.GND": [
+      "GND"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "S1.S": [
+      "S"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ],
+     "U1.A4": [
+      "A4 SDA"
+     ],
+     "LCD1.SDA": [
+      "SDA"
+     ],
+     "U1.A5": [
+      "A5 SCL"
+     ],
+     "LCD1.SCL": [
+      "SCL"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 7
+   },
+   {
+    "id": "speech_6",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "arduino_nano_classic",
+      "USB powered"
+     ],
+     "S1": [
+      "water_level_analog",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ],
+     "BZ1": [
+      "ks0349_buzzer",
+      ""
+     ],
+     "S2": [
+      "lm35dt",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "BZ1.+",
+      "S1.+",
+      "S2.1",
+      "U1.5V"
+     ],
+     "GND": [
+      "BZ1.-",
+      "S1.-",
+      "S2.2",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A3_S": [
+      "S1.S",
+      "U1.A3"
+     ],
+     "D6_BTN": [
+      "SW1.1",
+      "U1.D6"
+     ],
+     "D10_S": [
+      "BZ1.S",
+      "U1.D10"
+     ],
+     "A7_TEMP": [
+      "S2.3",
+      "U1.A7"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 13,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 822,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V / 27"
+     ],
+     "S1.+": [
+      "+"
+     ],
+     "BZ1.+": [
+      "+"
+     ],
+     "S2.1": [
+      "1 VS"
+     ],
+     "U1.GND": [
+      "GND / 4"
+     ],
+     "S1.-": [
+      "-"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "BZ1.-": [
+      "-"
+     ],
+     "S2.2": [
+      "2 GND"
+     ],
+     "U1.A3": [
+      "A3 / 22"
+     ],
+     "S1.S": [
+      "S"
+     ],
+     "U1.D6": [
+      "D6 / 9"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.D10": [
+      "D10 / 13"
+     ],
+     "BZ1.S": [
+      "S"
+     ],
+     "U1.A7": [
+      "A7 / 26"
+     ],
+     "S2.3": [
+      "3 VOUT"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_7",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "lm35dz",
+      ""
+     ],
+     "S2": [
+      "ks0349_soil",
+      ""
+     ],
+     "S3": [
+      "ks0349_rotation",
+      ""
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "S1.1",
+      "S2.+",
+      "S3.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "S1.3",
+      "S2.-",
+      "S3.-",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "A2_TEMP": [
+      "S1.2",
+      "U1.A2"
+     ],
+     "A0_S": [
+      "S2.S",
+      "U1.A0"
+     ],
+     "A3_S": [
+      "S3.S",
+      "U1.A3"
+     ],
+     "D11_BTN": [
+      "SW1.1",
+      "U1.D11"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 13,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 887,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.1": [
+      "1 VS"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "S3.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.3": [
+      "3 GND"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "S3.-": [
+      "-"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "U1.A2": [
+      "A2"
+     ],
+     "S1.2": [
+      "2 VOUT"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.A3": [
+      "A3"
+     ],
+     "S3.S": [
+      "S"
+     ],
+     "U1.D11": [
+      "D11"
+     ],
+     "SW1.1": [
+      "1"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 9
+   },
+   {
+    "id": "speech_8",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "arduino_nano_classic",
+      "USB powered"
+     ],
+     "S1": [
+      "hc_sr04",
+      ""
+     ],
+     "S2": [
+      "ks0349_sound",
+      ""
+     ],
+     "S3": [
+      "water_level_analog",
+      ""
+     ],
+     "BZ1": [
+      "ks0349_buzzer",
+      ""
+     ]
+    },
+    "actual_nets": {
+     "5V": [
+      "BZ1.+",
+      "S1.VCC",
+      "S2.+",
+      "S3.+",
+      "U1.5V"
+     ],
+     "GND": [
+      "BZ1.-",
+      "S1.GND",
+      "S2.-",
+      "S3.-",
+      "U1.GND"
+     ],
+     "D4_TRIG": [
+      "S1.TRIG",
+      "U1.D4"
+     ],
+     "D9_ECHO": [
+      "S1.ECHO",
+      "U1.D9"
+     ],
+     "A6_S": [
+      "S2.S",
+      "U1.A6"
+     ],
+     "A2_S": [
+      "S3.S",
+      "U1.A2"
+     ],
+     "D8_S": [
+      "BZ1.S",
+      "U1.D8"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 15,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 996,
+     "strict_passed": 5,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.5V": [
+      "5V / 27"
+     ],
+     "S1.VCC": [
+      "VCC / 1"
+     ],
+     "S2.+": [
+      "+"
+     ],
+     "S3.+": [
+      "+"
+     ],
+     "BZ1.+": [
+      "+"
+     ],
+     "U1.GND": [
+      "GND / 4"
+     ],
+     "S1.GND": [
+      "GND / 4"
+     ],
+     "S2.-": [
+      "-"
+     ],
+     "S3.-": [
+      "-"
+     ],
+     "BZ1.-": [
+      "-"
+     ],
+     "U1.D4": [
+      "D4 / 7"
+     ],
+     "S1.TRIG": [
+      "TRIG / 2"
+     ],
+     "U1.D9": [
+      "D9 / 12"
+     ],
+     "S1.ECHO": [
+      "ECHO / 3"
+     ],
+     "U1.A6": [
+      "A6 / 25"
+     ],
+     "S2.S": [
+      "S"
+     ],
+     "U1.A2": [
+      "A2 / 21"
+     ],
+     "S3.S": [
+      "S"
+     ],
+     "U1.D8": [
+      "D8 / 11"
+     ],
+     "BZ1.S": [
+      "S"
+     ]
+    },
+    "strict_all_wires": false,
+    "visible_power_labels": 10
+   }
+  ]
+ }
+}

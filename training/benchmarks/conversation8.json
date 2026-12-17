@@ -1,0 +1,496 @@
+{
+  "cases": [
+    {
+      "id": "speech_1",
+      "kind": "functional",
+      "prompt": "Can you show me how warm the room gets using Arduino Uno R3, LM35DZ, KS0061, KS0349 active buzzer and a button?",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "lm35dz",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.1",
+          "LCD1.VCC",
+          "BZ1.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.3",
+          "LCD1.GND",
+          "BZ1.-",
+          "SW1.2"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.2"
+        ],
+        "D2": [
+          "U1.D2",
+          "BZ1.S"
+        ],
+        "D3": [
+          "U1.D3",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "speech_2",
+      "kind": "functional",
+      "prompt": "I want to track how damp my garden soil is with a classic Nano, KS0349 soil moisture, KS0061, KS0349 analog rotation and pushbutton.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_soil",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "S2": [
+          "ks0349_rotation",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "LCD1.VCC",
+          "S2.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "LCD1.GND",
+          "S2.-",
+          "SW1.2"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.S"
+        ],
+        "A1": [
+          "U1.A1",
+          "S2.S"
+        ],
+        "D2": [
+          "U1.D2",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "speech_3",
+      "kind": "functional",
+      "prompt": "Tell me how loud my office gets. I have an Arduino Uno R3, KS0349 analog sound, LM35DT, KS0061 and a button.",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_sound",
+          ""
+        ],
+        "S2": [
+          "lm35dt",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "S2.1",
+          "LCD1.VCC"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "S2.2",
+          "LCD1.GND",
+          "SW1.2"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.S"
+        ],
+        "A1": [
+          "U1.A1",
+          "S2.3"
+        ],
+        "D2": [
+          "U1.D2",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "speech_4",
+      "kind": "functional",
+      "prompt": "Could you check how far away the wall is with an Arduino Nano, HC-SR04, KS0061, KS0349 active buzzer and KS0349 photocell?",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "hc_sr04",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ],
+        "S2": [
+          "ks0349_photocell",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.VCC",
+          "LCD1.VCC",
+          "BZ1.+",
+          "S2.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.GND",
+          "LCD1.GND",
+          "BZ1.-",
+          "S2.-"
+        ],
+        "D2": [
+          "U1.D2",
+          "S1.TRIG"
+        ],
+        "D3": [
+          "U1.D3",
+          "S1.ECHO"
+        ],
+        "D4": [
+          "U1.D4",
+          "BZ1.S"
+        ],
+        "A0": [
+          "U1.A0",
+          "S2.S"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "speech_5",
+      "kind": "functional",
+      "prompt": "I would like to see how bright the garage is using Arduino Uno R3, KS0349 photocell, KS0061, green LED and 470 ohm resistor.",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_photocell",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "D1": [
+          "led",
+          "Green"
+        ],
+        "R1": [
+          "resistor",
+          "470 ohm"
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "LCD1.VCC"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "LCD1.GND",
+          "D1.K"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.S"
+        ],
+        "D2": [
+          "U1.D2",
+          "R1.1"
+        ],
+        "R1.2": [
+          "R1.2",
+          "D1.A"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "speech_6",
+      "kind": "explicit",
+      "prompt": "Help me detect water in the basement. Parts: Arduino Nano, KS0048 on A3, button on D6, KS0349 active buzzer on D10 and LM35DT on A7.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "water_level_analog",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ],
+        "S2": [
+          "lm35dt",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "BZ1.+",
+          "S2.1"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "SW1.2",
+          "BZ1.-",
+          "S2.2"
+        ],
+        "A3": [
+          "U1.A3",
+          "S1.S"
+        ],
+        "D6": [
+          "U1.D6",
+          "SW1.1"
+        ],
+        "D10": [
+          "U1.D10",
+          "BZ1.S"
+        ],
+        "A7": [
+          "U1.A7",
+          "S2.3"
+        ]
+      }
+    },
+    {
+      "id": "speech_7",
+      "kind": "explicit",
+      "prompt": "Wire Arduino Uno R3 to LM35DZ on A2, KS0349 soil moisture on A0, KS0349 analog rotation on A3 and button on D11.",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "lm35dz",
+          ""
+        ],
+        "S2": [
+          "ks0349_soil",
+          ""
+        ],
+        "S3": [
+          "ks0349_rotation",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.1",
+          "S2.+",
+          "S3.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.3",
+          "S2.-",
+          "S3.-",
+          "SW1.2"
+        ],
+        "A2": [
+          "U1.A2",
+          "S1.2"
+        ],
+        "A0": [
+          "U1.A0",
+          "S2.S"
+        ],
+        "A3": [
+          "U1.A3",
+          "S3.S"
+        ],
+        "D11": [
+          "U1.D11",
+          "SW1.1"
+        ]
+      }
+    },
+    {
+      "id": "speech_8",
+      "kind": "explicit",
+      "prompt": "Classic Nano via USB. HC-SR04 TRIG D4 ECHO D9, KS0349 analog sound to A6, KS0048 to A2 and KS0349 active buzzer to D8.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "hc_sr04",
+          ""
+        ],
+        "S2": [
+          "ks0349_sound",
+          ""
+        ],
+        "S3": [
+          "water_level_analog",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.VCC",
+          "S2.+",
+          "S3.+",
+          "BZ1.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.GND",
+          "S2.-",
+          "S3.-",
+          "BZ1.-"
+        ],
+        "D4": [
+          "U1.D4",
+          "S1.TRIG"
+        ],
+        "D9": [
+          "U1.D9",
+          "S1.ECHO"
+        ],
+        "A6": [
+          "U1.A6",
+          "S2.S"
+        ],
+        "A2": [
+          "U1.A2",
+          "S3.S"
+        ],
+        "D8": [
+          "U1.D8",
+          "BZ1.S"
+        ]
+      }
+    }
+  ]
+}

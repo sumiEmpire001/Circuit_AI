@@ -279,7 +279,7 @@ def compile_graph(branches,task,uno=False):
                         for name,ps in {**rails,**signals}.items()])
 
 
-def parse_nano_modules(prompt):
+def parse_nano_modules(prompt, *, infer=True):
     text = prompt.lower().replace('²','2').replace('×','x').replace('ω',' ohm').replace('→','->')
     uno = bool(UNO.search(text))
     if uno and not re.search(r'\b(?:ks\d+|lm35d[zt]|hc[ -]?sr04|analog water|water level|i2c lcd|1602 i2c)\b',text):
@@ -314,5 +314,19 @@ def parse_nano_modules(prompt):
     text = re.sub(r'\b(?:signal )?(?:goes to|connects to)\b','to',text)
     text = re.sub(r'\bsignal (?:on|to)\b','to',text)
     text = re.sub(r'\bled and (?:a )?(?=\d+ *(?:k?ohm|k))','led via ',text)
-    branches,task = read_branches(' '.join(text.split()))
+    try:
+        branches,task = read_branches(' '.join(text.split()))
+    except ValueError:
+        from app.sensor_intent import interpret
+        inferred = interpret(prompt) if infer else None
+        if not inferred:
+            raise
+        canonical, inventory, original = inferred
+        # Reparse the full inventory exactly once, including the board,
+        # then apply the same sensor, LCD and pin checks as literal requests.
+        design = parse_nano_modules(canonical+' using '+inventory, infer=False)
+        if design is None:
+            raise
+        design.notes.append(f'Interpreted “{original}” as “{canonical}”. Check this goal before use.')
+        return design
     return compile_graph(branches,task,uno)
