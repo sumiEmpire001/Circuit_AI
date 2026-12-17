@@ -1,0 +1,2710 @@
+{
+ "previous": "f17f690",
+ "before": {
+  "fixture_sha256": "6c2027569e8c2f7f628b2f983248908c66451e968167f3067891936bb7660b1e",
+  "passed": 0,
+  "results": [
+   {
+    "id": "accessible-doorbell_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "accessible-doorbell_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "coldchain-recorder_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "coldchain-recorder_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "energy-pulse-monitor_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "energy-pulse-monitor_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "greenhouse-controller_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "greenhouse-controller_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "irrigation-scheduler_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "irrigation-scheduler_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "sensorfleet_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "sensorfleet_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "water-level-watch_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Check the part or connection near \u201ccould you sketch my ultrasonic water level watch with the pump in\u201d. Give the exact 5 V module and signal pin. LEDs need a series resistor. For other connections use component and net lines."
+   },
+   {
+    "id": "water-level-watch_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "workshop-air-watch_uno",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "workshop-air-watch_esp",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "irrigation-scheduler_uno_five",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "irrigation-scheduler_esp_five",
+    "kind": "explicit",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "coldchain-recorder_esp_five",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "sensorfleet_uno_five",
+    "kind": "explicit",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   },
+   {
+    "id": "workshop-air-watch_uno_five",
+    "kind": "functional",
+    "status": 422,
+    "passed": false,
+    "problem": "Request needs clarification. Name the components, supply voltage, and what should connect or be controlled. Use the pin-level format for exact wiring."
+   }
+  ]
+ },
+ "after": {
+  "fixture_sha256": "6c2027569e8c2f7f628b2f983248908c66451e968167f3067891936bb7660b1e",
+  "passed": 21,
+  "results": [
+   {
+    "id": "accessible-doorbell_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Visual"
+     ],
+     "R2": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D2": [
+      "led",
+      "Haptic"
+     ],
+     "R3": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D3": [
+      "led",
+      "Audio"
+     ]
+    },
+    "actual_nets": {
+     "BUTTON_PIN": [
+      "SW1.1",
+      "U1.D2"
+     ],
+     "VISUAL_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "HAPTIC_LED": [
+      "R2.1",
+      "U1.D9"
+     ],
+     "D2_A": [
+      "D2.A",
+      "R2.2"
+     ],
+     "AUDIO_LED": [
+      "R3.1",
+      "U1.D10"
+     ],
+     "D3_A": [
+      "D3.A",
+      "R3.2"
+     ],
+     "GND": [
+      "D1.K",
+      "D2.K",
+      "D3.K",
+      "SW1.2",
+      "U1.GND"
+     ]
+    },
+    "nets": 8,
+    "geometry": {
+     "net_labels": 12,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1656,
+     "strict_passed": 7,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "D2.K": [
+      "K"
+     ],
+     "D3.K": [
+      "K"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ],
+     "U1.D9": [
+      "D9"
+     ],
+     "R2.1": [
+      "1"
+     ],
+     "R2.2": [
+      "2"
+     ],
+     "D2.A": [
+      "A"
+     ],
+     "U1.D10": [
+      "D10"
+     ],
+     "R3.1": [
+      "1"
+     ],
+     "R3.2": [
+      "2"
+     ],
+     "D3.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "accessible-doorbell_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Visual"
+     ],
+     "R2": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D2": [
+      "led",
+      "Haptic"
+     ],
+     "R3": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D3": [
+      "led",
+      "Audio"
+     ]
+    },
+    "actual_nets": {
+     "BUTTON_PIN": [
+      "SW1.1",
+      "U1.J2_11"
+     ],
+     "VISUAL_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "HAPTIC_LED": [
+      "R2.1",
+      "U1.J3_8"
+     ],
+     "D2_A": [
+      "D2.A",
+      "R2.2"
+     ],
+     "AUDIO_LED": [
+      "R3.1",
+      "U1.J3_6"
+     ],
+     "D3_A": [
+      "D3.A",
+      "R3.2"
+     ],
+     "GND": [
+      "D1.K",
+      "D2.K",
+      "D3.K",
+      "SW1.2",
+      "U1.J2_14"
+     ]
+    },
+    "nets": 8,
+    "geometry": {
+     "net_labels": 12,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1473,
+     "strict_passed": 7,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "D2.K": [
+      "K"
+     ],
+     "D3.K": [
+      "K"
+     ],
+     "U1.J2_11": [
+      "J2.11 GPIO27"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ],
+     "U1.J3_8": [
+      "J3.8 GPIO19"
+     ],
+     "R2.1": [
+      "1"
+     ],
+     "R2.2": [
+      "2"
+     ],
+     "D2.A": [
+      "A"
+     ],
+     "U1.J3_6": [
+      "J3.6 GPIO21"
+     ],
+     "R3.1": [
+      "1"
+     ],
+     "R3.2": [
+      "2"
+     ],
+     "D3.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "coldchain-recorder_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alarm"
+     ]
+    },
+    "actual_nets": {
+     "TEMP_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "ALARM_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 374,
+     "strict_passed": 3,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "coldchain-recorder_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alarm"
+     ]
+    },
+    "actual_nets": {
+     "TEMP_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "ALARM_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 594,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "energy-pulse-monitor_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Activity"
+     ]
+    },
+    "actual_nets": {
+     "PULSE_PIN": [
+      "SW1.1",
+      "U1.D2"
+     ],
+     "ACTIVITY_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "SW1.2",
+      "U1.GND"
+     ]
+    },
+    "nets": 4,
+    "geometry": {
+     "net_labels": 6,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 505,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 3
+   },
+   {
+    "id": "energy-pulse-monitor_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "SW1": [
+      "pushbutton",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Activity"
+     ]
+    },
+    "actual_nets": {
+     "PULSE_PIN": [
+      "SW1.1",
+      "U1.J2_11"
+     ],
+     "ACTIVITY_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "SW1.2",
+      "U1.J2_14"
+     ]
+    },
+    "nets": 4,
+    "geometry": {
+     "net_labels": 6,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 958,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_11": [
+      "J2.11 GPIO27"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 3
+   },
+   {
+    "id": "greenhouse-controller_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "RV2": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Fan"
+     ],
+     "R2": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D2": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "TEMPERATURE_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "MOISTURE_POT": [
+      "RV2.W",
+      "U1.A1"
+     ],
+     "FAN_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "PUMP_LED": [
+      "R2.1",
+      "U1.D9"
+     ],
+     "D2_A": [
+      "D2.A",
+      "R2.2"
+     ],
+     "GND": [
+      "D1.K",
+      "D2.K",
+      "RV1.2",
+      "RV2.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "RV2.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 8,
+    "geometry": {
+     "net_labels": 14,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1010,
+     "strict_passed": 6,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "RV2.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "D2.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.A1": [
+      "A1"
+     ],
+     "RV2.W": [
+      "W"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "RV2.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ],
+     "U1.D9": [
+      "D9"
+     ],
+     "R2.1": [
+      "1"
+     ],
+     "R2.2": [
+      "2"
+     ],
+     "D2.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 8
+   },
+   {
+    "id": "greenhouse-controller_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "RV2": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Fan"
+     ],
+     "R2": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D2": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "TEMPERATURE_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "MOISTURE_POT": [
+      "RV2.W",
+      "U1.J2_6"
+     ],
+     "FAN_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "PUMP_LED": [
+      "R2.1",
+      "U1.J3_8"
+     ],
+     "D2_A": [
+      "D2.A",
+      "R2.2"
+     ],
+     "GND": [
+      "D1.K",
+      "D2.K",
+      "RV1.2",
+      "RV2.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "RV2.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 8,
+    "geometry": {
+     "net_labels": 14,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1022,
+     "strict_passed": 6,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "RV2.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "D2.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J2_6": [
+      "J2.6 GPIO35"
+     ],
+     "RV2.W": [
+      "W"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "RV2.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ],
+     "U1.J3_8": [
+      "J3.8 GPIO19"
+     ],
+     "R2.1": [
+      "1"
+     ],
+     "R2.2": [
+      "2"
+     ],
+     "D2.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 8
+   },
+   {
+    "id": "irrigation-scheduler_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "SW1": [
+      "switch",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "MOISTURE_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "TANK_SWITCH": [
+      "SW1.1",
+      "U1.D7"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 10,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 676,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.D7": [
+      "D7"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "irrigation-scheduler_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "SW1": [
+      "switch",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "MOISTURE_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "TANK_SWITCH": [
+      "SW1.1",
+      "U1.J3_13"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "SW1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 10,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 737,
+     "strict_passed": 4,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J3_13": [
+      "J3.13 GPIO4"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "sensorfleet_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alert"
+     ]
+    },
+    "actual_nets": {
+     "SENSOR_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "ALERT_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 374,
+     "strict_passed": 3,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "sensorfleet_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alert"
+     ]
+    },
+    "actual_nets": {
+     "SENSOR_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "ALERT_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 594,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "water-level-watch_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "S1": [
+      "hc_sr04",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "TRIG": [
+      "S1.TRIG",
+      "U1.D2"
+     ],
+     "ECHO": [
+      "S1.ECHO",
+      "U1.D3"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "S1.GND",
+      "U1.GND"
+     ],
+     "5V": [
+      "S1.VCC",
+      "U1.5V"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 9,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 632,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "S1.GND": [
+      "GND / 4"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.D2": [
+      "D2"
+     ],
+     "S1.TRIG": [
+      "TRIG / 2"
+     ],
+     "U1.D3": [
+      "D3"
+     ],
+     "S1.ECHO": [
+      "ECHO / 3"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "S1.VCC": [
+      "VCC / 1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "water-level-watch_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "S1": [
+      "hc_sr04",
+      ""
+     ],
+     "V1": [
+      "dc_source",
+      "5 V"
+     ],
+     "R4": [
+      "resistor",
+      "2.2 kohm"
+     ],
+     "R5": [
+      "resistor",
+      "3.3 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "TRIG": [
+      "S1.TRIG",
+      "U1.J2_10"
+     ],
+     "EXT5V": [
+      "S1.VCC",
+      "V1.+"
+     ],
+     "ECHO5": [
+      "R4.1",
+      "S1.ECHO"
+     ],
+     "ECHO3": [
+      "R4.2",
+      "R5.1",
+      "U1.J2_11"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "R5.2",
+      "S1.GND",
+      "U1.J2_14",
+      "V1.-"
+     ]
+    },
+    "nets": 7,
+    "geometry": {
+     "net_labels": 11,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 2374,
+     "strict_passed": 6,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "S1.GND": [
+      "GND / 4"
+     ],
+     "V1.-": [
+      "-"
+     ],
+     "R5.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "V1.+": [
+      "+"
+     ],
+     "S1.VCC": [
+      "VCC / 1"
+     ],
+     "S1.ECHO": [
+      "ECHO / 3"
+     ],
+     "R4.1": [
+      "1"
+     ],
+     "R4.2": [
+      "2"
+     ],
+     "R5.1": [
+      "1"
+     ],
+     "U1.J2_11": [
+      "J2.11 GPIO27"
+     ],
+     "U1.J2_10": [
+      "J2.10 GPIO26"
+     ],
+     "S1.TRIG": [
+      "TRIG / 2"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "workshop-air-watch_uno",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Warning"
+     ]
+    },
+    "actual_nets": {
+     "PPM_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "WARNING_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 374,
+     "strict_passed": 3,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "workshop-air-watch_esp",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Warning"
+     ]
+    },
+    "actual_nets": {
+     "PPM_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "WARNING_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 8,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 594,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 5
+   },
+   {
+    "id": "irrigation-scheduler_uno_five",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "SW1": [
+      "switch",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "MOISTURE_POT": [
+      "RV1.W",
+      "U1.A0"
+     ],
+     "TANK_SWITCH": [
+      "SW1.1",
+      "U1.D7"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "SW1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 10,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 676,
+     "strict_passed": 4,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.D7": [
+      "D7"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "irrigation-scheduler_esp_five",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "SW1": [
+      "switch",
+      ""
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Pump"
+     ]
+    },
+    "actual_nets": {
+     "MOISTURE_POT": [
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "TANK_SWITCH": [
+      "SW1.1",
+      "U1.J3_13"
+     ],
+     "PUMP_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "D1.K",
+      "RV1.2",
+      "SW1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 6,
+    "geometry": {
+     "net_labels": 10,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 737,
+     "strict_passed": 4,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "SW1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "U1.J3_13": [
+      "J3.13 GPIO4"
+     ],
+     "SW1.1": [
+      "1"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "coldchain-recorder_esp_five",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "esp32_devkitc_v4",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "C1": [
+      "capacitor",
+      "100 nF"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alarm"
+     ]
+    },
+    "actual_nets": {
+     "TEMP_POT": [
+      "C1.1",
+      "RV1.W",
+      "U1.J2_5"
+     ],
+     "ALARM_LED": [
+      "R1.1",
+      "U1.J3_9"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "C1.2",
+      "D1.K",
+      "RV1.2",
+      "U1.J2_14"
+     ],
+     "P3V3": [
+      "RV1.1",
+      "U1.J2_1"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 9,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 1013,
+     "strict_passed": 3,
+     "strict_failures": {
+      "GND": [
+       "label only"
+      ],
+      "P3V3": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.J2_14": [
+      "J2.14 GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "C1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.J2_5": [
+      "J2.5 GPIO34"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "C1.1": [
+      "1"
+     ],
+     "U1.J2_1": [
+      "J2.1 3V3"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.J3_9": [
+      "J3.9 GPIO18"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "sensorfleet_uno_five",
+    "kind": "explicit",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "C1": [
+      "capacitor",
+      "100 nF"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Alert"
+     ]
+    },
+    "actual_nets": {
+     "SENSOR_POT": [
+      "C1.1",
+      "RV1.W",
+      "U1.A0"
+     ],
+     "ALERT_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "C1.2",
+      "D1.K",
+      "RV1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 9,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 833,
+     "strict_passed": 3,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "C1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "C1.1": [
+      "1"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   },
+   {
+    "id": "workshop-air-watch_uno_five",
+    "kind": "functional",
+    "status": 200,
+    "passed": true,
+    "parts": {
+     "U1": [
+      "uno_r3_usb",
+      "USB powered"
+     ],
+     "RV1": [
+      "potentiometer",
+      "10 kohm"
+     ],
+     "C1": [
+      "capacitor",
+      "100 nF"
+     ],
+     "R1": [
+      "resistor",
+      "470 ohm"
+     ],
+     "D1": [
+      "led",
+      "Warning"
+     ]
+    },
+    "actual_nets": {
+     "PPM_POT": [
+      "C1.1",
+      "RV1.W",
+      "U1.A0"
+     ],
+     "WARNING_LED": [
+      "R1.1",
+      "U1.D8"
+     ],
+     "D1_A": [
+      "D1.A",
+      "R1.2"
+     ],
+     "GND": [
+      "C1.2",
+      "D1.K",
+      "RV1.2",
+      "U1.GND"
+     ],
+     "5V": [
+      "RV1.1",
+      "U1.5V"
+     ]
+    },
+    "nets": 5,
+    "geometry": {
+     "net_labels": 9,
+     "overlapping_net_label_pairs": 0,
+     "wire_length_svg_units": 833,
+     "strict_passed": 3,
+     "strict_failures": {
+      "5V": [
+       "label only"
+      ],
+      "GND": [
+       "label only"
+      ]
+     },
+     "undotted_crossings": 0
+    },
+    "electrical_errors": [],
+    "contacts": [],
+    "pin_label_failures": {},
+    "missing_open_pins": [],
+    "open_pin_contacts": [],
+    "missing_active_low_pins": [],
+    "visible_pin_labels": {
+     "U1.GND": [
+      "GND"
+     ],
+     "RV1.2": [
+      "2"
+     ],
+     "C1.2": [
+      "2"
+     ],
+     "D1.K": [
+      "K"
+     ],
+     "U1.A0": [
+      "A0"
+     ],
+     "RV1.W": [
+      "W"
+     ],
+     "C1.1": [
+      "1"
+     ],
+     "U1.5V": [
+      "5V"
+     ],
+     "RV1.1": [
+      "1"
+     ],
+     "U1.D8": [
+      "D8"
+     ],
+     "R1.1": [
+      "1"
+     ],
+     "R1.2": [
+      "2"
+     ],
+     "D1.A": [
+      "A"
+     ]
+    },
+    "visible_rails": 6
+   }
+  ]
+ }
+}

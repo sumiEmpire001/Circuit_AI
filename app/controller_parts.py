@@ -87,7 +87,7 @@ CONTROLLER_PARTS['uno_r3_usb'] = module(
     'Arduino Uno R3 (USB)', 'controller',
     {'5V':'power_out','GND':'ground',**{f'D{i}':'bidirectional' for i in range(14)},
      **{f'A{i}':'bidirectional' for i in range(6)}},
-    ('5V','GND'),'https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf',
+    ('GND',),'https://docs.arduino.cc/resources/pinouts/A000066-full-pinout.pdf',
     output_voltages={'5V':5.0},pin_labels={'A4':'SDA','A5':'SCL'},
     board_schematic='https://docs.arduino.cc/resources/schematics/A000066-schematics.pdf',
 )

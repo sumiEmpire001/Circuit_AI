@@ -1,0 +1,1157 @@
+{
+ "cases": [
+  {
+   "id": "accessible-doorbell_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch the accessible doorbell that uses three lights for notifications on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Visual"
+    ],
+    "R2": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D2": [
+     "led",
+     "Haptic"
+    ],
+    "R3": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D3": [
+     "led",
+     "Audio"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "SW1.2",
+     "D1.K",
+     "D2.K",
+     "D3.K"
+    ],
+    "D2": [
+     "U1.D2",
+     "SW1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ],
+    "D9": [
+     "U1.D9",
+     "R2.1"
+    ],
+    "D2_A": [
+     "R2.2",
+     "D2.A"
+    ],
+    "D10": [
+     "U1.D10",
+     "R3.1"
+    ],
+    "D3_A": [
+     "R3.2",
+     "D3.A"
+    ]
+   }
+  },
+  {
+   "id": "accessible-doorbell_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch the accessible doorbell that uses three lights for notifications on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Visual"
+    ],
+    "R2": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D2": [
+     "led",
+     "Haptic"
+    ],
+    "R3": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D3": [
+     "led",
+     "Audio"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "SW1.2",
+     "D1.K",
+     "D2.K",
+     "D3.K"
+    ],
+    "J2_11": [
+     "U1.J2_11",
+     "SW1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ],
+    "J3_8": [
+     "U1.J3_8",
+     "R2.1"
+    ],
+    "D2_A": [
+     "R2.2",
+     "D2.A"
+    ],
+    "J3_6": [
+     "U1.J3_6",
+     "R3.1"
+    ],
+    "D3_A": [
+     "R3.2",
+     "D3.A"
+    ]
+   }
+  },
+  {
+   "id": "coldchain-recorder_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch my cold chain temperature recorder demo on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alarm"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "coldchain-recorder_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch my cold chain temperature recorder demo on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alarm"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "energy-pulse-monitor_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch the energy pulse counter using a button to simulate pulses on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Activity"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "SW1.2",
+     "D1.K"
+    ],
+    "D2": [
+     "U1.D2",
+     "SW1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "energy-pulse-monitor_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch the energy pulse counter using a button to simulate pulses on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "SW1": [
+     "pushbutton",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Activity"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "SW1.2",
+     "D1.K"
+    ],
+    "J2_11": [
+     "U1.J2_11",
+     "SW1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "greenhouse-controller_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch my greenhouse controller showing fan and pump decisions with LEDs on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "RV2": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Fan"
+    ],
+    "R2": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D2": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "RV2.2",
+     "D1.K",
+     "D2.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "A1": [
+     "U1.A1",
+     "RV2.W"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1",
+     "RV2.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ],
+    "D9": [
+     "U1.D9",
+     "R2.1"
+    ],
+    "D2_A": [
+     "R2.2",
+     "D2.A"
+    ]
+   }
+  },
+  {
+   "id": "greenhouse-controller_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch my greenhouse controller showing fan and pump decisions with LEDs on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "RV2": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Fan"
+    ],
+    "R2": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D2": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "RV2.2",
+     "D1.K",
+     "D2.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "J2_6": [
+     "U1.J2_6",
+     "RV2.W"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1",
+     "RV2.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ],
+    "J3_8": [
+     "U1.J3_8",
+     "R2.1"
+    ],
+    "D2_A": [
+     "R2.2",
+     "D2.A"
+    ]
+   }
+  },
+  {
+   "id": "irrigation-scheduler_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch my soil moisture irrigation scheduler with a tank switch on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "SW1": [
+     "switch",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "SW1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "D7": [
+     "U1.D7",
+     "SW1.1"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "irrigation-scheduler_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch my soil moisture irrigation scheduler with a tank switch on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "SW1": [
+     "switch",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "SW1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "J3_13": [
+     "U1.J3_13",
+     "SW1.1"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "sensorfleet_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch my sensor fleet out of range indicator on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alert"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "sensorfleet_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch my sensor fleet out of range indicator on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alert"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "water-level-watch_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch my ultrasonic water level watch with the pump indicator on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "S1": [
+     "hc_sr04",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "S1.GND",
+     "D1.K"
+    ],
+    "D2": [
+     "U1.D2",
+     "S1.TRIG"
+    ],
+    "D3": [
+     "U1.D3",
+     "S1.ECHO"
+    ],
+    "power": [
+     "U1.5V",
+     "S1.VCC"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "water-level-watch_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch my ultrasonic water level watch with the pump indicator on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "S1": [
+     "hc_sr04",
+     ""
+    ],
+    "V1": [
+     "dc_source",
+     "5 V"
+    ],
+    "R4": [
+     "resistor",
+     "2.2 kohm"
+    ],
+    "R5": [
+     "resistor",
+     "3.3 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "S1.GND",
+     "V1.-",
+     "R5.2",
+     "D1.K"
+    ],
+    "EXT5V": [
+     "V1.+",
+     "S1.VCC"
+    ],
+    "echo": [
+     "S1.ECHO",
+     "R4.1"
+    ],
+    "scaled": [
+     "R4.2",
+     "R5.1",
+     "U1.J2_11"
+    ],
+    "J2_10": [
+     "U1.J2_10",
+     "S1.TRIG"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "workshop-air-watch_uno",
+   "kind": "functional",
+   "prompt": "Could you sketch the workshop air quality watch with simulated ppm on Arduino Uno R3?",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Warning"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "workshop-air-watch_esp",
+   "kind": "functional",
+   "prompt": "Could you sketch the workshop air quality watch with simulated ppm on ESP32 DevKitC V4?",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Warning"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "irrigation-scheduler_uno_five",
+   "kind": "functional",
+   "prompt": "Show my irrigation scheduler on an Arduino Uno R3 using a 10k pot, tank switch, pump LED and 470 ohm resistor.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "SW1": [
+     "switch",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "SW1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W"
+    ],
+    "D7": [
+     "U1.D7",
+     "SW1.1"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "irrigation-scheduler_esp_five",
+   "kind": "explicit",
+   "prompt": "Draw the irrigation scheduler with ESP32 DevKitC V4, 10 kohm potentiometer on GPIO34, tank switch on GPIO4, pump LED driven from GPIO18 through a 470 ohm resistor.",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "SW1": [
+     "switch",
+     ""
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Pump"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "SW1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W"
+    ],
+    "J3_13": [
+     "U1.J3_13",
+     "SW1.1"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "coldchain-recorder_esp_five",
+   "kind": "functional",
+   "prompt": "Build the cold chain recorder demo using ESP32 DevKitC V4, a 10k pot, alarm LED, 470 ohm resistor and 100 nF wiper capacitor.",
+   "components": {
+    "U1": [
+     "esp32_devkitc_v4",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "C1": [
+     "capacitor",
+     "100 nF"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alarm"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.J2_14",
+     "RV1.2",
+     "C1.2",
+     "D1.K"
+    ],
+    "J2_5": [
+     "U1.J2_5",
+     "RV1.W",
+     "C1.1"
+    ],
+    "power": [
+     "U1.J2_1",
+     "RV1.1"
+    ],
+    "J3_9": [
+     "U1.J3_9",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "sensorfleet_uno_five",
+   "kind": "explicit",
+   "prompt": "For SensorFleet use Arduino Uno R3, a 10k pot on A0, a 100 nF capacitor from the wiper to ground, an alert LED on D8 via a 470 ohm resistor.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "C1": [
+     "capacitor",
+     "100 nF"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Alert"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "C1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W",
+     "C1.1"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  },
+  {
+   "id": "workshop-air-watch_uno_five",
+   "kind": "functional",
+   "prompt": "Please draw Workshop Air Watch for an Arduino Uno R3 with a 10k potentiometer, warning LED, 470 ohm resistor and 100 nF wiper capacitor.",
+   "components": {
+    "U1": [
+     "uno_r3_usb",
+     "USB powered"
+    ],
+    "RV1": [
+     "potentiometer",
+     "10 kohm"
+    ],
+    "C1": [
+     "capacitor",
+     "100 nF"
+    ],
+    "R1": [
+     "resistor",
+     "470 ohm"
+    ],
+    "D1": [
+     "led",
+     "Warning"
+    ]
+   },
+   "nets": {
+    "GND": [
+     "U1.GND",
+     "RV1.2",
+     "C1.2",
+     "D1.K"
+    ],
+    "A0": [
+     "U1.A0",
+     "RV1.W",
+     "C1.1"
+    ],
+    "power": [
+     "U1.5V",
+     "RV1.1"
+    ],
+    "D8": [
+     "U1.D8",
+     "R1.1"
+    ],
+    "D1_A": [
+     "R1.2",
+     "D1.A"
+    ]
+   }
+  }
+ ]
+}

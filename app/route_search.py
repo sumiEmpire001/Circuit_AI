@@ -107,9 +107,10 @@ def route_grid(design,validation,allow_crossings=False, rails_first=False, compa
     width,height=size
     vertical_refs = {pin.split('.')[0] for pin, (_,_,side) in points.items() if side in {'top','bottom'}}
     rects=[]
+    reserve_titles = any(n.label_only for n in design.nets) and all(c.position for c in design.components)
     for ref,(x,y,w,h) in boxes.items():
         pad_y = 27 if ref in vertical_refs else 5
-        rects.append((x-27,y-pad_y,x+w+27,y+h+pad_y))
+        rects.append((x-27,y-(42 if reserve_titles else pad_y),x+w+27,y+h+pad_y))
     catalog = design.catalog()
     parts = {component.ref: catalog[component.part] for component in design.components}
 
@@ -245,6 +246,8 @@ def route_channels(design, validation):
         return None
     boxes, points = layout(design)
     channels = defaultdict(list)
+    # A wiper exiting to the right turns past the adjacent end-terminal label.
+    wipers = {points[c.ref+'.W'][:2] for c in design.components if c.part=='potentiometer'}
     for net in design.nets:
         if net.label_only:
             continue
@@ -276,7 +279,7 @@ def route_channels(design, validation):
                     tracks.append((low,high))
                 else:
                     tracks[lane] = (low,high)
-                turn = x+15+lane*11
+                turn = x+(40 if (x,y) in wipers else 15)+lane*11
                 if turn>u-15:
                     return None
                 path = f'M {x} {y} H {u}' if y==v else f'M {x} {y} H {turn} V {v} H {u}'

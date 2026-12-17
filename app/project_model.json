@@ -1,0 +1,221 @@
+{
+ "weights": {
+  "accessible-doorbell": {
+   "accessibility": 8.68039,
+   "accessible": 10.1057,
+   "alerts": 8.68039,
+   "and": 4.76665,
+   "audio": 10.1057,
+   "bell": 10.94346,
+   "door": 10.1057,
+   "doorbell": 10.94346,
+   "feedback": 8.68039,
+   "haptic": 10.1057,
+   "indicator": 3.36857,
+   "leds": 8.68039,
+   "lights": 5.78693,
+   "notification": 10.1057,
+   "three": 10.1057,
+   "visual": 10.1057
+  },
+  "coldchain-recorder": {
+   "alarm": 8.68039,
+   "chain": 10.1057,
+   "cold": 11.53898,
+   "coldchain": 8.68039,
+   "demo": 2.89346,
+   "excursion": 8.68039,
+   "logger": 10.1057,
+   "recorder": 10.94346,
+   "refrigerated": 8.68039,
+   "storage": 10.94346,
+   "temperature": 7.69265
+  },
+  "energy-pulse-monitor": {
+   "activity": 10.1057,
+   "counter": 10.1057,
+   "electricity": 10.1057,
+   "energy": 11.53898,
+   "indicator": 2.89346,
+   "input": 8.68039,
+   "meter": 10.1057,
+   "monitor": 2.89346,
+   "pulse": 12.00137,
+   "pulses": 8.68039,
+   "usage": 8.68039
+  },
+  "greenhouse-controller": {
+   "and": 5.6608,
+   "control": 5.78693,
+   "controller": 10.1057,
+   "demo": 3.36857,
+   "fan": 10.94346,
+   "green": 8.68039,
+   "greenhouse": 10.94346,
+   "house": 8.68039,
+   "indicators": 8.68039,
+   "knobs": 8.68039,
+   "led": 8.68039,
+   "lights": 5.78693,
+   "moisture": 6.73713,
+   "pump": 5.1618,
+   "temperature": 6.73713
+  },
+  "irrigation-scheduler": {
+   "and": 4.76665,
+   "availability": 8.68039,
+   "control": 5.78693,
+   "demo": 2.89346,
+   "irrigation": 11.53898,
+   "knob": 8.68039,
+   "moisture": 7.29564,
+   "pump": 4.09436,
+   "recommendation": 5.78693,
+   "schedule": 8.68039,
+   "scheduler": 8.68039,
+   "soil": 6.73713,
+   "switch": 10.94346,
+   "tank": 7.29564
+  },
+  "sensorfleet": {
+   "alert": 10.94346,
+   "fleet": 10.94346,
+   "is": 8.68039,
+   "monitor": 2.89346,
+   "of": 8.68039,
+   "out": 8.68039,
+   "range": 10.1057,
+   "reading": 8.68039,
+   "sensor": 11.53898,
+   "sensorfleet": 8.68039,
+   "simulation": 8.68039,
+   "soil": 6.73713,
+   "threshold": 10.1057,
+   "when": 8.68039
+  },
+  "water-level-watch": {
+   "distance": 10.1057,
+   "from": 5.78693,
+   "indicator": 3.36857,
+   "level": 11.53898,
+   "monitor": 3.36857,
+   "pump": 4.09436,
+   "recommendation": 5.78693,
+   "sonar": 8.68039,
+   "tank": 8.00092,
+   "ultrasonic": 10.94346,
+   "watch": 5.78693,
+   "water": 10.94346
+  },
+  "workshop-air-watch": {
+   "air": 11.53898,
+   "demo": 2.89346,
+   "display": 8.68039,
+   "from": 5.78693,
+   "in": 8.68039,
+   "indicator": 2.89346,
+   "monitor": 2.89346,
+   "ppm": 10.1057,
+   "quality": 10.94346,
+   "simulated": 8.68039,
+   "ventilation": 8.68039,
+   "warning": 8.68039,
+   "watch": 5.78693,
+   "workshop": 12.37942
+  }
+ },
+ "profiles": {
+  "accessible-doorbell": {
+   "uno": {
+    "BUTTON_PIN": "2",
+    "VISUAL_LED": "8",
+    "HAPTIC_LED": "9",
+    "AUDIO_LED": "10"
+   },
+   "esp": {
+    "BUTTON_PIN": "27",
+    "VISUAL_LED": "18",
+    "HAPTIC_LED": "19",
+    "AUDIO_LED": "21"
+   }
+  },
+  "coldchain-recorder": {
+   "uno": {
+    "TEMP_POT": "A0",
+    "ALARM_LED": "8"
+   },
+   "esp": {
+    "TEMP_POT": "34",
+    "ALARM_LED": "18"
+   }
+  },
+  "energy-pulse-monitor": {
+   "uno": {
+    "PULSE_PIN": "2",
+    "ACTIVITY_LED": "8"
+   },
+   "esp": {
+    "PULSE_PIN": "27",
+    "ACTIVITY_LED": "18"
+   }
+  },
+  "greenhouse-controller": {
+   "uno": {
+    "TEMPERATURE_POT": "A0",
+    "MOISTURE_POT": "A1",
+    "FAN_LED": "8",
+    "PUMP_LED": "9"
+   },
+   "esp": {
+    "TEMPERATURE_POT": "34",
+    "MOISTURE_POT": "35",
+    "FAN_LED": "18",
+    "PUMP_LED": "19"
+   }
+  },
+  "irrigation-scheduler": {
+   "uno": {
+    "MOISTURE_POT": "A0",
+    "TANK_SWITCH": "7",
+    "PUMP_LED": "8"
+   },
+   "esp": {
+    "MOISTURE_POT": "34",
+    "TANK_SWITCH": "4",
+    "PUMP_LED": "18"
+   }
+  },
+  "sensorfleet": {
+   "uno": {
+    "SENSOR_POT": "A0",
+    "ALERT_LED": "8"
+   },
+   "esp": {
+    "SENSOR_POT": "34",
+    "ALERT_LED": "18"
+   }
+  },
+  "water-level-watch": {
+   "uno": {
+    "TRIGGER_PIN": "2",
+    "ECHO_PIN": "3",
+    "PUMP_LED": "8"
+   },
+   "esp": {
+    "TRIGGER_PIN": "26",
+    "ECHO_PIN": "27",
+    "PUMP_LED": "18"
+   }
+  },
+  "workshop-air-watch": {
+   "uno": {
+    "PPM_POT": "A0",
+    "WARNING_LED": "8"
+   },
+   "esp": {
+    "PPM_POT": "34",
+    "WARNING_LED": "18"
+   }
+  }
+ }
+}

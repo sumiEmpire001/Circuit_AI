@@ -248,7 +248,16 @@ def layout(design, compact_spacing=False):
         elif spec.get('pin_labels'):
             left=[p for role in ('input','power_in','ground','passive','bidirectional') for p in pins if spec['pins'][p]==role]
             right=[p for p in pins if p not in left]
-        elif spec['symbol']=='pot': left=['1','W']; right=['2']
+        elif spec['symbol']=='pot':
+            # Keep wiper leads facing the ADC on positioned module sheets.
+            if c.position and any(b.position and b.position.x>x and b.part in
+                                  ('uno_r3_usb','esp32_devkitc_v4','arduino_nano_classic')
+                                  for b in design.components):
+                left=['1']
+                right=['2','W']
+            else:
+                left=['1','W']
+                right=['2']
         elif c.part=='npn': left=['B']; right=['C','E']
         elif c.part=='nmos': left=['G']; right=['D','S']
         elif len(pins)==2: left=pins[:1];right=pins[1:]
@@ -421,7 +430,8 @@ def render_design(design,validation,route_order=None,compact_spacing=False):
         elif kind=='pot':
             line(f'M {x} {cy} H {x+70} M {x+160} {cy} H {x+w}','wire')
             parts.append(f'<rect class="symbol" x="{x+70}" y="{cy-10}" width="90" height="20"/>')
-            line(f'M {x} {cy+22} H {x+115} V {cy+10} m -5 6 l 5 -6 l 5 6')
+            start = x if points[c.ref+'.W'][2]=='left' else x+w
+            line(f'M {start} {cy+22} H {x+115} V {cy+10} m -5 6 l 5 -6 l 5 6')
         elif kind=='npn':
             line(f'M {x} {cy} H {x+100} M {x+100} {cy-8} V {cy+28} M {x+100} {cy+2} L {x+140} {cy-15} H {x+180} V {cy} H {x+w} M {x+100} {cy+20} L {x+140} {cy+38} H {x+180} V {cy+22} H {x+w}')
             line(f'M {x+124} {cy+23} L {x+140} {cy+38} L {x+120} {cy+37}')

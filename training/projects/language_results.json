@@ -1,0 +1,38 @@
+{
+ "development": {
+  "accessible-doorbell_uno": "exact",
+  "accessible-doorbell_esp": "exact",
+  "coldchain-recorder_uno": "exact",
+  "coldchain-recorder_esp": "exact",
+  "energy-pulse-monitor_uno": "exact",
+  "energy-pulse-monitor_esp": "exact",
+  "greenhouse-controller_uno": "exact",
+  "greenhouse-controller_esp": "exact",
+  "irrigation-scheduler_uno": "exact",
+  "irrigation-scheduler_esp": "exact",
+  "sensorfleet_uno": "exact",
+  "sensorfleet_esp": "exact",
+  "water-level-watch_uno": "exact",
+  "water-level-watch_esp": "exact",
+  "workshop-air-watch_uno": "exact",
+  "workshop-air-watch_esp": "exact"
+ },
+ "holdout": {
+  "accessible-doorbell_uno": "exact",
+  "accessible-doorbell_esp": "exact",
+  "coldchain-recorder_uno": "clarification",
+  "coldchain-recorder_esp": "clarification",
+  "energy-pulse-monitor_uno": "exact",
+  "energy-pulse-monitor_esp": "exact",
+  "greenhouse-controller_uno": "exact",
+  "greenhouse-controller_esp": "exact",
+  "irrigation-scheduler_uno": "exact",
+  "irrigation-scheduler_esp": "exact",
+  "sensorfleet_uno": "exact",
+  "sensorfleet_esp": "exact",
+  "water-level-watch_uno": "exact",
+  "water-level-watch_esp": "exact",
+  "workshop-air-watch_uno": "clarification",
+  "workshop-air-watch_esp": "clarification"
+ }
+}

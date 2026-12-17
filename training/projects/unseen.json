@@ -1,0 +1,10 @@
+{
+  "accessible-doorbell": "Can you draw a doorbell with visual, haptic and audio LEDs",
+  "coldchain-recorder": "I need a simulated temperature recorder for cold storage",
+  "energy-pulse-monitor": "Show an electricity meter with a pulse activity LED",
+  "greenhouse-controller": "Sketch a temperature and moisture demo with fan and pump LEDs",
+  "irrigation-scheduler": "Show a pump indicator using a soil moisture knob and a tank switch",
+  "sensorfleet": "Draw a simulated soil sensor with an out of range alert LED",
+  "water-level-watch": "Make a tank monitor using ultrasonic distance and a pump LED",
+  "workshop-air-watch": "Draw a simulated air quality indicator for a workshop"
+}

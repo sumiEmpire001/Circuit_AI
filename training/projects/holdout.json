@@ -1,0 +1,10 @@
+{
+ "accessible-doorbell":"Please sketch my door bell with audio and visual feedback",
+ "coldchain-recorder":"I want the chilled storage temperature warning circuit",
+ "energy-pulse-monitor":"Can you show a pulse counter for electricity usage",
+ "greenhouse-controller":"Make me a fan and pump lights demo using temperature and moisture knobs",
+ "irrigation-scheduler":"Wire the soil moisture knob with a tank availability switch",
+ "sensorfleet":"Design a soil threshold alert using a simulated sensor reading",
+ "water-level-watch":"Please draw the sonar tank level indicator",
+ "workshop-air-watch":"I want a workshop ventilation warning with a simulated ppm reading"
+}

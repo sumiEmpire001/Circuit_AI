@@ -58,6 +58,9 @@ def draft_local(prompt, previous_design=None):
                 component['value'] = value
                 return Design.model_validate(data)
         raise ValueError('Unknown component reference.')
+    from app.project_briefs import read_project
+    if project := read_project(prompt):
+        return project
     from app.brief_reader import read_brief
     if brief := read_brief(prompt):
         return brief

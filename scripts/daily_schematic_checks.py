@@ -18,9 +18,9 @@ VISIBLE_PIN_LABELS = r"""svg => Array.from(svg.querySelectorAll('[data-pin-numbe
 })"""
 
 
-def check(page, case, screenshots=None):
+def check(page, case, screenshots=None, *, five_distinct=True):
     expected = case['components']
-    if len(expected)!=5 or len({model for model,_ in expected.values()})!=5:
+    if five_distinct and (len(expected)!=5 or len({model for model,_ in expected.values()})!=5):
         raise ValueError(f'{case["id"]} must specify five distinct component types.')
     response = submit(page,'auto',case['prompt'])
     result = {'id':case['id'],'kind':case['kind'],'status':response.status,'passed':False}

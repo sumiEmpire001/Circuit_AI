@@ -1,0 +1,110 @@
+{
+  "accessible-doorbell": {
+    "revision": "5502327ac5a2085c1bf989487246b09c821e4472",
+    "path": "arduino/AccessibleDoorbell/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "BUTTON_PIN": "27",
+      "VISUAL_LED": "18",
+      "HAPTIC_LED": "19",
+      "AUDIO_LED": "21"
+    },
+    "uno": {
+      "BUTTON_PIN": "2",
+      "VISUAL_LED": "8",
+      "HAPTIC_LED": "9",
+      "AUDIO_LED": "10"
+    }
+  },
+  "coldchain-recorder": {
+    "revision": "6cc4e0d960ee270ecd4a3ca623d5ffa0c858f9e1",
+    "path": "arduino/ColdChainRecorder/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "TEMP_POT": "34",
+      "ALARM_LED": "18"
+    },
+    "uno": {
+      "TEMP_POT": "A0",
+      "ALARM_LED": "8"
+    }
+  },
+  "energy-pulse-monitor": {
+    "revision": "8e8083feb198a0a53d62574480c72006abc94286",
+    "path": "arduino/EnergyPulseMonitor/examples/PulseIndicator/PulseIndicator.ino",
+    "esp": {
+      "PULSE_PIN": "27",
+      "ACTIVITY_LED": "18"
+    },
+    "uno": {
+      "PULSE_PIN": "2",
+      "ACTIVITY_LED": "8"
+    }
+  },
+  "greenhouse-controller": {
+    "revision": "4c7d69515918e06e342e881d8b8150d1596c22cc",
+    "path": "arduino/GreenhouseController/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "TEMPERATURE_POT": "34",
+      "MOISTURE_POT": "35",
+      "FAN_LED": "18",
+      "PUMP_LED": "19"
+    },
+    "uno": {
+      "TEMPERATURE_POT": "A0",
+      "MOISTURE_POT": "A1",
+      "FAN_LED": "8",
+      "PUMP_LED": "9"
+    }
+  },
+  "irrigation-scheduler": {
+    "revision": "79d95432a27e498844b6be6bf15ac06adebf5724",
+    "path": "arduino/IrrigationScheduler/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "MOISTURE_POT": "34",
+      "TANK_SWITCH": "4",
+      "PUMP_LED": "18"
+    },
+    "uno": {
+      "MOISTURE_POT": "A0",
+      "TANK_SWITCH": "7",
+      "PUMP_LED": "8"
+    }
+  },
+  "sensorfleet": {
+    "revision": "1316043070c17a85c31e3baebf6f7edb0454e967",
+    "path": "arduino/SensorFleet/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "SENSOR_POT": "34",
+      "ALERT_LED": "18"
+    },
+    "uno": {
+      "SENSOR_POT": "A0",
+      "ALERT_LED": "8"
+    }
+  },
+  "water-level-watch": {
+    "revision": "bc54ca0c5990eeba6c15e75d8d0a706989c02d19",
+    "path": "arduino/WaterLevelWatch/examples/UltrasonicIndicator/UltrasonicIndicator.ino",
+    "esp": {
+      "TRIGGER_PIN": "26",
+      "ECHO_PIN": "27",
+      "PUMP_LED": "18"
+    },
+    "uno": {
+      "TRIGGER_PIN": "2",
+      "ECHO_PIN": "3",
+      "PUMP_LED": "8"
+    }
+  },
+  "workshop-air-watch": {
+    "revision": "6ad264041eb7e523b9da8eef0e48c0b5a43ac4b0",
+    "path": "arduino/WorkshopAirWatch/examples/IndicatorDemo/IndicatorDemo.ino",
+    "esp": {
+      "PPM_POT": "34",
+      "WARNING_LED": "18"
+    },
+    "uno": {
+      "PPM_POT": "A0",
+      "WARNING_LED": "8"
+    }
+  }
+}
