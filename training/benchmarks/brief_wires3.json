@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "id": "pilot",
+      "prompt": "I have V2 5 V DC source, F3 125 mA fuse, SW2 pushbutton, R5 560 ohm resistor, D1 amber LED. Join V2.+ to F3.1. Link F3.2 and SW2.1. Please connect SW2.2 to R5.1. Tie D1.K to V2.-. Restore R5.2 to D1.A.",
+      "kind": "explicit",
+      "components": {
+        "V2": [
+          "dc_source",
+          "5 V"
+        ],
+        "F3": [
+          "fuse",
+          "125 mA"
+        ],
+        "SW2": [
+          "pushbutton",
+          ""
+        ],
+        "R5": [
+          "resistor",
+          "560 ohm"
+        ],
+        "D1": [
+          "led",
+          "Amber"
+        ]
+      },
+      "nets": {
+        "N1": [
+          "V2.+",
+          "F3.1"
+        ],
+        "N2": [
+          "F3.2",
+          "SW2.1"
+        ],
+        "N3": [
+          "SW2.2",
+          "R5.1"
+        ],
+        "N4": [
+          "D1.K",
+          "V2.-"
+        ],
+        "N5": [
+          "R5.2",
+          "D1.A"
+        ]
+      },
+      "pin_labels": {
+        "V2.+": "+",
+        "F3.1": "1",
+        "F3.2": "2",
+        "SW2.1": "1",
+        "SW2.2": "2",
+        "R5.1": "1",
+        "D1.K": "K",
+        "V2.-": "-",
+        "R5.2": "2",
+        "D1.A": "A"
+      }
+    },
+    {
+      "id": "switched_filter",
+      "prompt": "My parts are V1 3 V DC source, S2 switch, R4 15 kohm resistor, C5 22 nF capacitor, J2 two-pin connector. Connect V1.+ to S2.1. Wire S2.2 to R4.1. Group R4.2, C5.1, J2.1. Join V1.-, J2.2, C5.2.",
+      "kind": "explicit",
+      "components": {
+        "V1": [
+          "dc_source",
+          "3 V"
+        ],
+        "S2": [
+          "switch",
+          ""
+        ],
+        "R4": [
+          "resistor",
+          "15 kohm"
+        ],
+        "C5": [
+          "capacitor",
+          "22 nF"
+        ],
+        "J2": [
+          "connector2",
+          ""
+        ]
+      },
+      "nets": {
+        "N1": [
+          "V1.+",
+          "S2.1"
+        ],
+        "N2": [
+          "S2.2",
+          "R4.1"
+        ],
+        "N3": [
+          "R4.2",
+          "C5.1",
+          "J2.1"
+        ],
+        "N4": [
+          "V1.-",
+          "J2.2",
+          "C5.2"
+        ]
+      },
+      "pin_labels": {
+        "V1.+": "+",
+        "S2.1": "1",
+        "S2.2": "2",
+        "R4.1": "1",
+        "R4.2": "2",
+        "C5.1": "1",
+        "J2.1": "1",
+        "V1.-": "-",
+        "J2.2": "2",
+        "C5.2": "2"
+      }
+    },
+    {
+      "id": "protected_drive",
+      "prompt": "On my bench: V3 6 V DC source, F2 250 mA fuse, S1 switch, M2 DC motor, D2 diode. Tie F2.1 to V3.+. Connect F2.2 with S1.1. Link S1.2, M2.+, D2.K. Join V3.- and M2.-. Reconnect D2.A to M2.-.",
+      "kind": "explicit",
+      "components": {
+        "V3": [
+          "dc_source",
+          "6 V"
+        ],
+        "F2": [
+          "fuse",
+          "250 mA"
+        ],
+        "S1": [
+          "switch",
+          ""
+        ],
+        "M2": [
+          "dc_motor",
+          ""
+        ],
+        "D2": [
+          "diode",
+          ""
+        ]
+      },
+      "nets": {
+        "N1": [
+          "V3.+",
+          "F2.1"
+        ],
+        "N2": [
+          "F2.2",
+          "S1.1"
+        ],
+        "N3": [
+          "S1.2",
+          "M2.+",
+          "D2.K"
+        ],
+        "N4": [
+          "V3.-",
+          "M2.-",
+          "D2.A"
+        ]
+      },
+      "pin_labels": {
+        "V3.+": "+",
+        "F2.1": "1",
+        "F2.2": "2",
+        "S1.1": "1",
+        "S1.2": "2",
+        "M2.+": "+",
+        "D2.K": "K",
+        "V3.-": "-",
+        "M2.-": "-",
+        "D2.A": "A"
+      }
+    }
+  ]
+}

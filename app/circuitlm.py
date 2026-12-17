@@ -58,6 +58,9 @@ def draft_local(prompt, previous_design=None):
                 component['value'] = value
                 return Design.model_validate(data)
         raise ValueError('Unknown component reference.')
+    from app.brief_reader import read_brief
+    if brief := read_brief(prompt):
+        return brief
     if tokens(prompt) == tokens(POWER_SUPPLY_PROMPT):
         return EXAMPLES['reference_7805_supply']()
     if request := SYMBOL_REQUEST.fullmatch(prompt.strip().removesuffix('.').strip()):

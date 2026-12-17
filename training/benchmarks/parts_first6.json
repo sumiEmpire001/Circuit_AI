@@ -1,0 +1,375 @@
+{
+  "cases": [
+    {
+      "id": "parts_first_1",
+      "kind": "functional",
+      "prompt": "I have an Arduino Nano, LM35DZ, KS0061, KS0349 photocell and pushbutton. I want to see how hot it is.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "lm35dz",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "S2": [
+          "ks0349_photocell",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.1",
+          "LCD1.VCC",
+          "S2.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.3",
+          "LCD1.GND",
+          "S2.-",
+          "SW1.2"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.2"
+        ],
+        "A1": [
+          "U1.A1",
+          "S2.S"
+        ],
+        "D2": [
+          "U1.D2",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "parts_first_2",
+      "kind": "functional",
+      "prompt": "Parts: Arduino Uno R3, KS0349 soil moisture, KS0349 analog rotation, KS0061 and KS0349 active buzzer. Please check how dry the soil is.",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_soil",
+          ""
+        ],
+        "S2": [
+          "ks0349_rotation",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "S2.+",
+          "LCD1.VCC",
+          "BZ1.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "S2.-",
+          "LCD1.GND",
+          "BZ1.-"
+        ],
+        "A0": [
+          "U1.A0",
+          "S1.S"
+        ],
+        "A1": [
+          "U1.A1",
+          "S2.S"
+        ],
+        "D2": [
+          "U1.D2",
+          "BZ1.S"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "parts_first_3",
+      "kind": "functional",
+      "prompt": "I have a classic Nano, HC-SR04, KS0349 analog sound, KS0061 and a button. Can you show me the distance?",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "hc_sr04",
+          ""
+        ],
+        "S2": [
+          "ks0349_sound",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.VCC",
+          "S2.+",
+          "LCD1.VCC"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.GND",
+          "S2.-",
+          "LCD1.GND",
+          "SW1.2"
+        ],
+        "D2": [
+          "U1.D2",
+          "S1.TRIG"
+        ],
+        "D3": [
+          "U1.D3",
+          "S1.ECHO"
+        ],
+        "A0": [
+          "U1.A0",
+          "S2.S"
+        ],
+        "D4": [
+          "U1.D4",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "parts_first_4",
+      "kind": "explicit",
+      "prompt": "I have Arduino Uno R3, KS0048 on A1, KS0349 analog temperature on A0, KS0061 and button on D7. Show the water level.",
+      "components": {
+        "U1": [
+          "uno_r3_usb",
+          "USB powered"
+        ],
+        "S1": [
+          "water_level_analog",
+          ""
+        ],
+        "S2": [
+          "ks0349_temperature",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "S2.+",
+          "LCD1.VCC"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "S2.-",
+          "LCD1.GND",
+          "SW1.2"
+        ],
+        "A1": [
+          "U1.A1",
+          "S1.S"
+        ],
+        "A0": [
+          "U1.A0",
+          "S2.S"
+        ],
+        "D7": [
+          "U1.D7",
+          "SW1.1"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    },
+    {
+      "id": "parts_first_5",
+      "kind": "explicit",
+      "prompt": "Parts: classic Nano, KS0349 photocell on A7, LM35DT on A2, KS0349 active buzzer on D4, pushbutton on D11. Track the light level.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_photocell",
+          ""
+        ],
+        "S2": [
+          "lm35dt",
+          ""
+        ],
+        "BZ1": [
+          "ks0349_buzzer",
+          ""
+        ],
+        "SW1": [
+          "pushbutton",
+          ""
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "S2.1",
+          "BZ1.+"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "S2.2",
+          "BZ1.-",
+          "SW1.2"
+        ],
+        "A7": [
+          "U1.A7",
+          "S1.S"
+        ],
+        "A2": [
+          "U1.A2",
+          "S2.3"
+        ],
+        "D4": [
+          "U1.D4",
+          "BZ1.S"
+        ],
+        "D11": [
+          "U1.D11",
+          "SW1.1"
+        ]
+      }
+    },
+    {
+      "id": "parts_first_6",
+      "kind": "explicit",
+      "prompt": "I have a classic Nano with KS0349 analog sound on A6, KS0061, amber LED on D10 via 470 ohm resistor. Monitor how loud it gets.",
+      "components": {
+        "U1": [
+          "arduino_nano_classic",
+          "USB powered"
+        ],
+        "S1": [
+          "ks0349_sound",
+          ""
+        ],
+        "LCD1": [
+          "ks0061",
+          ""
+        ],
+        "D1": [
+          "led",
+          "Amber"
+        ],
+        "R1": [
+          "resistor",
+          "470 ohm"
+        ]
+      },
+      "nets": {
+        "5V": [
+          "U1.5V",
+          "S1.+",
+          "LCD1.VCC"
+        ],
+        "GND": [
+          "U1.GND",
+          "S1.-",
+          "LCD1.GND",
+          "D1.K"
+        ],
+        "A6": [
+          "U1.A6",
+          "S1.S"
+        ],
+        "D10": [
+          "U1.D10",
+          "R1.1"
+        ],
+        "R1.2": [
+          "R1.2",
+          "D1.A"
+        ],
+        "A4": [
+          "U1.A4",
+          "LCD1.SDA"
+        ],
+        "A5": [
+          "U1.A5",
+          "LCD1.SCL"
+        ]
+      }
+    }
+  ]
+}

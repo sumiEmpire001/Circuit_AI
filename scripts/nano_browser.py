@@ -56,15 +56,22 @@ def run_case(page,case):
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--wired',action='store_true',help='Require every net to be physically wired')
     parser.add_argument('--fixture',type=Path,default=FIXTURE)
-    fixture = parser.parse_args().fixture
+    args = parser.parse_args()
+    fixture = args.fixture
     cases = json.loads(fixture.read_bytes())['cases']
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv('BROWSER_EXECUTABLE'))
         page = browser.new_page()
         page.goto(os.getenv('STUDIO_TEST_URL','http://127.0.0.1:8765/studio'))
         page.get_by_text('Input options',exact=True).click()
-        results = [run_case(page,c) for c in cases]
+        results = []
+        for case in cases:
+            result = check(page,case) if args.wired else run_case(page,case)
+            if args.wired and result.get('geometry',{}).get('undotted_crossings'):
+                result.update(passed=False,problem='undotted crossing')
+            results.append(result)
         browser.close()
     print(json.dumps(dict(fixture_sha256=hashlib.sha256(fixture.read_bytes()).hexdigest(),
                           passed=sum(r['passed'] for r in results),results=results),indent=2))

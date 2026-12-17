@@ -1,0 +1,99 @@
+{
+  "total": {
+    "roles": 319572,
+    "correct_roles": 319572,
+    "exact": 80000
+  },
+  "families": {
+    "fused_led": {
+      "roles": 38400,
+      "correct_roles": 38400,
+      "exact": 6400
+    },
+    "uno_heat": {
+      "roles": 9600,
+      "correct_roles": 9600,
+      "exact": 4800
+    },
+    "nano_distance": {
+      "roles": 9600,
+      "correct_roles": 9600,
+      "exact": 4800
+    },
+    "esp_light": {
+      "roles": 24000,
+      "correct_roles": 24000,
+      "exact": 4000
+    },
+    "esp_thermistor": {
+      "roles": 24000,
+      "correct_roles": 24000,
+      "exact": 4000
+    },
+    "nano_water": {
+      "roles": 9600,
+      "correct_roles": 9600,
+      "exact": 4800
+    },
+    "uno_light": {
+      "roles": 9600,
+      "correct_roles": 9600,
+      "exact": 4800
+    },
+    "rc_low": {
+      "roles": 12800,
+      "correct_roles": 12800,
+      "exact": 3200
+    },
+    "rc_high": {
+      "roles": 12800,
+      "correct_roles": 12800,
+      "exact": 3200
+    },
+    "nand_gate": {
+      "roles": 38400,
+      "correct_roles": 38400,
+      "exact": 6400
+    },
+    "bridge_rectifier": {
+      "roles": 32000,
+      "correct_roles": 32000,
+      "exact": 6400
+    },
+    "fused_motor": {
+      "roles": 24000,
+      "correct_roles": 24000,
+      "exact": 4800
+    },
+    "nano_bus": {
+      "roles": 8000,
+      "correct_roles": 8000,
+      "exact": 4000
+    },
+    "fan_panel": {
+      "roles": 16000,
+      "correct_roles": 16000,
+      "exact": 4000
+    },
+    "room_lights": {
+      "roles": 16000,
+      "correct_roles": 16000,
+      "exact": 4000
+    },
+    "uno_noise": {
+      "roles": 6400,
+      "correct_roles": 6400,
+      "exact": 3200
+    },
+    "nano_temp": {
+      "roles": 6400,
+      "correct_roles": 6400,
+      "exact": 3200
+    },
+    "rlc_low": {
+      "roles": 21972,
+      "correct_roles": 21972,
+      "exact": 4000
+    }
+  }
+}

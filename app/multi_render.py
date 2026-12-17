@@ -9,6 +9,41 @@ from app.parallel_led import bank_placement
 from app.symbol_library import PIN_SIDES, drawing
 from app.symbol_render import svg_pin_marker, svg_symbol
 
+def parallel_return_placement(design, nets_by_pin):
+    """Fold two series elements above two parallel loads sharing the DC return."""
+    if len(design.components)!=5 or len(design.nets)!=4 or any(c.position for c in design.components):
+        return {}
+    sources = [c.ref for c in design.components if c.part=='dc_source']
+    if len(sources)!=1:
+        return {}
+    source = sources[0]
+    catalog = design.catalog()
+    if any(len(catalog[c.part]['pins'])!=2 for c in design.components):
+        return {}
+    # Represent every two-terminal part as an edge between nets.
+    edges = {}
+    for c in design.components:
+        pair = [nets_by_pin.get(f'{c.ref}.{pin}') for pin in catalog[c.part]['pins']]
+        if None in pair or pair[0] is pair[1]:
+            return {}
+        edges[c.ref] = {n.name for n in pair}
+    here = nets_by_pin[source+'.+'].name
+    ground = nets_by_pin[source+'.-'].name
+    del edges[source]
+    order = [source]
+    for _ in range(2):
+        next_refs = [ref for ref,nets in edges.items() if here in nets]
+        if len(next_refs)!=1:
+            return {}
+        ref = next_refs[0]
+        order.append(ref)
+        here, = edges.pop(ref)-{here}
+    if any(nets!={here,ground} for nets in edges.values()):
+        return {}
+    order.extend(sorted(edges))
+    return dict(zip(order,[(210,130),(580,130),(580,335),(210,335),(210,540)],strict=True))
+
+
 def passive_loop_placement(design, nets_by_pin):
     """Align the output terminals of a three-part passive loop."""
     if len(design.components)!=3 or len(design.nets)!=3 or any(c.position for c in design.components):
@@ -126,6 +161,7 @@ def layout(design, compact_spacing=False):
     has_imports = any(catalog[c.part]['symbol']=='kicad' for c in design.components)
     compact = {} if has_imports else (
         (filter_port_placement(design,nets_by_pin) if compact_spacing else {})
+        or parallel_return_placement(design,nets_by_pin)
         or bank_placement(design) or passive_loop_placement(design,nets_by_pin) or signal_placement(design,catalog)
     )
     # Recognize the actual series-loop topology rather than the prompt title.

@@ -1,0 +1,74 @@
+{
+  "total": {
+    "roles": 52400,
+    "correct_roles": 52400,
+    "exact": 10000
+  },
+  "families": {
+    "led_bank": {
+      "roles": 5600,
+      "correct_roles": 5600,
+      "exact": 800
+    },
+    "button_low": {
+      "roles": 4800,
+      "correct_roles": 4800,
+      "exact": 1200
+    },
+    "esp_pot": {
+      "roles": 7000,
+      "correct_roles": 7000,
+      "exact": 1000
+    },
+    "nano_sound": {
+      "roles": 2400,
+      "correct_roles": 2400,
+      "exact": 1200
+    },
+    "comparator": {
+      "roles": 6400,
+      "correct_roles": 6400,
+      "exact": 800
+    },
+    "schmitt_inverter": {
+      "roles": 4000,
+      "correct_roles": 4000,
+      "exact": 800
+    },
+    "protected_dc": {
+      "roles": 4000,
+      "correct_roles": 4000,
+      "exact": 800
+    },
+    "mega_ldr_servo": {
+      "roles": 3600,
+      "correct_roles": 3600,
+      "exact": 600
+    },
+    "controller_lcd": {
+      "roles": 5500,
+      "correct_roles": 5500,
+      "exact": 500
+    },
+    "interlock": {
+      "roles": 3000,
+      "correct_roles": 3000,
+      "exact": 500
+    },
+    "room_vent": {
+      "roles": 2000,
+      "correct_roles": 2000,
+      "exact": 500
+    },
+    "uno_distance": {
+      "roles": 1600,
+      "correct_roles": 1600,
+      "exact": 800
+    },
+    "rl_high": {
+      "roles": 2500,
+      "correct_roles": 2500,
+      "exact": 500
+    }
+  }
+}

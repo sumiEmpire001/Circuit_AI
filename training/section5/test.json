@@ -1,0 +1,74 @@
+{
+  "total": {
+    "roles": 54400,
+    "correct_roles": 54400,
+    "exact": 10000
+  },
+  "families": {
+    "rc_ladder": {
+      "roles": 4000,
+      "correct_roles": 4000,
+      "exact": 800
+    },
+    "pot_read": {
+      "roles": 4800,
+      "correct_roles": 4800,
+      "exact": 1200
+    },
+    "esp_button": {
+      "roles": 6000,
+      "correct_roles": 6000,
+      "exact": 1000
+    },
+    "uno_soil": {
+      "roles": 2400,
+      "correct_roles": 2400,
+      "exact": 1200
+    },
+    "ne555_astable": {
+      "roles": 5600,
+      "correct_roles": 5600,
+      "exact": 800
+    },
+    "xor_gate": {
+      "roles": 4800,
+      "correct_roles": 4800,
+      "exact": 800
+    },
+    "regulator": {
+      "roles": 3200,
+      "correct_roles": 3200,
+      "exact": 800
+    },
+    "temperature_motor": {
+      "roles": 6000,
+      "correct_roles": 6000,
+      "exact": 600
+    },
+    "at89c51_lcd": {
+      "roles": 8500,
+      "correct_roles": 8500,
+      "exact": 500
+    },
+    "pilot_panel": {
+      "roles": 2500,
+      "correct_roles": 2500,
+      "exact": 500
+    },
+    "split_lights": {
+      "roles": 2500,
+      "correct_roles": 2500,
+      "exact": 500
+    },
+    "nano_soil": {
+      "roles": 1600,
+      "correct_roles": 1600,
+      "exact": 800
+    },
+    "rl_low": {
+      "roles": 2500,
+      "correct_roles": 2500,
+      "exact": 500
+    }
+  }
+}
